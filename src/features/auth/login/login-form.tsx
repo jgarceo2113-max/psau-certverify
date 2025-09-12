@@ -1,5 +1,6 @@
 'use client';
 
+import { getLoggedInUser, loginWithEmail } from '@/actions';
 import { LoadingButton } from '@/components/shared/loading-button';
 import { PasswordInput } from '@/components/shared/password-input';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -12,9 +13,11 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { useUser } from '@/contexts';
 import { cn } from '@/lib/utils';
 import { useToastStore } from '@/stores/toast-store';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useRouter } from 'next/navigation';
 import { useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -41,6 +44,9 @@ const LoginForm = () => {
     })),
   );
 
+  const router = useRouter();
+  const { setUser } = useUser();
+
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -55,9 +61,15 @@ const LoginForm = () => {
       setLoading(true);
       try {
         start('Logging in...');
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        console.log(JSON.stringify(data));
-        stop('Login successfully');
+
+        const res = await loginWithEmail(data);
+
+        if (res.ok) {
+          const user = await getLoggedInUser();
+          setUser(user);
+          stop('Login successfully');
+          router.push('/app/dashboard');
+        }
       } catch (err) {
         console.error(err);
         error(
@@ -69,7 +81,7 @@ const LoginForm = () => {
         form.reset();
       }
     },
-    [form, start, stop, error],
+    [form, router, setUser, start, stop, error],
   );
 
   return (

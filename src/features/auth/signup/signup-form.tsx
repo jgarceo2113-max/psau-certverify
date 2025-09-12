@@ -1,5 +1,6 @@
 'use client';
 
+import { signupWithEmail } from '@/actions';
 import { LoadingButton } from '@/components/shared/loading-button';
 import { PasswordInput } from '@/components/shared/password-input';
 import {
@@ -44,14 +45,12 @@ const SignupForm = () => {
       setLoading(true);
       try {
         start('Creating account...');
-        await new Promise((resolve) => setTimeout(resolve, 2000));
-        console.log(JSON.stringify(data));
+        await signupWithEmail(data);
         stop('Account created successfully');
-      } catch (err) {
+      } catch (err: any) {
         console.error(err);
         error(
-          (err as Error).message ||
-            'Something went wrong. See console for more info.',
+          err.message || 'Something went wrong. See console for more info.',
         );
       } finally {
         setLoading(false);
