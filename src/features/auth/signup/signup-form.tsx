@@ -1,0 +1,150 @@
+'use client';
+
+import { LoadingButton } from '@/components/shared/loading-button';
+import { PasswordInput } from '@/components/shared/password-input';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { useToastStore } from '@/stores/toast-store';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useCallback, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { useShallow } from 'zustand/react/shallow';
+import { PasswordRuleDisplay } from './password-rules';
+import { SignupFormData, signupSchema } from './signup-schema';
+
+const SignupForm = () => {
+  const [loading, setLoading] = useState(false);
+  const { start, stop, error } = useToastStore(
+    useShallow((s) => ({
+      start: s.start,
+      stop: s.stopSuccess,
+      error: s.stopError,
+    })),
+  );
+
+  const form = useForm<SignupFormData>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      password: '',
+      confirmPassword: '',
+    },
+  });
+
+  const handleSignup = useCallback(
+    async (data: SignupFormData) => {
+      setLoading(true);
+      try {
+        start('Creating account...');
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        console.log(JSON.stringify(data));
+        stop('Account created successfully');
+      } catch (err) {
+        console.error(err);
+        error(
+          (err as Error).message ||
+            'Something went wrong. See console for more info.',
+        );
+      } finally {
+        setLoading(false);
+        form.reset();
+      }
+    },
+    [form, start, stop, error],
+  );
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(handleSignup)} noValidate>
+        <fieldset className='space-y-5' disabled={loading}>
+          <FormField
+            control={form.control}
+            name='fullName'
+            render={({ field }) => (
+              <FormItem className='items-start -space-y-1'>
+                <FormLabel>Full Name</FormLabel>
+                <FormControl>
+                  <Input type='string' placeholder='John Doe' {...field} />
+                </FormControl>
+                <FormMessage className='text-xs' />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='email'
+            render={({ field }) => (
+              <FormItem className='items-start -space-y-1'>
+                <FormLabel>Email</FormLabel>
+                <FormControl>
+                  <Input
+                    type='email'
+                    placeholder='john_doe@example.com'
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className='text-xs' />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='password'
+            render={({ field }) => (
+              <FormItem className='-space-y-1'>
+                <FormLabel>Password</FormLabel>
+                <FormControl>
+                  <PasswordInput
+                    maxLength={80}
+                    placeholder='••••••••'
+                    autoComplete='new-password'
+                    {...field}
+                  />
+                </FormControl>
+                <PasswordRuleDisplay control={form.control} />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={form.control}
+            name='confirmPassword'
+            render={({ field }) => (
+              <FormItem className='-space-y-1'>
+                <FormLabel>Password</FormLabel>
+                <FormControl>
+                  <PasswordInput
+                    placeholder='••••••••'
+                    autoComplete='new-password'
+                    {...field}
+                  />
+                </FormControl>
+                <FormMessage className='text-xs' />
+              </FormItem>
+            )}
+          />
+
+          <LoadingButton
+            className='w-full'
+            label='Create Account'
+            loading={loading}
+            loadingLabel='Creating account...'
+            size='lg'
+          />
+        </fieldset>
+      </form>
+    </Form>
+  );
+};
+
+export { SignupForm };
