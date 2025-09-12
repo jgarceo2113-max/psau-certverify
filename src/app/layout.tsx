@@ -1,14 +1,16 @@
-import { ThemeProvider } from '@/components/shared/theme-provider';
+import { getLoggedInUser } from '@/actions';
 import { Toaster } from '@/components/ui/sonner';
+import { ThemeProvider, UserProvider } from '@/contexts';
 import Script from 'next/script';
 import './globals.css';
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const isDevelopment = process.env.NODE_ENV === 'development';
+  const user = await getLoggedInUser();
 
   return (
     <html lang='en'>
@@ -24,10 +26,12 @@ export default function RootLayout({
           <Toaster
             duration={8000}
             expand={false}
-            position='top-right'
+            position='top-center'
             richColors
           />
-          <>{children}</>
+          <UserProvider initialUser={user}>
+            <>{children}</>
+          </UserProvider>
         </ThemeProvider>
       </body>
     </html>
