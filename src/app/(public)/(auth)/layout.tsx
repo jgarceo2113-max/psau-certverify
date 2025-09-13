@@ -1,4 +1,12 @@
-const AuthLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
+import { getLoggedInUser } from '@/actions';
+import { redirect } from 'next/navigation';
+
+const AuthLayout = async ({
+  children,
+}: Readonly<{ children: React.ReactNode }>) => {
+  const user = await getLoggedInUser();
+  if (user) redirect('/app/dashboard');
+
   return (
     <main className='flex min-h-screen flex-col items-center justify-center space-y-3 py-15'>
       {children}

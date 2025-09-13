@@ -3,27 +3,16 @@
 import { logOut } from '@/actions';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/contexts';
-import { useRouter } from 'next/navigation';
 import { useCallback } from 'react';
 
 const DashboardPage = () => {
-  const { user, setUser } = useUser();
-  const router = useRouter();
+  const { user } = useUser();
 
   const handleSignout = useCallback(async () => {
-    const res = await logOut();
-    if (res.ok) {
-      setUser(null);
-      router.push('/login');
-    }
-  }, [setUser, router]);
+    await logOut();
+  }, []);
 
-  if (!user)
-    return (
-      <>
-        <p>Not logged in</p>
-      </>
-    );
+  if (!user) return null;
 
   return (
     <div>
