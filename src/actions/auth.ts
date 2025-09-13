@@ -18,6 +18,18 @@ export async function getLoggedInUser() {
   }
 }
 
+export async function sendVerificationEmail() {
+  try {
+    const { account } = await createSessionClient();
+
+    await account.createVerification({
+      url: `${process.env.NEXT_PUBLIC_APP_BASE_URL!}/verify`,
+    });
+  } catch (error) {
+    throw error;
+  }
+}
+
 export async function loginWithEmail(data: LoginFormData) {
   const { email, password, rememberMe } = data;
   try {
@@ -58,7 +70,10 @@ export async function signupWithEmail(data: SignupFormData) {
 
     redirect('/login');
   } catch (error: any) {
-    if (error.type === 'NEXT_REDIRECT') {
+    if (
+      error.message === 'NEXT_REDIRECT' ||
+      error.digest?.startsWith('NEXT_REDIRECT')
+    ) {
       return;
     }
     throw error;
@@ -72,8 +87,14 @@ export async function logOut() {
     (await cookies()).delete(COOKIE_NAME);
     await account.deleteSession({ sessionId: 'current' });
 
-    return { ok: true };
+    redirect('/login');
   } catch (error: any) {
+    if (
+      error.message === 'NEXT_REDIRECT' ||
+      error.digest?.startsWith('NEXT_REDIRECT')
+    ) {
+      return;
+    }
     throw error;
   }
 }
