@@ -43,3 +43,19 @@ export const formatToReadableTimestamp = (
     day: 'numeric',
   });
 };
+
+export const getInitials = (name: string) => {
+  if (!name || typeof name !== 'string') {
+    return 'A';
+  }
+
+  const words = name
+    .trim()
+    .split(/\s+/)
+    .filter((word) => word.length > 0);
+  const initials = words
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase());
+
+  return initials.join('');
+};
