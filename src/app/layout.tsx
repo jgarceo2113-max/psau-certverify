@@ -1,5 +1,4 @@
 import { Toaster } from '@/components/ui/sonner';
-import { ThemeProvider } from '@/contexts';
 import Script from 'next/script';
 import './globals.css';
 
@@ -20,15 +19,13 @@ export default function RootLayout({
             crossOrigin='anonymous'
           />
         )}
-        <ThemeProvider defaultTheme='system' attribute='class' enableSystem>
-          <Toaster
-            duration={8000}
-            expand={false}
-            position='top-center'
-            richColors
-          />
-          <>{children}</>
-        </ThemeProvider>
+        <Toaster
+          duration={8000}
+          expand={false}
+          position='top-center'
+          richColors
+        />
+        <>{children}</>
       </body>
     </html>
   );

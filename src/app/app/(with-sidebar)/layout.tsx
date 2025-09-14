@@ -1,5 +1,5 @@
 import { getLoggedInUser } from '@/actions';
-import { UserProvider } from '@/contexts';
+import { ThemeProvider, UserProvider } from '@/contexts';
 import { SidebarLayout } from '@/features/sidebar';
 import { redirect } from 'next/navigation';
 import React from 'react';
@@ -13,7 +13,9 @@ const AppLayout = async ({
 
   return (
     <UserProvider initialUser={user}>
-      <SidebarLayout>{children}</SidebarLayout>
+      <ThemeProvider defaultTheme='system' attribute='class' enableSystem>
+        <SidebarLayout>{children}</SidebarLayout>
+      </ThemeProvider>
     </UserProvider>
   );
 };
