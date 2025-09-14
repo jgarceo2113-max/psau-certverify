@@ -22,7 +22,7 @@ export default function RootLayout({
         <Toaster
           duration={8000}
           expand={false}
-          position='top-right'
+          position='top-center'
           richColors
         />
         <>{children}</>
