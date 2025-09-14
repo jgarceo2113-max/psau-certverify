@@ -1,3 +1,4 @@
+import { getLoggedInUser } from '.';
 import { getHealth } from './health';
 import {
   getIssuedCertificates,
@@ -6,10 +7,12 @@ import {
 } from './templates';
 
 export async function getDashboardStats() {
+  const user = await getLoggedInUser();
+
   const [templates, issued, pending, health] = await Promise.allSettled([
-    getTemplateCount(),
-    getIssuedCertificates(),
-    getPendingCertificates(),
+    getTemplateCount(user),
+    getIssuedCertificates(user),
+    getPendingCertificates(user),
     getHealth(),
   ]);
 

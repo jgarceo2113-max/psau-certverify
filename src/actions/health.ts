@@ -1,17 +1,17 @@
+'use server';
+
+import { createAdminClient } from '@/lib/server/appwrite';
+
 export async function getHealth() {
   try {
-    const delayMs = Math.floor(Math.random() * 800) + 500;
-    await new Promise((resolve) => setTimeout(resolve, delayMs));
+    const { health } = await createAdminClient();
+    const result = await health.get();
 
-    if (Math.random() < 0.15) {
-      throw new Error(
-        'Failed to get health status from server skibidi toilet. fanum tax',
-      );
-    }
-
-    const status = Math.random() < 0.5 ? 'online' : 'offline';
-
-    return { health: status, timestamp: new Date() };
+    return {
+      health: result.status === 'pass' ? 'online' : 'offline',
+      timestamp: new Date(),
+      ping: result.ping,
+    };
   } catch (err) {
     throw err;
   }
