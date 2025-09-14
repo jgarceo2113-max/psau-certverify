@@ -144,14 +144,14 @@ const PropertiesDialog = memo<
             <PropertyRow
               icon={FileIcon}
               label='Paper Size'
-              value={template.meta.size.label}
+              value={template.meta.size.paper}
               className='capitalize'
             />
 
             <PropertyRow
               icon={RatioIcon}
               label='Orientation'
-              value={template.meta.orientation ? 'landscape' : 'portrait'}
+              value={template.meta.isPortrait ? 'portrait' : 'landscape'}
               className='capitalize'
             />
 

@@ -1,6 +1,6 @@
 import { IssuerWidgets, TemplateManager } from './components/issuer';
 
-const Dashboard = () => {
+const DashboardPage = () => {
   return (
     <div className='flex flex-col gap-6'>
       <IssuerWidgets />
@@ -9,4 +9,4 @@ const Dashboard = () => {
   );
 };
 
-export { Dashboard };
+export { DashboardPage };

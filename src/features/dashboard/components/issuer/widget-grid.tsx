@@ -2,6 +2,7 @@
 
 import { getDashboardStats } from '@/actions';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useUser } from '@/contexts';
 import {
   BadgeCheckIcon,
   ClockFadingIcon,
@@ -21,6 +22,7 @@ const SkeletonContent = () => (
 
 const IssuerWidgets = () => {
   const [initialData, setInitialData] = useState<any | null>(null);
+  const { user } = useUser();
 
   useEffect(() => {
     getDashboardStats()
@@ -66,8 +68,8 @@ const IssuerWidgets = () => {
         icon: NotepadTextDashedIcon,
         title: 'Active Templates',
         initialData: initialData?.templates,
-        fetchData: (refresh) =>
-          import('@/actions').then((m) => m.getTemplateCount(refresh)),
+        fetchData: () =>
+          import('@/actions').then((m) => m.getTemplateCount(user, true)),
         renderData: (data, loading) =>
           renderData(
             { ...data, description: 'Templates ready to use' },
@@ -78,8 +80,8 @@ const IssuerWidgets = () => {
         title: 'Issued Certificates',
         icon: BadgeCheckIcon,
         initialData: initialData?.issuedCertificates,
-        fetchData: (refresh) =>
-          import('@/actions').then((m) => m.getIssuedCertificates(refresh)),
+        fetchData: () =>
+          import('@/actions').then((m) => m.getIssuedCertificates(user, true)),
         renderData: (data, loading) =>
           renderData(
             { ...data, description: 'Certificates issued this month' },
@@ -90,8 +92,8 @@ const IssuerWidgets = () => {
         title: 'Pending Certificates',
         icon: ClockFadingIcon,
         initialData: initialData?.pendingCertificates,
-        fetchData: (refresh) =>
-          import('@/actions').then((m) => m.getPendingCertificates(refresh)),
+        fetchData: () =>
+          import('@/actions').then((m) => m.getPendingCertificates(user, true)),
         renderData: (data, loading) =>
           renderData({ ...data, description: 'Awaiting approval' }, loading),
       },

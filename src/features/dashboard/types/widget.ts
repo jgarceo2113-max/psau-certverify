@@ -8,6 +8,6 @@ export interface WidgetCardProps {
   pollInterval?: number;
   title: string;
 
-  fetchData: (refresh?: boolean) => Promise<Record<string, any>>;
+  fetchData: () => Promise<Record<string, any>>;
   renderData: (data: Record<string, any>, loading: boolean) => React.ReactNode;
 }

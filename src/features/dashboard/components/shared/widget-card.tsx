@@ -35,28 +35,23 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
     };
   }, []);
 
-  const _fetchData = useCallback(
-    async (refresh = false) => {
-      if (!isMountedRef.current) return;
-      try {
-        setIsRefreshing(true);
-        const result = await fetchData(refresh);
-        setFetchedData(result || { error: { message: 'No data returned' } });
-      } catch (err) {
-        setFetchedData({
-          error: {
-            message:
-              err instanceof Error
-                ? err.message
-                : 'An unexpected error occurred',
-          },
-        });
-      } finally {
-        setIsRefreshing(false);
-      }
-    },
-    [fetchData],
-  );
+  const _fetchData = useCallback(async () => {
+    if (!isMountedRef.current) return;
+    try {
+      setIsRefreshing(true);
+      const result = await fetchData();
+      setFetchedData(result || { error: { message: 'No data returned' } });
+    } catch (err) {
+      setFetchedData({
+        error: {
+          message:
+            err instanceof Error ? err.message : 'An unexpected error occurred',
+        },
+      });
+    } finally {
+      setIsRefreshing(false);
+    }
+  }, [fetchData]);
 
   const startPolling = useCallback(() => {
     if (pollTimerRef.current) {
@@ -64,14 +59,14 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
     }
     if (pollInterval > 0) {
       pollTimerRef.current = setInterval(() => {
-        _fetchData(true);
+        _fetchData();
       }, pollInterval);
     }
   }, [_fetchData, pollInterval]);
 
   const handleManualRefresh = useCallback(() => {
     if (pollTimerRef.current) clearInterval(pollTimerRef.current);
-    _fetchData(true).then(() => startPolling());
+    _fetchData().then(() => startPolling());
   }, [_fetchData, startPolling]);
 
   useEffect(() => {

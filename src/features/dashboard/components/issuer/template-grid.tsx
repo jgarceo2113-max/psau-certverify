@@ -1,7 +1,7 @@
 import { Button } from '@/components/ui/button';
 import { BugIcon, Loader2Icon, PackageOpenIcon } from 'lucide-react';
 import { memo, useCallback, useState } from 'react';
-import { DeleteDialog, PropertiesDialog } from '../../dialog';
+import { PropertiesDialog } from '../../dialog';
 import { TemplateActions, TemplateData, TemplateId } from '../../types';
 import { TemplateCard } from './template-card';
 
@@ -42,7 +42,7 @@ const TemplateGrid = (
     refetch: () => void;
   },
 ) => {
-  const { data, refetch, onDeleteTemplate, onEditTemplate, onUseTemplate } =
+  const { data, refetch, onEditTemplate, onDeleteTemplate, onUseTemplate } =
     props;
   const { templates, error } = data;
 
@@ -71,59 +71,34 @@ const TemplateGrid = (
     [getSelectedTemplate],
   );
 
-  const handleDeleteTemplate = useCallback(
-    (id: TemplateId) => {
-      const selected = getSelectedTemplate(id);
-      if (selected) {
-        setSelectedTemplate(selected);
-        setShowDelete(true);
-      }
-    },
-    [getSelectedTemplate],
-  );
-
-  const handleDelete = useCallback(() => {
-    if (selectedTemplate) {
-      onDeleteTemplate(selectedTemplate.id);
-      setSelectedTemplate(null);
-    }
-  }, [onDeleteTemplate]);
-
   if (error) return <TemplateLoadError error={error} refetch={refetch} />;
 
   if (!templates) return <TemplateLoader />;
 
   return (
     <>
-      <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-        {templates.length ? (
-          templates.map((template) => (
+      {templates.length ? (
+        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+          {templates.map((template) => (
             <TemplateCard
               key={template.id}
               template={template}
               onUseTemplate={onUseTemplate}
               onEditTemplate={onEditTemplate}
               onViewProperties={handleViewProperties}
-              onDeleteTemplate={handleDeleteTemplate}
+              onDeleteTemplate={onDeleteTemplate}
             />
-          ))
-        ) : (
-          <NoTemplatesBlock />
-        )}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <NoTemplatesBlock />
+      )}
 
       <PropertiesDialog
         open={showProperties}
         onOpenChange={(o) => !o && setShowProperties(o)}
         selectedTemplate={selectedTemplate}
         onUse={onUseTemplate}
-      />
-
-      <DeleteDialog
-        open={showDelete}
-        onOpenChange={(o) => !o && setShowDelete(o)}
-        name={selectedTemplate?.name}
-        onDelete={handleDelete}
       />
     </>
   );

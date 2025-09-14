@@ -3,11 +3,11 @@ export interface TemplateMeta {
   date_created: string;
   date_modified: string;
   isShared: boolean;
-  orientation: number;
+  isPortrait: boolean;
   size: {
     w: number;
     h: number;
-    label: string;
+    paper: string;
   };
   tags: string[];
 }
