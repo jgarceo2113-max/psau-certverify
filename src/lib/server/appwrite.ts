@@ -6,7 +6,6 @@ import {
   Databases,
   Health,
   Storage,
-  TablesDB,
   Users,
 } from 'node-appwrite';
 
@@ -25,8 +24,8 @@ export async function createAdminClient() {
       return new Users(client);
     },
 
-    get tables() {
-      return new TablesDB(client);
+    get databases() {
+      return new Databases(client);
     },
 
     get health() {

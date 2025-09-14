@@ -23,3 +23,14 @@ export const toKebabCase = (str: string): string => {
     .replace(/[\s\-_]+/g, '-') // Replace spaces, dashes, underscores with single dash
     .replace(/^-+|-+$/g, ''); // Remove leading/trailing dashes
 };
+
+export const formatToReadableTimestamp = (
+  input: string | number | Date,
+): string => {
+  const date = new Date(input);
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+};
