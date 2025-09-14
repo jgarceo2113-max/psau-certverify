@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import {
   Account,
   Client,
+  Databases,
   Health,
   Storage,
   TablesDB,
@@ -52,8 +53,8 @@ export async function createSessionClient() {
     get account() {
       return new Account(client);
     },
-    get tables() {
-      return new TablesDB(client);
+    get databases() {
+      return new Databases(client);
     },
     get storage() {
       return new Storage(client);
