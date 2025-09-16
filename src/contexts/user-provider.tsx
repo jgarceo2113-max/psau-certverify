@@ -1,4 +1,6 @@
 'use client';
+
+import { getLoggedInUser } from '@/actions';
 import type { Models } from 'appwrite';
 import { createContext, useContext, useState } from 'react';
 
@@ -7,11 +9,13 @@ type User = Models.User<Models.Preferences> | null;
 type UserContextType = {
   user: User;
   setUser: (u: User) => void;
+  refreshUser: () => void;
 };
 
 const UserContext = createContext<UserContextType>({
   user: null,
-  setUser: () => {},
+  setUser: (u: User) => {},
+  refreshUser: () => {},
 });
 
 interface UserProviderProps {
@@ -22,8 +26,13 @@ interface UserProviderProps {
 export function UserProvider({ initialUser, children }: UserProviderProps) {
   const [user, setUser] = useState<User>(initialUser);
 
+  const refreshUser = async () => {
+    const user = await getLoggedInUser();
+    setUser(user);
+  };
+
   return (
-    <UserContext.Provider value={{ user, setUser }}>
+    <UserContext.Provider value={{ user, setUser, refreshUser }}>
       {children}
     </UserContext.Provider>
   );
