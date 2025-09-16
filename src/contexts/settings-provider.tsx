@@ -1,12 +1,9 @@
 'use client';
 
-import {
-  DefaultSettingsValue,
-  useSettingsStore,
-} from '@/features/settings/stores/use-settings-store';
+import { useSettingsStore } from '@/features/settings/stores';
 import { Settings } from '@/features/settings/types';
-import { ThemeProvider } from 'next-themes';
-import { useEffect } from 'react';
+import { useTheme } from 'next-themes';
+import { useEffect, useRef } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 interface SettingsProps {
@@ -15,38 +12,34 @@ interface SettingsProps {
 }
 
 const SettingsProvider = (props: SettingsProps) => {
-  const defaultTheme = DefaultSettingsValue.preferences.theme;
   const { children, initialSettings } = props;
+  const { setTheme } = useTheme();
+  const isInitializedRef = useRef(false);
 
-  const { theme, fontFamily, isInitialized } = useSettingsStore(
+  const { theme, fontFamily } = useSettingsStore(
     useShallow((s) => ({
       theme: s.preferences.theme,
       fontFamily: s.preferences.fontFamily,
-      isInitialized: s.isInitialized,
     })),
   );
 
   useEffect(() => {
-    if (initialSettings && !isInitialized) {
-      useSettingsStore.setState({
-        ...initialSettings,
-        isInitialized: true,
-      });
+    if (initialSettings && !isInitializedRef.current) {
+      useSettingsStore.setState({ ...initialSettings });
+      setTheme(initialSettings.preferences.theme);
+      isInitializedRef.current = true;
     }
-  }, [initialSettings, isInitialized]);
+  }, [initialSettings, setTheme]);
 
-  if (!isInitialized && !initialSettings) return null;
+  useEffect(() => {
+    if (isInitializedRef.current) {
+      setTheme(theme);
+    }
+  }, [theme, setTheme]);
 
-  return (
-    <ThemeProvider
-      defaultTheme={defaultTheme}
-      attribute='class'
-      forcedTheme={theme}
-      enableSystem
-    >
-      <div style={{ fontFamily }}>{children}</div>
-    </ThemeProvider>
-  );
+  if (!isInitializedRef.current && !initialSettings) return null;
+
+  return <div style={{ fontFamily }}>{children}</div>;
 };
 
 export { SettingsProvider };

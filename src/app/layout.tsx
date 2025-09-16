@@ -1,4 +1,3 @@
-import { Toaster } from '@/components/ui/sonner';
 import Script from 'next/script';
 import './globals.css';
 
@@ -19,12 +18,6 @@ export default function RootLayout({
             crossOrigin='anonymous'
           />
         )}
-        <Toaster
-          duration={8000}
-          expand={false}
-          position='top-center'
-          richColors
-        />
         <>{children}</>
       </body>
     </html>
