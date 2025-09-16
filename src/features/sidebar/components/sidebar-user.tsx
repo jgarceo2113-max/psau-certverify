@@ -1,4 +1,5 @@
-import { getLoggedInUser } from '@/actions/auth';
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -13,13 +14,14 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useUser } from '@/contexts';
 import { getInitials } from '@/lib/utils';
 import { ChevronsUpDownIcon } from 'lucide-react';
 import { LogoutButton } from './logout-button';
 import { UnverifiedAlert } from './unverified-alert';
 
-const SidebarUser = async () => {
-  const user = await getLoggedInUser();
+const SidebarUser = () => {
+  const { user } = useUser();
 
   if (!user) {
     return (
@@ -59,7 +61,7 @@ const SidebarUser = async () => {
               >
                 <Avatar className='size-8 rounded-lg'>
                   <AvatarImage alt='Display Profile' src={undefined} />
-                  <AvatarFallback className='bg-foreground text-background rounded-lg font-bold'>
+                  <AvatarFallback className='bg-foreground text-background rounded-lg'>
                     {getInitials(user.name)}
                   </AvatarFallback>
                 </Avatar>
