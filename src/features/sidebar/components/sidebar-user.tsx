@@ -60,7 +60,13 @@ const SidebarUser = () => {
                 className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
               >
                 <Avatar className='size-8 rounded-lg'>
-                  <AvatarImage alt='Display Profile' src={undefined} />
+                  <AvatarImage
+                    src={((userPrefs) =>
+                      userPrefs?.avatarFileId
+                        ? `/api/avatars?fileId=${userPrefs.avatarFileId}`
+                        : undefined)(user.prefs as { avatarFileId?: string })}
+                    alt={user.name}
+                  />
                   <AvatarFallback className='bg-foreground text-background rounded-lg'>
                     {getInitials(user.name)}
                   </AvatarFallback>
