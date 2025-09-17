@@ -1,6 +1,12 @@
 import { Tabs, TabsContent, TabsList } from '@/components/ui/tabs';
 import { LockIcon, Settings2Icon, UserIcon } from 'lucide-react';
-import { AppPreferences, DisplaySettings, TabsTrigger } from './components';
+import {
+  AccountSettings,
+  AppPreferences,
+  DisplaySettings,
+  SessionsList,
+  TabsTrigger,
+} from './components';
 
 const SettingsPage = () => {
   return (
@@ -19,10 +25,18 @@ const SettingsPage = () => {
           Preferences
         </TabsTrigger>
       </TabsList>
-      <TabsContent value='account'>Account</TabsContent>
-      <TabsContent value='security'>SEcurty</TabsContent>
+      <TabsContent value='account'>
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 items-start'>
+          <AccountSettings />
+        </div>
+      </TabsContent>
+      <TabsContent value='security'>
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 items-start'>
+          <SessionsList />
+        </div>
+      </TabsContent>
       <TabsContent value='preferences'>
-        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 items-start'>
+        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 items-start'>
           <DisplaySettings />
           <AppPreferences />
         </div>

@@ -18,5 +18,64 @@ export const displayPreferencesSchema = z.object({
   fontFamily: z.string().nonempty({ error: 'Font family is required' }),
 });
 
-export type AppPreferences = z.infer<typeof appPreferencesSchema>;
+export const profilePhotoSchema = z.object({
+  file: z
+    .instanceof(File, { error: 'Please upload a valid file' })
+    .refine(
+      (file) => file.size <= 5 * 1024 * 1024,
+      'File size must be less than 5MB',
+    )
+    .refine(
+      (file) => ['image/jpeg', 'image/png'].includes(file.type),
+      'Only JPEG, and PNG images are supported',
+    )
+    .refine((file) => {
+      return new Promise<boolean>((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(img.width >= 100 && img.height >= 100);
+        img.onerror = () => resolve(false);
+        img.src = URL.createObjectURL(file);
+      });
+    }, 'Image must be at least 100x100 pixels'),
+});
+
+export const passwordSchema = z
+  .object({
+    oldPassword: z.string().nonempty({ error: 'Old password is required' }),
+    newPassword: z
+      .string()
+      .nonempty({ error: 'New password is required' })
+      .min(8, { error: 'Password must be at least 8 characters' })
+      .max(128, { error: 'Password must not exceed 100 characters' })
+      .regex(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?\":{}|<>]).{8,}$/,
+        'Password must contain at least one lowercase letter, uppercase letter, number, and special character',
+      ),
+    confirmPassword: z
+      .string()
+      .nonempty({ error: 'Password confirmation is required' }),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Passwords don't match",
+    path: ['confirmPassword'],
+  });
+
+export const emailSchema = z.object({
+  email: z
+    .email({ error: 'Invalid email address' })
+    .nonempty({ error: 'Email is required' }),
+  password: z.string().nonempty({ error: 'Password is required' }),
+});
+
+export const profileSchema = z.object({
+  fullName: z
+    .string({ error: 'Full name is required' })
+    .nonempty({ error: 'Full name is required' }),
+});
+
 export type DisplayPreferences = z.infer<typeof displayPreferencesSchema>;
+export type AppPreferences = z.infer<typeof appPreferencesSchema>;
+export type ProfilePhoto = z.infer<typeof profilePhotoSchema>;
+export type PasswordSettings = z.infer<typeof passwordSchema>;
+export type EmailSettings = z.infer<typeof emailSchema>;
+export type Profile = z.infer<typeof profileSchema>;

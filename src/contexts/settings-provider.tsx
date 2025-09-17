@@ -34,12 +34,13 @@ const SettingsProvider = (props: SettingsProps) => {
   useEffect(() => {
     if (isInitializedRef.current) {
       setTheme(theme);
+      document.body.style.fontFamily = fontFamily;
     }
-  }, [theme, setTheme]);
+  }, [theme, fontFamily, setTheme]);
 
   if (!isInitializedRef.current && !initialSettings) return null;
 
-  return <div style={{ fontFamily }}>{children}</div>;
+  return children;
 };
 
 export { SettingsProvider };

@@ -6,7 +6,7 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { memo } from 'react';
+import { memo, useCallback } from 'react';
 import {
   Control,
   ControllerRenderProps,
@@ -17,9 +17,11 @@ import {
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
   name: FieldPath<T>;
-  label: string;
+  label?: string;
   description?: string;
   className?: string;
+  showError?: boolean;
+  errorPosition?: 'top' | 'bottom' | 'label';
   children: (
     field: ControllerRenderProps<T, FieldPath<T>>,
   ) => React.ReactElement;
@@ -28,7 +30,24 @@ interface FormInputProps<T extends FieldValues> {
 const FormInputComponent = <T extends FieldValues>(
   props: FormInputProps<T>,
 ) => {
-  const { control, name, label, description, className, children } = props;
+  const {
+    control,
+    name,
+    label,
+    description,
+    className,
+    showError = true,
+    errorPosition = 'label',
+    children,
+  } = props;
+
+  const renderError = useCallback(() => {
+    if (showError) {
+      return <FormMessage className='text-xs' />;
+    } else {
+      return null;
+    }
+  }, [showError]);
 
   return (
     <FormField
@@ -38,15 +57,17 @@ const FormInputComponent = <T extends FieldValues>(
         <FormItem className='-space-y-1'>
           <div className={className}>
             <div className='flex-1'>
-              <FormLabel>{label}</FormLabel>
+              {label && <FormLabel>{label}</FormLabel>}
               {description && (
                 <FormDescription className='leading-snug'>
                   {description}
                 </FormDescription>
               )}
-              <FormMessage className='text-xs' />
+              {errorPosition === 'label' && renderError()}
             </div>
+            {errorPosition === 'top' && renderError()}
             <FormControl>{children(field)}</FormControl>
+            {errorPosition === 'bottom' && renderError()}
           </div>
         </FormItem>
       )}

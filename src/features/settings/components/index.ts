@@ -1,3 +1,4 @@
+export * from './settings/account-settings';
 export * from './settings/app-preferences';
 export * from './settings/display-settings';
 export * from './settings/sessions-list';

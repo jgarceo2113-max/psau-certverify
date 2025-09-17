@@ -3,14 +3,16 @@ import { FieldValues } from 'react-hook-form';
 
 interface UpdateSettingsProps<T extends FieldValues> {
   defaultValues: T;
-  update: (data: Partial<T>) => void;
+  update: (data: T) => Promise<void>;
+  onSuccess?: () => void;
 }
 
 export const useUpdateSettings = <T extends FieldValues>({
   defaultValues,
   update,
+  onSuccess,
 }: UpdateSettingsProps<T>) => {
-  return useCallback((data: T) => {
+  return useCallback(async (data: T) => {
     const changedValues = {} as Record<keyof T, any>;
 
     Object.keys(data).forEach((key) => {
@@ -21,7 +23,8 @@ export const useUpdateSettings = <T extends FieldValues>({
     });
 
     if (Object.keys(changedValues).length > 0) {
-      update(changedValues);
+      await update(changedValues);
+      onSuccess?.();
     }
   }, []);
 };

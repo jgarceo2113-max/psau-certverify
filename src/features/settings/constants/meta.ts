@@ -1,4 +1,5 @@
 import {
+  CameraIcon,
   KeyIcon,
   LaptopIcon,
   LockIcon,
@@ -13,6 +14,11 @@ export const SettingsMeta = {
     icon: UserIcon,
     title: 'Account Settings',
     description: 'Manage your personal info: email, password, and name.',
+  },
+  photo: {
+    icon: CameraIcon,
+    title: 'Change Profile Photo',
+    description: 'Upload a new profile photo.',
   },
   password: {
     icon: KeyIcon,
