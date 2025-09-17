@@ -16,6 +16,10 @@ export async function createAdminClient() {
     .setKey(process.env.NEXT_APPWRITE_KEY!);
 
   return {
+    get storage() {
+      return new Storage(client);
+    },
+
     get account() {
       return new Account(client);
     },

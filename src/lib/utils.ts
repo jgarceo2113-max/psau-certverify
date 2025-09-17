@@ -44,7 +44,7 @@ export const formatToReadableTimestamp = (
   });
 };
 
-export const getInitials = (name: string) => {
+export const getInitials = (name?: string) => {
   if (!name || typeof name !== 'string') {
     return 'A';
   }
