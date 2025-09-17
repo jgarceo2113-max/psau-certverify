@@ -42,7 +42,9 @@ export const signupSchema = z
   .object({
     fullName: z
       .string({ error: 'Full name is required' })
-      .nonempty({ error: 'Full name is required' }),
+      .nonempty({ error: 'Full name is required' })
+      .min(5, { error: 'Name must be at least 5 characters' })
+      .max(128, { error: 'Name must not exceed 128 characters' }),
     email: z
       .email({ error: 'Invalid email address' })
       .nonempty({ error: 'Email is required' }),

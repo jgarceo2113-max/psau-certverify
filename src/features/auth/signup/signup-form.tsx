@@ -71,7 +71,12 @@ const SignupForm = () => {
               <FormItem className='items-start -space-y-1'>
                 <FormLabel>Full Name</FormLabel>
                 <FormControl>
-                  <Input type='string' placeholder='John Doe' {...field} />
+                  <Input
+                    type='string'
+                    placeholder='John Doe'
+                    maxLength={128}
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage className='text-xs' />
               </FormItem>
@@ -104,7 +109,7 @@ const SignupForm = () => {
                 <FormLabel>Password</FormLabel>
                 <FormControl>
                   <PasswordInput
-                    maxLength={80}
+                    maxLength={128}
                     placeholder='••••••••'
                     autoComplete='new-password'
                     {...field}
@@ -123,6 +128,7 @@ const SignupForm = () => {
                 <FormLabel>Password</FormLabel>
                 <FormControl>
                   <PasswordInput
+                    maxLength={128}
                     placeholder='••••••••'
                     autoComplete='new-password'
                     {...field}
