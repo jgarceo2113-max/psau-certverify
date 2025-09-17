@@ -38,8 +38,8 @@ async function fetchIssuedCertificates(userId: string, databases: Databases) {
     queries: [
       Query.equal('issuer', userId),
       Query.equal('status', 'valid'),
-      Query.greaterThanEqual('issuedDate', startOfMonth.toISOString()),
-      Query.lessThanEqual('issuedDate', endOfMonth.toISOString()),
+      Query.greaterThanEqual('$createdAt', startOfMonth.toISOString()),
+      Query.lessThanEqual('$createdAt', endOfMonth.toISOString()),
     ],
   });
 
