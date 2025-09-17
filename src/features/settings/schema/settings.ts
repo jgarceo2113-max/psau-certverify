@@ -32,9 +32,17 @@ export const profilePhotoSchema = z.object({
     .refine((file) => {
       return new Promise<boolean>((resolve) => {
         const img = new Image();
-        img.onload = () => resolve(img.width >= 100 && img.height >= 100);
-        img.onerror = () => resolve(false);
-        img.src = URL.createObjectURL(file);
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const ok = img.width >= 100 && img.height >= 100;
+          URL.revokeObjectURL(url);
+          resolve(ok);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve(false);
+        };
+        img.src = url;
       });
     }, 'Image must be at least 100x100 pixels'),
 });
@@ -46,7 +54,7 @@ export const passwordSchema = z
       .string()
       .nonempty({ error: 'New password is required' })
       .min(8, { error: 'Password must be at least 8 characters' })
-      .max(128, { error: 'Password must not exceed 100 characters' })
+      .max(128, { error: 'Password must not exceed 128 characters' })
       .regex(
         /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?\":{}|<>]).{8,}$/,
         'Password must contain at least one lowercase letter, uppercase letter, number, and special character',
@@ -70,7 +78,9 @@ export const emailSchema = z.object({
 export const profileSchema = z.object({
   fullName: z
     .string({ error: 'Full name is required' })
-    .nonempty({ error: 'Full name is required' }),
+    .nonempty({ error: 'Full name is required' })
+    .min(5, { error: 'Name must be at least 5 characters' })
+    .max(128, { error: 'Name must not exceed 128 characters' }),
 });
 
 export type DisplayPreferences = z.infer<typeof displayPreferencesSchema>;

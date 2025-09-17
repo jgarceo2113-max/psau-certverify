@@ -13,7 +13,7 @@ export const useUpdateSettings = <T extends FieldValues>({
   onSuccess,
 }: UpdateSettingsProps<T>) => {
   return useCallback(async (data: T) => {
-    const changedValues = {} as Record<keyof T, any>;
+    const changedValues = {} as Partial<T>;
 
     Object.keys(data).forEach((key) => {
       const fieldKey = key as keyof T;
@@ -23,7 +23,7 @@ export const useUpdateSettings = <T extends FieldValues>({
     });
 
     if (Object.keys(changedValues).length > 0) {
-      await update(changedValues);
+      await update(changedValues as T);
       onSuccess?.();
     }
   }, []);

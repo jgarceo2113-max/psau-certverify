@@ -258,7 +258,11 @@ const PasswordChangeForm = () => {
                 errorPosition='bottom'
               >
                 {(field) => (
-                  <PasswordInput placeholder='Enter old password' {...field} />
+                  <PasswordInput
+                    placeholder='Enter old password'
+                    maxLength={128}
+                    {...field}
+                  />
                 )}
               </FormField>
               <FormField
@@ -269,7 +273,11 @@ const PasswordChangeForm = () => {
                 errorPosition='bottom'
               >
                 {(field) => (
-                  <PasswordInput placeholder='Enter new password' {...field} />
+                  <PasswordInput
+                    placeholder='Enter new password'
+                    maxLength={128}
+                    {...field}
+                  />
                 )}
               </FormField>
               <FormField
@@ -282,6 +290,7 @@ const PasswordChangeForm = () => {
                 {(field) => (
                   <PasswordInput
                     placeholder='Confirm new password'
+                    maxLength={128}
                     {...field}
                   />
                 )}
@@ -385,7 +394,11 @@ const EmailChangeForm = () => {
                 errorPosition='bottom'
               >
                 {(field) => (
-                  <PasswordInput placeholder='Enter password' {...field} />
+                  <PasswordInput
+                    placeholder='Enter password'
+                    maxLength={128}
+                    {...field}
+                  />
                 )}
               </FormField>
 
@@ -424,7 +437,7 @@ const ProfileInfoForm = () => {
   });
 
   const handleSubmit = useUpdateSettings<Profile>({
-    defaultValues: { fullName: '' },
+    defaultValues: { fullName: user.name },
     update: (d) => updateAccount({ profile: { ...d } }, user, 'profile'),
     onSuccess: refreshUser,
   });
@@ -444,7 +457,12 @@ const ProfileInfoForm = () => {
           errorPosition='bottom'
         >
           {(field) => (
-            <Input type='text' placeholder='Enter full name' {...field} />
+            <Input
+              type='text'
+              placeholder='Enter full name'
+              maxLength={128}
+              {...field}
+            />
           )}
         </FormField>
 
