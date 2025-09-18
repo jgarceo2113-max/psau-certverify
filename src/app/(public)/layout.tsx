@@ -1,3 +1,4 @@
+import { PublicRouteProvider } from '@/contexts';
 import React from 'react';
 import { Toaster } from 'sonner';
 
@@ -5,7 +6,7 @@ const PublicRouteLayout = ({
   children,
 }: Readonly<{ children: React.ReactNode }>) => {
   return (
-    <>
+    <PublicRouteProvider>
       <Toaster
         duration={8000}
         expand={false}
@@ -14,7 +15,7 @@ const PublicRouteLayout = ({
         richColors
       />
       <>{children}</>
-    </>
+    </PublicRouteProvider>
   );
 };
 

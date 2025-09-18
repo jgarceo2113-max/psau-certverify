@@ -15,7 +15,7 @@ import { Settings, SettingsState } from '../types';
 export const DefaultSettingsValue: Settings = {
   preferences: {
     theme: 'light',
-    fontFamily: 'System',
+    fontFamily: 'Roboto',
     autoSave: true,
     checkerboardBackground: true,
     autoClipToArtboard: false,

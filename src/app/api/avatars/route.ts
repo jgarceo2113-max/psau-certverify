@@ -1,13 +1,15 @@
+// /app/api/avatars/route.ts
+
 import { createAdminClient } from '@/lib/server/appwrite';
 import { unstable_cache } from 'next/cache';
 import { NextResponse } from 'next/server';
 
 const getCachedFilePreview = unstable_cache(
   async (bucketId: string, fileId: string) => {
-    console.log('CALLED');
     const { storage } = await createAdminClient();
     const arrayBuffer = await storage.getFilePreview({ bucketId, fileId });
-    return Buffer.from(arrayBuffer);
+    const base64 = Buffer.from(arrayBuffer).toString('base64');
+    return base64;
   },
   ['file-preview'],
   {
@@ -19,18 +21,18 @@ const getCachedFilePreview = unstable_cache(
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const fileId = searchParams.get('fileId');
-
   if (!fileId) {
     return new NextResponse('File ID required', { status: 400 });
   }
 
   const bucketId = process.env.APPWRITE_STORAGE_AVATAR!;
-
   try {
-    const buffer = await getCachedFilePreview(bucketId, fileId);
+    const base64 = await getCachedFilePreview(bucketId, fileId);
+    const buffer = Buffer.from(base64, 'base64');
+
     return new NextResponse(buffer, {
       headers: {
-        'Content-Type': 'image/jpeg',
+        'Content-Type': 'image/jpeg', // or detect actual mime type if possible
         'Cache-Control': 'public, max-age=31536000, immutable',
       },
     });
