@@ -41,7 +41,7 @@ const NavItem = React.memo(
   }) => (
     <SidebarMenuItem>
       <SidebarMenuButton
-        isActive={pathname === href}
+        isActive={pathname === href || pathname.startsWith(href + '/')}
         tooltip={label}
         onClick={onClick}
         asChild

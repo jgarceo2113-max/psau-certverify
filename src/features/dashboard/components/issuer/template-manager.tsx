@@ -98,9 +98,16 @@ const TemplateManager = () => {
     [router, start],
   );
 
-  const handleUseTemplate = useCallback((id: TemplateId) => {
-    alert(`USING ${id}`);
-  }, []);
+  const handleUseTemplate = useCallback(
+    (id: TemplateId) => {
+      if (!id || !data.templates) return;
+      const selected = data.templates.filter((t) => t.id === id)[0];
+      if (selected) {
+        router.push(`/app/mapping/${selected.json}`);
+      }
+    },
+    [data.templates, router],
+  );
   const handleEditTemplate = useCallback(
     (id: TemplateId) => {
       if (!id || !data.templates) return;

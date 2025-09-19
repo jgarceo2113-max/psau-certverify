@@ -107,6 +107,30 @@ export const makeSnapshotHandler =
     setArtboardPreview(snapshot);
   };
 
+export const getArtboardSnapshot = (canvas: Canvas, artboard: Rect) => {
+  const artboardLeft = artboard.left! - artboard.width! / 2;
+  const artboardTop = artboard.top! - artboard.height! / 2;
+
+  const originalVpt = canvas.viewportTransform;
+  canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
+
+  const snapshot = canvas.toDataURL({
+    format: 'jpeg',
+    left: artboardLeft,
+    top: artboardTop,
+    width: artboard.width,
+    height: artboard.height,
+    multiplier: 1.5,
+    quality: 1,
+    enableRetinaScaling: false,
+  });
+
+  canvas.viewportTransform = originalVpt;
+  canvas.requestRenderAll();
+
+  return snapshot;
+};
+
 export const getArtboardCenterPoint = (artboard: Rect) => {
   const center = artboard.getCenterPoint();
   const x = center.x - (artboard.left ?? 0);

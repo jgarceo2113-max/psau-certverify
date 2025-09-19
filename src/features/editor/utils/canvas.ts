@@ -7,6 +7,7 @@ import { ObjectPosition } from '../constants/object-alignment';
 import { useCanvasStore } from '../stores/canvas-store';
 import { useTemplateStore } from '../stores/template-store';
 import { SnapContext } from '../types';
+import { getArtboardSnapshot } from './artboard';
 import { relativePanToKeepCenter } from './viewport';
 
 export const loadCanvasFromTemplate = async (
@@ -380,22 +381,32 @@ export const ungroupObjects = () => {
   canvas.requestRenderAll();
 };
 
+const canvasToJSON = (canvas: Canvas) => {
+  const clipPath = canvas.clipPath;
+  canvas.clipPath = undefined;
+  const json = canvas.toJSON();
+  canvas.clipPath = clipPath;
+
+  return json;
+};
+
 export const saveCanvas = async (user: Models.User<Models.Preferences>) => {
-  const { canvas, artboardPreview, setSaveStatus } = useCanvasStore.getState();
+  const { canvas, artboard, setSaveStatus } = useCanvasStore.getState();
   const { name, size, meta, id, setId } = useTemplateStore.getState();
-  if (!name || !size) return;
 
-  if (!canvas || !artboardPreview) return;
+  if (!canvas || !artboard || !name || !size) return;
+  const screenshotB64 = getArtboardSnapshot(canvas, artboard);
 
-  const templateData = canvas.toJSON();
+  const templateData = canvasToJSON(canvas);
   const jsonBlob = new Blob([JSON.stringify(templateData)], {
     type: 'application/json',
   });
+
   const jsonFile = new File([jsonBlob], 'template.json', {
     type: 'application/json',
   });
 
-  const imgBlob = base64ToBlob(artboardPreview, 'image/jpeg');
+  const imgBlob = base64ToBlob(screenshotB64, 'image/jpeg');
   const screenshotFile = new File([imgBlob], 'screenshot.jpg', {
     type: 'image/jpeg',
   });

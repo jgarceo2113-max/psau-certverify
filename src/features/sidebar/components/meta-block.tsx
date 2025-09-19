@@ -5,7 +5,19 @@ import { PageMeta } from '../config';
 
 const MetaBlock = () => {
   const pathname = usePathname();
-  const page = PageMeta[pathname];
+
+  // First try exact match
+  let page = PageMeta[pathname];
+
+  // If no exact match, try to find closest parent
+  if (!page) {
+    const entry = Object.entries(PageMeta).find(([key]) =>
+      pathname.startsWith(key + '/'),
+    );
+    if (entry) {
+      page = entry[1];
+    }
+  }
 
   if (!page) return null;
 
