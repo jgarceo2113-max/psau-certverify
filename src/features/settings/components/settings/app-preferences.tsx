@@ -20,7 +20,7 @@ const ToggleFields: Record<
 > = {
   autoSave: {
     label: 'Auto Save',
-    description: 'Automatically save your work at regular intervals.',
+    description: 'Automatically save your work every 5 minutes.',
   },
   checkerboardBackground: {
     label: 'Checkerboard Background',

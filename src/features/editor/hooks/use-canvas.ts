@@ -1,3 +1,5 @@
+import { useUser } from '@/contexts';
+import { useSettingsStore } from '@/features/settings/stores';
 import { useToastStore } from '@/stores/toast-store';
 import { Canvas, Line, Rect } from 'fabric';
 import { notFound } from 'next/navigation';
@@ -14,6 +16,7 @@ import {
   createArtboard,
   loadCanvasFromTemplate,
   protectArtboard,
+  saveCanvas,
 } from '../utils';
 
 interface UseCanvas {
@@ -29,6 +32,8 @@ export const useCanvas = (): UseCanvas => {
   );
   const setCanvas = useCanvasStore((s) => s.setCanvas);
   const setArtboard = useCanvasStore((s) => s.setArtboard);
+  const isAutoSaving = useSettingsStore((s) => s.preferences.autoSave);
+  const { user } = useUser();
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
@@ -152,6 +157,22 @@ export const useCanvas = (): UseCanvas => {
       canvasInstanceRef.current = null;
     };
   }, [size, name, jsonId]);
+
+  useEffect(() => {
+    const canvas = canvasInstanceRef.current;
+    if (!canvas || !user || !isAutoSaving) return;
+
+    const autoSaveInterval = setInterval(
+      () => {
+        saveCanvas(user).catch(console.error);
+      },
+      5 * 60 * 1000,
+    ); // 5 minutes
+
+    return () => {
+      clearInterval(autoSaveInterval);
+    };
+  }, [user, isAutoSaving]);
 
   return { canvasRef, canvasContainerRef };
 };
