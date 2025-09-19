@@ -35,11 +35,12 @@ export const formatToRelativeTimestamp = (
 
 export const formatToReadableTimestamp = (
   input: string | number | Date,
+  month: Intl.DateTimeFormatOptions['month'] = 'long',
 ): string => {
   const date = new Date(input);
   return date.toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
+    month,
     day: 'numeric',
   });
 };
@@ -77,4 +78,71 @@ export const toKebabCase = (str: string): string => {
     .replace(/[^a-z0-9\s\-_]/g, '') // Remove special characters except spaces, dashes, underscores
     .replace(/[\s\-_]+/g, '-') // Replace spaces, dashes, underscores with single dash
     .replace(/^-+|-+$/g, ''); // Remove leading/trailing dashes
+};
+
+export const throttle = <T extends (...args: any[]) => void>(
+  func: T,
+  limit: number,
+): T & { cancel: () => void } => {
+  let inThrottle: boolean;
+  let lastArgs: Parameters<T> | null = null;
+
+  const throttledFunction = ((...args: Parameters<T>) => {
+    if (!inThrottle) {
+      func(...args);
+      inThrottle = true;
+      setTimeout(() => {
+        inThrottle = false;
+        if (lastArgs) {
+          func(...lastArgs);
+          lastArgs = null;
+        }
+      }, limit);
+    } else {
+      lastArgs = args;
+    }
+  }) as T & { cancel: () => void };
+
+  throttledFunction.cancel = () => {
+    inThrottle = false;
+    lastArgs = null;
+  };
+
+  return throttledFunction;
+};
+
+export const debounce = <T extends (...args: any[]) => void>(
+  func: T,
+  delay: number,
+): T & { cancel: () => void } => {
+  let timeoutId: NodeJS.Timeout | null = null;
+
+  const debouncedFunction = ((...args: Parameters<T>) => {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+    }
+
+    timeoutId = setTimeout(() => {
+      func(...args);
+    }, delay);
+  }) as T & { cancel: () => void };
+
+  debouncedFunction.cancel = () => {
+    if (timeoutId) {
+      clearTimeout(timeoutId);
+      timeoutId = null;
+    }
+  };
+
+  return debouncedFunction;
+};
+
+export const base64ToBlob = (base64: string, mime: string) => {
+  const byteString = atob(base64.split(',')[1] ?? base64); // remove prefix if exists
+  const ab = new ArrayBuffer(byteString.length);
+  const ia = new Uint8Array(ab);
+  for (let i = 0; i < byteString.length; i++) {
+    ia[i] = byteString.charCodeAt(i);
+  }
+  return new Blob([ab], { type: mime });
 };
