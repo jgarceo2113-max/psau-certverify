@@ -46,9 +46,7 @@ const templateFormSchema = z.object({
   paperSize: z.enum(PaperSizeLabels, {
     message: 'Paper size is required',
   }),
-  orientation: z.enum(['0', '1'], {
-    message: 'Orientation is required',
-  }),
+  isPortrait: z.boolean({ message: 'Orientation is required' }),
   searchTags: z
     .array(z.string().min(1))
     .max(20, { message: 'Maximum 20 tags allowed' })
@@ -249,7 +247,7 @@ const OrientationField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField
       control={form.control}
-      name='orientation'
+      name='isPortrait'
       render={({ field }) => (
         <FormItem>
           <FormLabel>Orientation</FormLabel>
@@ -258,13 +256,17 @@ const OrientationField = memo(
               variant='outline'
               type='single'
               className='w-full'
-              value={field.value}
-              onValueChange={field.onChange}
+              value={String(field.value)}
+              onValueChange={(v) =>
+                field.onChange(
+                  v === 'true' ? true : v === 'false' ? false : null,
+                )
+              }
             >
-              <ToggleGroupItem value='0' className='flex-1'>
+              <ToggleGroupItem value='true' className='flex-1'>
                 Portrait
               </ToggleGroupItem>
-              <ToggleGroupItem value='1' className='flex-1'>
+              <ToggleGroupItem value='false' className='flex-1'>
                 Landscape
               </ToggleGroupItem>
             </ToggleGroup>
@@ -309,7 +311,7 @@ const CreateTemplateDialog = ({
     defaultValues: {
       name: '',
       paperSize: 'a4',
-      orientation: '0',
+      isPortrait: false,
       searchTags: [],
     },
     mode: 'onChange',

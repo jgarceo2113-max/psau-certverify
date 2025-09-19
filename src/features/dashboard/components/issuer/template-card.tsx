@@ -10,7 +10,10 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { formatToRelativeTimestamp } from '@/lib/utils';
+import {
+  formatToReadableTimestamp,
+  formatToRelativeTimestamp,
+} from '@/lib/utils';
 import {
   ClockIcon,
   EditIcon,
@@ -18,14 +21,16 @@ import {
   MoreHorizontalIcon,
   PlayIcon,
   Trash2Icon,
-  User2Icon,
 } from 'lucide-react';
+import Image from 'next/image';
 import { memo, useCallback } from 'react';
 import { TemplateActions, TemplateData } from '../../types';
 import { Tags as TemplateTags } from '../shared';
 
 const TemplateImage = memo<{ src: string; alt: string }>(({ src, alt }) => (
-  <img
+  <Image
+    width={200}
+    height={150}
     draggable={false}
     className='bg-secondary aspect-[4/3] h-auto w-full object-cover object-top text-sm'
     src={src}
@@ -45,20 +50,18 @@ const TemplateTitle = memo<{ title: string }>(({ title }) => (
 ));
 TemplateTitle.displayName = 'Title';
 
-const TemplateMetadata = memo<{ author: string; createdAt: string }>(
-  ({ author, createdAt }) => (
-    <div className='text-muted-foreground flex items-center gap-3 text-xs'>
-      <div className='flex min-w-0 items-center gap-1'>
-        <User2Icon className='size-3 flex-none' />
-        <span className='truncate'>{author}</span>
-      </div>
-      <div className='flex flex-shrink-0 items-center gap-1'>
-        <ClockIcon className='size-3 flex-none' />
-        <span>{formatToRelativeTimestamp(createdAt)}</span>
-      </div>
+const TemplateMetadata = memo<
+  Pick<TemplateData['meta'], 'date_created' | 'date_modified'>
+>(({ date_created, date_modified }) => (
+  <div className='text-muted-foreground flex items-center gap-3 text-xs'>
+    <div className='flex flex-shrink-0 items-center gap-1'>
+      <ClockIcon className='size-3 flex-none' />
+      <span>{formatToReadableTimestamp(date_created, 'short')}</span>
     </div>
-  ),
-);
+    <span>&bull;</span>
+    <span className='flex flex-shrink-0'>{`Modified ${formatToRelativeTimestamp(date_modified)}`}</span>
+  </div>
+));
 TemplateMetadata.displayName = 'TemplateMeta';
 
 const TemplateDropdownMenu = memo<{
@@ -69,9 +72,12 @@ const TemplateDropdownMenu = memo<{
 }>(({ onUseTemplate, onEditTemplate, onViewProperties, onDeleteTemplate }) => (
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
-      <Button variant='ghost' size='sm' className='!size-8'>
+      {/* <Button variant='ghost' size='sm' className='!size-8'>
         <MoreHorizontalIcon className='size-4' />
-      </Button>
+      </Button> */}
+      <button>
+        <MoreHorizontalIcon className='size-4' />
+      </button>
     </DropdownMenuTrigger>
     <DropdownMenuContent align='end'>
       <DropdownMenuItem onClick={onUseTemplate}>
@@ -120,7 +126,7 @@ const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
     template,
   }) => {
     const { id, meta, name, preview } = template;
-    const { tags, date_created, author } = meta;
+    const { searchTags, date_created, date_modified } = meta;
 
     const handleUseTemplate = useCallback(() => {
       onUseTemplate?.(id);
@@ -139,15 +145,21 @@ const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
     }, [id, onDeleteTemplate]);
 
     return (
-      <div className='w-full'>
-        <div className='bg-card text-card-foreground flex flex-col gap-3 overflow-hidden rounded-xl border shadow-sm'>
-          <TemplateImage src={preview} alt={`${name} preview`} />
+      <div className='w-full h-full'>
+        <div className='bg-card h-full text-card-foreground flex flex-col gap-3 overflow-hidden rounded-xl border shadow-sm'>
+          <TemplateImage
+            src={`/api/templates/cover?fileId=${preview}`}
+            alt={`${name} preview`}
+          />
 
-          <div className='space-y-4 p-4'>
+          <div className='flex flex-1 flex-col justify-between gap-4 p-4'>
             <div className='flex items-start gap-3'>
               <div className='min-w-0 flex-1'>
                 <TemplateTitle title={name} />
-                <TemplateMetadata author={author} createdAt={date_created} />
+                <TemplateMetadata
+                  date_modified={date_modified}
+                  date_created={date_created}
+                />
               </div>
 
               <TemplateDropdownMenu
@@ -158,7 +170,7 @@ const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
               />
             </div>
 
-            <TemplateTags tags={tags} />
+            {searchTags && <TemplateTags tags={searchTags} />}
 
             <TemplateQuickActions
               onUseTemplate={handleUseTemplate}

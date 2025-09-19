@@ -23,7 +23,6 @@ import {
   type LucideIcon,
   RatioIcon,
   TagIcon,
-  User2Icon,
 } from 'lucide-react';
 import { memo, useCallback, useMemo } from 'react';
 import { Tags } from '../../components/shared';
@@ -41,14 +40,14 @@ const PropertyRow = memo<{
   return (
     <>
       <div className='flex items-center gap-2'>
-        <Icon className='size-4' /> <span>{label}</span>
+        <Icon className='size-4 hidden sm:block' /> <span>{label}</span>
       </div>
       {children ? (
-        <>{children}</>
+        <div className='mb-2 sm:mb-0'>{children}</div>
       ) : (
         <span
           className={cn(
-            'text-muted-foreground line-clamp-2 break-all',
+            'text-muted-foreground line-clamp-2 break-all mb-2 sm:mb-0',
             className,
           )}
         >
@@ -102,7 +101,7 @@ const PropertiesDialog = memo<
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className='h-[350px] pr-4 mb-4'>
-          <div className='grid grid-cols-[auto_1fr] items-start gap-x-2 lg:gap-x-4 gap-y-3 py-5 text-sm'>
+          <div className='grid grid-cols-1 sm:grid-cols-[auto_1fr] items-start gap-x-2 lg:gap-x-4 sm:gap-y-3 text-sm'>
             <PropertyRow
               icon={IdCardIcon}
               label='Template ID'
@@ -113,12 +112,6 @@ const PropertiesDialog = memo<
               label='Name'
               value={template.name}
             />
-            <PropertyRow
-              icon={User2Icon}
-              label='Author'
-              value={template.meta.author}
-            />
-
             <PropertyRow icon={Clock3Icon} label='Created'>
               <div>
                 <p className='text-muted-foreground line-clamp-2 break-all'>
@@ -156,7 +149,7 @@ const PropertiesDialog = memo<
             />
 
             <PropertyRow icon={TagIcon} label='Search Tags'>
-              <Tags tags={template.meta.tags} maxTag={5} />
+              <Tags tags={template.meta.searchTags} maxTag={5} />
             </PropertyRow>
           </div>
         </ScrollArea>

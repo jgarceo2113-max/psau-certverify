@@ -2,10 +2,13 @@
 
 import { deleteTemplateById, getAllTemplates } from '@/actions';
 import { Button } from '@/components/ui/button';
+import { useTemplateStore } from '@/features/editor/stores';
 import { useToastStore } from '@/stores/toast-store';
 import { PlusIcon } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
+import { PaperSizeMap } from '../../constans';
 import {
   CreateTemplateDialog,
   DeleteDialog,
@@ -41,6 +44,8 @@ const TemplateManager = () => {
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateData | null>(
     null,
   );
+  const router = useRouter();
+
   const { start, stop, error } = useToastStore(
     useShallow((s) => ({
       start: s.start,
@@ -68,16 +73,57 @@ const TemplateManager = () => {
 
   useEffect(() => fetchAllTemplates, []);
 
-  const handleCreateTemplate = useCallback((template: TemplateFormType) => {
-    alert(JSON.stringify(template));
-  }, []);
+  const handleCreateTemplate = useCallback(
+    (template: TemplateFormType) => {
+      const { setName, setSize, setMeta, setId, setJsonId } =
+        useTemplateStore.getState();
+      const { labelSize, ...size } = PaperSizeMap[template.paperSize];
+
+      const isPortrait = template.isPortrait;
+      const w = isPortrait ? size.width : size.height;
+      const h = isPortrait ? size.height : size.width;
+
+      setName(template.name);
+      setSize(w, h, size.label);
+      setMeta({
+        searchTags: template.searchTags,
+        isPortrait: template.isPortrait,
+      });
+      setId(null);
+      setJsonId(null);
+
+      router.push('/app/editor');
+      start('Creating new template...');
+    },
+    [router, start],
+  );
 
   const handleUseTemplate = useCallback((id: TemplateId) => {
     alert(`USING ${id}`);
   }, []);
-  const handleEditTemplate = useCallback((id: TemplateId) => {
-    alert(`EDITING ${id}`);
-  }, []);
+  const handleEditTemplate = useCallback(
+    (id: TemplateId) => {
+      if (!id || !data.templates) return;
+      const selected = data.templates.filter((t) => t.id === id)[0];
+
+      if (selected) {
+        const { setName, setSize, setMeta, setId, setJsonId } =
+          useTemplateStore.getState();
+
+        setId(selected.id);
+        setJsonId(selected.json);
+        setName(selected.name);
+
+        const size = selected.meta.size;
+        setSize(size.w, size.h, size.paper);
+        setMeta(selected.meta);
+
+        router.push('/app/editor');
+        start('Loading Template');
+      }
+    },
+    [data.templates],
+  );
   const handleDeleteTemplate = useCallback(
     (id: TemplateId) => {
       if (!data.templates) return;
@@ -94,12 +140,21 @@ const TemplateManager = () => {
     try {
       start('Deleting Template');
       await deleteTemplateById(selectedTemplate.id);
-      stop('Deleted succesfully');
+
+      // Optimistically remove from local state
+      setData((prev) => ({
+        ...prev,
+        templates: prev.templates
+          ? prev.templates.filter((t) => t.id !== selectedTemplate.id)
+          : [],
+      }));
+
+      stop('Deleted successfully');
     } catch (err) {
       console.error(err);
       error('Delete failed!', 'Something went wrong');
     }
-  }, [selectedTemplate, start, stop, error]);
+  }, [selectedTemplate, start, stop, error, setData]);
 
   return (
     <div className='space-y-4'>

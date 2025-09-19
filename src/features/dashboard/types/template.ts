@@ -1,15 +1,13 @@
 export interface TemplateMeta {
-  author: string;
   date_created: string;
   date_modified: string;
-  isShared: boolean;
   isPortrait: boolean;
   size: {
     w: number;
     h: number;
     paper: string;
   };
-  tags: string[];
+  searchTags: string[];
 }
 
 export interface TemplateData {
