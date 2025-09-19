@@ -238,18 +238,26 @@ export async function saveTemplate(formData: FormData, user: User) {
 
     // Delete old template file
     if (existingData?.jsonFileId) {
-      await storage.deleteFile({
-        bucketId: TemplateBucket!,
-        fileId: existingData.jsonFileId,
-      });
+      try {
+        await storage.deleteFile({
+          bucketId: TemplateBucket!,
+          fileId: existingData.jsonFileId,
+        });
+      } catch (err) {
+        console.error('Cant delete JSON template:', err);
+      }
     }
 
     // Delete old cover
-    if (existingData?.screenshotFileId) {
-      await storage.deleteFile({
-        bucketId: CoverBucket!,
-        fileId: existingData.screenshotFileId,
-      });
+    if (existingData?.coverFileId) {
+      try {
+        await storage.deleteFile({
+          bucketId: CoverBucket!,
+          fileId: existingData.coverFileId,
+        });
+      } catch (err) {
+        console.error('Cant delete cover image:', err);
+      }
     }
 
     const updateData: Record<string, any> = {
