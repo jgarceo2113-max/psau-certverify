@@ -1,5 +1,3 @@
-// /app/api/avatars/route.ts
-
 import { createAdminClient } from '@/lib/server/appwrite';
 import { unstable_cache } from 'next/cache';
 import { NextResponse } from 'next/server';
