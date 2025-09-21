@@ -1,22 +1,25 @@
-import { TextProps, TOptions } from 'fabric';
+import { RectProps, TextProps, TOptions } from 'fabric';
 import { PlaceholderVariant } from '../types';
 import { OBJECT_SIZE } from './shapes';
-import { DEFAULT_FONT_COLOR, DEFAULT_FONT_FAMILY, DEFAULT_FONT_SIZE } from './text';
+import {
+  DEFAULT_FONT_COLOR,
+  DEFAULT_FONT_FAMILY,
+  DEFAULT_FONT_SIZE,
+} from './text';
 
 export const PLACEHOLDER_CONFIG: TOptions<TextProps> = {
   textAlign: 'center',
   fill: DEFAULT_FONT_COLOR,
   fontSize: DEFAULT_FONT_SIZE,
-  fontFamily: DEFAULT_FONT_FAMILY
+  fontFamily: DEFAULT_FONT_FAMILY,
 };
 
-export const QR_CODE_STYLE: TOptions<TextProps> = {
+export const QR_CODE_STYLE: TOptions<RectProps> = {
   width: OBJECT_SIZE,
   height: OBJECT_SIZE,
   hasBorders: true,
   hasControls: true,
-  backgroundColor: '#7F7F7F',
-  fill: '#FFFFFF',
+  fill: '#7F7F7F',
 };
 
 export const QR_CODE_CONTROLS: Record<string, boolean> = {
@@ -26,9 +29,11 @@ export const QR_CODE_CONTROLS: Record<string, boolean> = {
   mr: false,
 };
 
-export const VARIANT_CONFIG: Record<PlaceholderVariant, TOptions<TextProps>> = {
+export const VARIANT_CONFIG: Record<
+  Exclude<PlaceholderVariant, 'qr-code'>,
+  TOptions<TextProps>
+> = {
   recipient: { text: '{{recipient}}', name: 'Recipient' },
   'certificate-id': { text: '{{certificate-id}}', name: 'Certificate ID' },
-  'qr-code': { text: '{{qr-code}}', name: 'QR Code' },
   custom: { text: '{{custom}}', name: 'Custom' },
 } as const;

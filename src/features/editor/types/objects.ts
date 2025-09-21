@@ -1,10 +1,20 @@
-import { ActiveSelection, Ellipse, FabricObject, FabricText, Line, Polygon, Rect, Triangle } from 'fabric';
+import {
+  ActiveSelection,
+  Ellipse,
+  FabricObject,
+  FabricText,
+  Line,
+  Polygon,
+  Rect,
+  Triangle,
+} from 'fabric';
 import type { LucideIcon } from 'lucide-react';
 import { ShapeItems } from '../constants/shapes';
 
 /* ------------------------------- Type Guards ------------------------------ */
-export const isActiveSelection = (obj: FabricObject | null): obj is ActiveSelection =>
-  obj?.type?.toLowerCase() === 'activeselection';
+export const isActiveSelection = (
+  obj: FabricObject | null,
+): obj is ActiveSelection => obj?.type?.toLowerCase() === 'activeselection';
 
 export const isEllipse = (obj: FabricObject | null): obj is Ellipse =>
   obj?.type?.toLowerCase() === 'ellipse';
@@ -19,16 +29,21 @@ export const isPlaceholder = (obj: FabricObject | null): obj is Placeholder =>
   !!(obj as Placeholder)?.isPlaceholder;
 
 export const isShape = (
-  obj: FabricObject | null
+  obj: FabricObject | null,
 ): obj is Rect | Ellipse | Triangle | Line | Polygon =>
   !!obj &&
-  ['rect', 'ellipse', 'triangle', 'line', 'polygon'].includes(obj.type?.toLowerCase());
+  ['rect', 'ellipse', 'triangle', 'line', 'polygon'].includes(
+    obj.type?.toLowerCase(),
+  );
 
 export const isText = (obj: FabricObject | null): obj is FabricText =>
   !!obj &&
-  (isPlaceholder(obj) || ['text', 'textbox', 'i-text'].includes(obj.type?.toLowerCase()));
+  (isPlaceholder(obj) ||
+    ['text', 'textbox', 'i-text'].includes(obj.type?.toLowerCase()));
 
-export const isCustomPlaceholder = (obj: FabricObject | null): obj is Placeholder =>
+export const isCustomPlaceholder = (
+  obj: FabricObject | null,
+): obj is Placeholder =>
   !!obj && isPlaceholder(obj) && obj.variant === 'custom';
 
 /* ---------------------------------- Text ---------------------------------- */
@@ -36,13 +51,13 @@ export type TextAlignment = 'left' | 'center' | 'right' | 'justify';
 export type TextStyle = 'bold' | 'underline' | 'italic' | 'linethrough';
 
 export interface AlignmentOption {
-	value: TextAlignment;
-	icon: LucideIcon;
+  value: TextAlignment;
+  icon: LucideIcon;
 }
 
 export interface StyleOption {
-	value: TextStyle;
-	icon: LucideIcon;
+  value: TextStyle;
+  icon: LucideIcon;
 }
 
 /* ------------------------------ Shape Config ------------------------------ */
@@ -50,39 +65,40 @@ export type ShapeType = keyof typeof ShapeItems;
 export type ShapeObject = Rect | Ellipse | Triangle | Line | Polygon;
 
 export type ShapeConstructor =
-	| typeof Rect
-	| typeof Ellipse
-	| typeof Triangle
-	| typeof Line
-	| typeof Polygon;
+  | typeof Rect
+  | typeof Ellipse
+  | typeof Triangle
+  | typeof Line
+  | typeof Polygon;
 
 export type ShapeConfig = {
-	type: ShapeConstructor;
-	width?: number;
-	height?: number;
-	radius?: number;
-	rx?: number;
-	ry?: number;
-	points?: [number, number, number, number];
-	strokeWidth?: number;
+  type: ShapeConstructor;
+  width?: number;
+  height?: number;
+  radius?: number;
+  rx?: number;
+  ry?: number;
+  points?: [number, number, number, number];
+  strokeWidth?: number;
 };
 
 export interface CustomPolygon extends Polygon {
-	polygonType?: 'regular' | 'star';
-	sides?: number;
-	starInset?: number;
-	isPolygon?: boolean;
+  polygonType?: 'regular' | 'star';
+  sides?: number;
+  starInset?: number;
+  isPolygon?: boolean;
 }
 
 /* ------------------------------ Placeholders ------------------------------ */
 export type PlaceholderVariant =
-	| 'recipient'
-	| 'qr-code'
-	| 'certificate-id'
-	| 'custom';
+  | 'recipient'
+  | 'qr-code'
+  | 'certificate-id'
+  | 'custom';
 
-export interface Placeholder extends FabricText {
-	isPlaceholder?: boolean;
-	placeholderName?: string;
-	variant?: PlaceholderVariant;
-}
+export type Placeholder = (FabricText | Rect) & {
+  isPlaceholder?: boolean;
+  placeholderName?: string;
+  variant: PlaceholderVariant;
+  placeholderId: string;
+};

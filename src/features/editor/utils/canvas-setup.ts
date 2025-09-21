@@ -26,6 +26,7 @@ export const applyDefaults = () => {
     'isPlaceholder',
     'placeholderName',
     'variant',
+    'placeholderId',
     'polygonType',
     'variant',
     'sides',
