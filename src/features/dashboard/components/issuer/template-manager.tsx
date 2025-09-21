@@ -104,9 +104,10 @@ const TemplateManager = () => {
       const selected = data.templates.filter((t) => t.id === id)[0];
       if (selected) {
         router.push(`/app/mapping/${selected.json}`);
+        start('Loading Template');
       }
     },
-    [data.templates, router],
+    [data.templates, router, start],
   );
   const handleEditTemplate = useCallback(
     (id: TemplateId) => {
