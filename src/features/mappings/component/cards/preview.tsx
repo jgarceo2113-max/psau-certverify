@@ -1,98 +1,125 @@
 'use client';
 
-import { Badge } from '@/components/ui/badge';
-import { useMemo } from 'react';
+import { LoadingButton } from '@/components/shared/loading-button';
+import { ImageZoom } from '@/components/ui/shadcn-io/image-zoom';
+import Image from 'next/image';
+import { useCallback, useEffect, useState } from 'react';
 import { useData } from '../../contexts';
 import { CardWrapper } from '../layout/card-wrapper';
 
 const Preview = () => {
-  const { state, placeholders } = useData();
+  const { state, generatePreview } = useData();
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const activeRow = useMemo(
-    () => state.data.find((row) => row.id === state.activeRowId),
-    [state.data, state.activeRowId],
-  );
-
-  const getPreviewValue = (placeholderKey: string): string => {
-    const mapping = state.placeholderMappings.find(
-      (m) => m.placeholderKey === placeholderKey,
-    );
-    if (!mapping || !activeRow) return '';
-
-    if (state.mode === 'manual') {
-      // In manual mode, use the direct field value
-      return activeRow[placeholderKey] || '';
-    } else {
-      // In file mode, concatenate mapped columns
-      const values = mapping.columns
-        .map((column) => activeRow[column] || '')
-        .filter((value) => String(value).trim() !== '');
-
-      return values.join(mapping.separator || ' ');
+  // Memoized cleanup function
+  const cleanupUrl = useCallback((url: string) => {
+    try {
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.warn('Failed to revoke URL:', err);
     }
-  };
+  }, []);
 
-  if (!activeRow)
-    return (
-      <CardWrapper group='livePreview'>
-        <></>
-      </CardWrapper>
-    );
+  const handleGeneratePreview = useCallback(async () => {
+    if (!state.activeRowId || isGenerating) return;
+
+    setIsGenerating(true);
+    setError(null);
+
+    try {
+      // Clean up previous URL
+      if (previewUrl) {
+        cleanupUrl(previewUrl);
+        setPreviewUrl(null);
+      }
+
+      const url = await generatePreview(state.activeRowId);
+      setPreviewUrl(url);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : 'Failed to generate preview';
+      setError(message);
+      console.error('Preview generation error:', error);
+    } finally {
+      setIsGenerating(false);
+    }
+  }, [
+    state.activeRowId,
+    generatePreview,
+    previewUrl,
+    cleanupUrl,
+    isGenerating,
+  ]);
+
+  // Auto-generate when conditions are met
+  useEffect(() => {
+    if (
+      !state.loading &&
+      state.activeRowId &&
+      !previewUrl &&
+      !isGenerating &&
+      !error
+    ) {
+      handleGeneratePreview();
+    }
+  }, [
+    state.loading,
+    state.activeRowId,
+    previewUrl,
+    isGenerating,
+    error,
+    handleGeneratePreview,
+  ]);
+
+  // Clear preview when active row changes
+  useEffect(() => {
+    if (previewUrl) {
+      cleanupUrl(previewUrl);
+      setPreviewUrl(null);
+      setError(null);
+    }
+  }, [state.activeRowId, cleanupUrl]);
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (previewUrl) {
+        cleanupUrl(previewUrl);
+      }
+    };
+  }, [previewUrl, cleanupUrl]);
 
   return (
-    <CardWrapper group='livePreview'>
-      {placeholders.map((placeholder) => {
-        const value = getPreviewValue(placeholder.key);
-        const mapping = state.placeholderMappings.find(
-          (m) => m.placeholderKey === placeholder.key,
-        );
-        const hasMapping =
-          state.mode === 'file' ? (mapping?.columns.length || 0) > 0 : true;
-
-        return (
-          <div key={placeholder.key} className='space-y-2'>
-            <div className='flex items-center justify-between'>
-              <label className='text-sm font-medium text-muted-foreground'>
-                {placeholder.label}
-              </label>
-              {state.mode === 'file' &&
-                mapping &&
-                mapping.columns.length > 0 && (
-                  <div className='flex gap-1'>
-                    {mapping.columns.map((column, index) => (
-                      <Badge
-                        key={`${column}-${index}`}
-                        variant='outline'
-                        className='text-xs'
-                      >
-                        {column}
-                      </Badge>
-                    ))}
-                  </div>
-                )}
-            </div>
-            <div
-              className={`p-3 rounded-md border min-h-[40px] flex items-center ${
-                hasMapping && value
-                  ? 'bg-background border-border'
-                  : 'bg-muted/50 border-muted-foreground/20'
-              }`}
-            >
-              {hasMapping && value ? (
-                <span className='text-sm'>{value}</span>
-              ) : (
-                <span className='text-sm text-muted-foreground italic'>
-                  {state.mode === 'file'
-                    ? hasMapping
-                      ? 'No data'
-                      : 'No columns mapped'
-                    : 'No data entered'}
-                </span>
-              )}
-            </div>
+    <CardWrapper group='livePreview' className='space-y-2'>
+      {previewUrl ? (
+        <ImageZoom>
+          <div className='aspect-video overflow-hidden rounded-sm border bg-secondary'>
+            <Image
+              width={200}
+              height={150}
+              className='h-full w-full object-contain shadow'
+              src={previewUrl}
+              alt='Template preview'
+              draggable={false}
+            />
           </div>
-        );
-      })}
+        </ImageZoom>
+      ) : (
+        <div className='aspect-video overflow-hidden rounded-sm border bg-secondary' />
+      )}
+
+      <LoadingButton
+        onClick={handleGeneratePreview}
+        disabled={!state.activeRowId}
+        className='w-full'
+        variant={error ? 'destructive' : 'default'}
+        showLoader
+        loading={isGenerating || state.loading}
+        loadingLabel='Generating'
+        label={error ? 'Retry Generate' : 'Generate Preview'}
+      />
     </CardWrapper>
   );
 };

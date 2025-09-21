@@ -226,6 +226,8 @@ export const FieldMapping = memo(() => {
     [state.placeholderMappings],
   );
 
+  if (state.mode === 'manual') return null;
+
   if (availableColumns.length === 0) {
     return (
       <CardWrapper group='fieldMapping'>
@@ -247,6 +249,8 @@ export const FieldMapping = memo(() => {
 
       <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
         {placeholders.map((placeholder) => {
+          if (!placeholder.mappable) return;
+
           const mapping = mappingLookup[placeholder.key];
           return (
             <PlaceholderDropZone

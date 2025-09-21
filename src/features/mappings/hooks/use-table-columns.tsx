@@ -4,7 +4,12 @@ import type { ColumnDef } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import { DataRow } from '../contexts';
 
-export const useTableColumns = (data: DataRow[]): ColumnDef<DataRow>[] => {
+type ColumnHeaderMap = Record<string, string>;
+
+export const useTableColumns = (
+  data: DataRow[],
+  headerMap: ColumnHeaderMap = {},
+): ColumnDef<DataRow>[] => {
   return useMemo(() => {
     if (data.length === 0) return [];
 
@@ -21,7 +26,7 @@ export const useTableColumns = (data: DataRow[]): ColumnDef<DataRow>[] => {
     // Create columns for each key
     return Array.from(allKeys).map((key) => ({
       accessorKey: key,
-      header: key.charAt(0).toUpperCase() + key.slice(1),
+      header: headerMap[key] || key.charAt(0).toUpperCase() + key.slice(1),
       cell: ({ row }) => {
         const value = row.getValue(key);
         return (

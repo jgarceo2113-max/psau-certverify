@@ -1,7 +1,15 @@
-import { DataInput, DataTable, FieldMapping, Preview } from './component';
-import { DataProvider, Placeholder } from './contexts';
+'use client';
 
-const Mappings = () => {
+import { memo } from 'react';
+import { DataInput, DataTable, FieldMapping, Preview } from './component';
+import { DataProvider, useData } from './contexts';
+
+const Mappings = memo(() => {
+  const { state } = useData();
+
+  if (state.loading) return <div>Loading template...</div>;
+  if (state.error) return <div>Error: {state.error}</div>;
+
   return (
     <div className='grid grid-cols-1 lg:grid-cols-6 gap-6'>
       <div className='lg:col-span-4 space-y-6'>
@@ -16,18 +24,14 @@ const Mappings = () => {
       </div>
     </div>
   );
+});
+
+const ClientMappings = ({ id }: { id: string }) => {
+  return (
+    <DataProvider id={id}>
+      <Mappings />
+    </DataProvider>
+  );
 };
 
-// Default placeholders (can be overridden)
-export const DEFAULT_PLACEHOLDERS: Placeholder[] = [
-  { key: 'name', label: 'Name' },
-  { key: 'email', label: 'Email' },
-];
-
-const MappingsPage = () => (
-  <DataProvider placeholders={DEFAULT_PLACEHOLDERS}>
-    <Mappings />
-  </DataProvider>
-);
-
-export { MappingsPage };
+export { ClientMappings as MappingsPage };

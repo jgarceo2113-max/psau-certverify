@@ -127,10 +127,17 @@ const TableHeaderComponent = memo<{ table: any }>(({ table }) => (
 ));
 
 const DataTable = memo(() => {
-  const { state } = useData();
+  const { state, placeholders } = useData();
   const { setActiveRow, deleteRow } = useAppActions();
 
-  const columns = useTableColumns(state.data);
+  const placeholderMap = useMemo(() => {
+    return placeholders.reduce<Record<string, string>>((acc, ph) => {
+      acc[ph.key] = ph.label;
+      return acc;
+    }, {});
+  }, [placeholders]);
+
+  const columns = useTableColumns(state.data, placeholderMap);
 
   const table = useReactTable<DataRow>({
     data: state.data,

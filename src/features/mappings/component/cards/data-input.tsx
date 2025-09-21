@@ -1,6 +1,5 @@
 'use client';
 
-import { Dropzone } from '@/components/shared/dropzone';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -15,19 +14,16 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { FileSpreadsheet, PenLineIcon } from 'lucide-react';
 import { useCallback, useState } from 'react';
-import { toast } from 'sonner';
 import { InputMode, useData } from '../../contexts';
 import { useAppActions } from '../../hooks';
-import { parseFile } from '../../utils';
-import { CardWrapper } from '../layout/card-wrapper';
+import { CardWrapper, FileUpload, ManualInput } from '../layout/';
 
 const DataInput = () => {
   const { state } = useData();
-  const { setMode, setData, clearData } = useAppActions();
+  const { setMode, clearData } = useAppActions();
 
   const [showWarningDialog, setShowWarningDialog] = useState(false);
   const [pendingMode, setPendingMode] = useState<InputMode | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
   const handleTabChange = useCallback(
     (newMode: InputMode) => {
@@ -56,26 +52,6 @@ const DataInput = () => {
     setShowWarningDialog(false);
   }, []);
 
-  const handleFileDrop = useCallback(
-    async (file: File[]) => {
-      const selectedFile = file[0];
-      if (!selectedFile) return;
-      setIsLoading(true);
-
-      try {
-        const parsedData = await parseFile(selectedFile);
-        setData(parsedData);
-      } catch (err) {
-        toast.error(
-          err instanceof Error ? err.message : 'Failed to parse file',
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    },
-    [setData],
-  );
-
   return (
     <>
       <CardWrapper group='dataInput'>
@@ -84,40 +60,20 @@ const DataInput = () => {
           onValueChange={(value) => handleTabChange(value as InputMode)}
         >
           <TabsList className='w-full lg:h-12 mb-5'>
-            <TabsTrigger value='manual' disabled={isLoading}>
+            <TabsTrigger value='manual'>
               <PenLineIcon />
               Manual Input
             </TabsTrigger>
-            <TabsTrigger value='file' disabled={isLoading}>
+            <TabsTrigger value='file'>
               <FileSpreadsheet />
               File Upload
             </TabsTrigger>
           </TabsList>
           <TabsContent value='manual'>
-            <p>Manual</p>
+            <ManualInput />
           </TabsContent>
           <TabsContent value='file'>
-            <Dropzone
-              accept={
-                {
-                  'text/csv': ['.csv'],
-                  'application/vnd.ms-excel': ['.xls'],
-                  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
-                    ['.xlsx'],
-                } as const
-              }
-              className='py-15 mb-1'
-              maxSize={10 * 1024 ** 2}
-              maxFiles={1}
-              processing={isLoading}
-              onFilesRemove={clearData}
-              onFilesUpload={handleFileDrop}
-            />
-            <p className='text-xs text-muted-foreground'>
-              The first row of your uploaded file will be automatically used as
-              column headers for mapping. Data in this row will not be included
-              in the import.
-            </p>
+            <FileUpload />
           </TabsContent>
         </Tabs>
       </CardWrapper>
