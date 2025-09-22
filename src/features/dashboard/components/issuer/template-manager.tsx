@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { deleteTemplateById, getAllTemplates } from '@/actions';
-import { Button } from '@/components/ui/button';
-import { useTemplateStore } from '@/features/editor/stores';
-import { useToastStore } from '@/stores/toast-store';
-import { PlusIcon } from 'lucide-react';
-import { useRouter } from 'next/navigation';
-import { useCallback, useEffect, useState } from 'react';
-import { useShallow } from 'zustand/react/shallow';
-import { PaperSizeMap } from '../../constans';
+import { deleteTemplateById, getAllTemplates } from "@/actions";
+import { Button } from "@/components/ui/button";
+import { useTemplateStore } from "@/features/editor/stores";
+import { useToastStore } from "@/stores/toast-store";
+import { PlusIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+import { PaperSizeMap } from "../../constans";
 import {
   CreateTemplateDialog,
   DeleteDialog,
   TemplateFormType,
-} from '../../dialog';
-import { TemplateData, TemplateId } from '../../types';
-import { TemplateGrid } from './template-grid';
+} from "../../dialog";
+import { TemplateData, TemplateId } from "../../types";
+import { TemplateGrid } from "./template-grid";
 
 export const Header = ({
   onCreateTemplate,
@@ -23,20 +23,20 @@ export const Header = ({
   onCreateTemplate: () => void;
 }) => {
   return (
-    <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
+    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <h3 className='text-2xl font-bold'>Your Templates</h3>
-        <p className='text-muted-foreground mt-1'>
+        <h3 className="text-2xl font-bold">Your Templates</h3>
+        <p className="text-muted-foreground mt-1">
           Create and manage your certificate templates
         </p>
       </div>
-      <Button size='lg' onClick={onCreateTemplate}>
+      <Button size="lg" onClick={onCreateTemplate}>
         <PlusIcon /> Create New Template
       </Button>
     </div>
   );
 };
-Header.displayName = 'TemplateManagerHeader';
+Header.displayName = "TemplateManagerHeader";
 
 const TemplateManager = () => {
   const [showCreate, setShowCreate] = useState(false);
@@ -92,8 +92,8 @@ const TemplateManager = () => {
       setId(null);
       setJsonId(null);
 
-      router.push('/app/editor');
-      start('Creating new template...');
+      router.push("/app/editor");
+      start("Creating new template...");
     },
     [router, start],
   );
@@ -104,7 +104,7 @@ const TemplateManager = () => {
       const selected = data.templates.filter((t) => t.id === id)[0];
       if (selected) {
         router.push(`/app/mapping/${selected.json}`);
-        start('Loading Template');
+        start("Loading Template");
       }
     },
     [data.templates, router, start],
@@ -126,8 +126,8 @@ const TemplateManager = () => {
         setSize(size.w, size.h, size.paper);
         setMeta(selected.meta);
 
-        router.push('/app/editor');
-        start('Loading Template');
+        router.push("/app/editor");
+        start("Loading Template");
       }
     },
     [data.templates],
@@ -146,7 +146,7 @@ const TemplateManager = () => {
   const deleteConfirm = useCallback(async () => {
     if (!selectedTemplate) return;
     try {
-      start('Deleting Template');
+      start("Deleting Template");
       await deleteTemplateById(selectedTemplate.id);
 
       // Optimistically remove from local state
@@ -157,15 +157,15 @@ const TemplateManager = () => {
           : [],
       }));
 
-      stop('Deleted successfully');
+      stop("Deleted successfully");
     } catch (err) {
       console.error(err);
-      error('Delete failed!', 'Something went wrong');
+      error("Delete failed!", "Something went wrong");
     }
   }, [selectedTemplate, start, stop, error, setData]);
 
   return (
-    <div className='space-y-4'>
+    <div className="space-y-4">
       <Header onCreateTemplate={() => setShowCreate(true)} />
 
       <CreateTemplateDialog

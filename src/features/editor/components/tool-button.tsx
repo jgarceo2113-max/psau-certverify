@@ -1,6 +1,10 @@
-import { Button } from '@/components/ui/button';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { memo } from 'react';
+import { Button } from "@/components/ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { memo } from "react";
 
 interface ToolButtonProps extends React.ComponentProps<typeof Button> {
   delay?: number;
@@ -13,7 +17,7 @@ const ToolButton = memo<ToolButtonProps>((props) => {
     <Tooltip delayDuration={delay}>
       <TooltipTrigger disabled={disabled} asChild>
         <Button
-          variant={disabled ? 'secondary' : variant}
+          variant={disabled ? "secondary" : variant}
           disabled={disabled}
           {...rest}
         />
@@ -26,4 +30,3 @@ const ToolButton = memo<ToolButtonProps>((props) => {
 });
 
 export { ToolButton };
-

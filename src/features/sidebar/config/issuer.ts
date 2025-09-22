@@ -3,39 +3,39 @@ import {
   LayoutDashboardIcon,
   SettingsIcon,
   WholeWordIcon,
-} from 'lucide-react';
-import { PageMetaMap, SidebarItem } from '../types/types';
+} from "lucide-react";
+import { PageMetaMap, SidebarItem } from "../types/types";
 
 export const issuerConfig: SidebarItem[] = [
   {
-    href: '/app/dashboard',
-    label: 'Dashboard',
+    href: "/app/dashboard",
+    label: "Dashboard",
     icon: LayoutDashboardIcon,
   },
   {
-    href: '/appcertificates',
-    label: 'Certificates',
+    href: "/appcertificates",
+    label: "Certificates",
     icon: FileTextIcon,
   },
-  { href: '/app/mapping', label: 'Data Mapping', icon: WholeWordIcon },
-  { href: '/app/settings', label: 'Settings', icon: SettingsIcon },
+  { href: "/app/mapping", label: "Data Mapping", icon: WholeWordIcon },
+  { href: "/app/settings", label: "Settings", icon: SettingsIcon },
 ];
 
 export const issuerPageMeta: PageMetaMap = {
-  '/app/dashboard': {
-    title: 'Dashboard',
-    description: 'Manage your templates and projects',
+  "/app/dashboard": {
+    title: "Dashboard",
+    description: "Manage your templates and projects",
   },
-  '/app/certificates': {
-    title: 'Certificate Issuance',
-    description: 'Manage and track all issued certificates',
+  "/app/certificates": {
+    title: "Certificate Issuance",
+    description: "Manage and track all issued certificates",
   },
-  '/app/mapping': {
-    title: 'Data Mapping & Certificate Generation',
-    description: 'Choose how to issue certificates - import or enter manually',
+  "/app/mapping": {
+    title: "Data Mapping & Certificate Generation",
+    description: "Choose how to issue certificates - import or enter manually",
   },
-  '/app/settings': {
-    title: 'Settings',
-    description: 'Customize preferences and appearance',
+  "/app/settings": {
+    title: "Settings",
+    description: "Customize preferences and appearance",
   },
 };

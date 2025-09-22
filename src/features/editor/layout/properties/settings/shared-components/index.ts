@@ -1,3 +1,2 @@
-export * from './property-input';
-export * from './property-slider';
-
+export * from "./property-input";
+export * from "./property-slider";

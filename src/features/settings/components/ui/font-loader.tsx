@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { fontFamilies } from '../../constants/fonts';
+import { useEffect } from "react";
+import { fontFamilies } from "../../constants/fonts";
 
 const FontLoader = () => {
   useEffect(() => {

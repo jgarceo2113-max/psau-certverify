@@ -1,4 +1,4 @@
-import { Canvas, Point, Rect } from 'fabric';
+import { Canvas, Point, Rect } from "fabric";
 
 /**
  * Absolutely centers the artboard in the canvas and applies a given zoom level.
@@ -7,7 +7,7 @@ import { Canvas, Point, Rect } from 'fabric';
 export const resetViewportToArtboard = (
   canvas: Canvas,
   artboard: Rect,
-  zoom: number = 1
+  zoom: number = 1,
 ) => {
   const canvasWidth = canvas.getWidth();
   const canvasHeight = canvas.getHeight();
@@ -31,7 +31,7 @@ export const relativePanToKeepCenter = (
   prevWidth: number,
   prevHeight: number,
   newWidth: number,
-  newHeight: number
+  newHeight: number,
 ) => {
   const dx = (newWidth - prevWidth) / 2;
   const dy = (newHeight - prevHeight) / 2;
@@ -39,4 +39,3 @@ export const relativePanToKeepCenter = (
   canvas.relativePan(new Point(dx, dy));
   canvas.requestRenderAll();
 };
-

@@ -1,6 +1,6 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   Table,
   TableBody,
@@ -8,19 +8,19 @@ import {
   TableHead,
   TableHeader,
   TableRow as TTableRow,
-} from '@/components/ui/table';
+} from "@/components/ui/table";
 import {
   flexRender,
   getCoreRowModel,
   getPaginationRowModel,
   Row,
   useReactTable,
-} from '@tanstack/react-table';
-import { ChevronLeftIcon, ChevronRightIcon, Trash2Icon } from 'lucide-react';
-import React, { memo, useCallback, useMemo } from 'react';
-import { DataRow, useData } from '../../contexts';
-import { useAppActions, useTableColumns } from '../../hooks';
-import { CardWrapper } from '../layout/card-wrapper';
+} from "@tanstack/react-table";
+import { ChevronLeftIcon, ChevronRightIcon, Trash2Icon } from "lucide-react";
+import React, { memo, useCallback, useMemo } from "react";
+import { DataRow, useData } from "../../contexts";
+import { useAppActions, useTableColumns } from "../../hooks";
+import { CardWrapper } from "../layout/card-wrapper";
 
 // Memoized table row to prevent rerenders when other rows change
 const TableRow = memo<{
@@ -42,23 +42,23 @@ const TableRow = memo<{
 
   return (
     <TTableRow
-      data-state={isActive ? 'selected' : undefined}
-      className='cursor-pointer hover:bg-muted/50'
+      data-state={isActive ? "selected" : undefined}
+      className="cursor-pointer hover:bg-muted/50"
       onClick={handleClick}
     >
       {row.getVisibleCells().map((cell) => (
-        <TableCell key={cell.id} className='py-2'>
+        <TableCell key={cell.id} className="py-2">
           {flexRender(cell.column.columnDef.cell, cell.getContext())}
         </TableCell>
       ))}
-      <TableCell className='py-2 text-center'>
+      <TableCell className="py-2 text-center">
         <Button
-          variant='ghost'
-          size='icon'
+          variant="ghost"
+          size="icon"
           onClick={handleDelete}
-          className='size-8 p-0 text-destructive hover:text-destructive'
+          className="size-8 p-0 text-destructive hover:text-destructive"
         >
-          <Trash2Icon className='size-4' />
+          <Trash2Icon className="size-4" />
         </Button>
       </TableCell>
     </TTableRow>
@@ -76,29 +76,29 @@ const PaginationControls = memo<{
     pageCount: number;
   };
 }>(({ table, paginationInfo }) => (
-  <div className='flex flex-col sm:flex-row gap-2 items-center sm:justify-between'>
-    <div className='text-sm text-muted-foreground'>
-      Showing {paginationInfo.start} to {paginationInfo.end} of{' '}
+  <div className="flex flex-col sm:flex-row gap-2 items-center sm:justify-between">
+    <div className="text-sm text-muted-foreground">
+      Showing {paginationInfo.start} to {paginationInfo.end} of{" "}
       {paginationInfo.total} entries
     </div>
-    <div className='flex items-center space-x-2 order-first sm:order-last'>
+    <div className="flex items-center space-x-2 order-first sm:order-last">
       <Button
-        variant='outline'
-        size='icon'
+        variant="outline"
+        size="icon"
         onClick={() => table.previousPage()}
         disabled={!table.getCanPreviousPage()}
       >
         <ChevronLeftIcon />
       </Button>
-      <div className='flex items-center space-x-1'>
-        <span className='text-sm'>Page</span>
-        <span className='text-sm font-medium'>
+      <div className="flex items-center space-x-1">
+        <span className="text-sm">Page</span>
+        <span className="text-sm font-medium">
           {paginationInfo.pageIndex + 1} of {paginationInfo.pageCount}
         </span>
       </div>
       <Button
-        variant='outline'
-        size='icon'
+        variant="outline"
+        size="icon"
         onClick={() => table.nextPage()}
         disabled={!table.getCanNextPage()}
       >
@@ -114,13 +114,13 @@ const TableHeaderComponent = memo<{ table: any }>(({ table }) => (
     {table.getHeaderGroups().map((headerGroup: any) => (
       <TTableRow key={headerGroup.id}>
         {headerGroup.headers.map((header: any) => (
-          <TableHead key={header.id} className='font-medium'>
+          <TableHead key={header.id} className="font-medium">
             {header.isPlaceholder
               ? null
               : flexRender(header.column.columnDef.header, header.getContext())}
           </TableHead>
         ))}
-        <TableHead className='w-12'>Actions</TableHead>
+        <TableHead className="w-12">Actions</TableHead>
       </TTableRow>
     ))}
   </TableHeader>
@@ -178,8 +178,8 @@ const DataTable = memo(() => {
   const hasData = rows.length > 0;
 
   return (
-    <div className='space-y-2'>
-      <div className='rounded-md border'>
+    <div className="space-y-2">
+      <div className="rounded-md border">
         {hasData ? (
           <Table>
             <TableHeaderComponent table={table} />
@@ -196,8 +196,8 @@ const DataTable = memo(() => {
             </TableBody>
           </Table>
         ) : (
-          <div className='p-10 block'>
-            <p className='text-sm text-muted-foreground text-center'>
+          <div className="p-10 block">
+            <p className="text-sm text-muted-foreground text-center">
               No data to display. To get started, please upload a file or add
               your first row.
             </p>
@@ -213,7 +213,7 @@ const DataTable = memo(() => {
 });
 
 const DataTableWrapper = memo(() => (
-  <CardWrapper group='dataPreview'>
+  <CardWrapper group="dataPreview">
     <DataTable />
   </CardWrapper>
 ));

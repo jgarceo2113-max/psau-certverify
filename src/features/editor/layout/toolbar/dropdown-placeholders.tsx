@@ -4,16 +4,16 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
   IdCardIcon,
   PencilLineIcon,
   QrCodeIcon,
   TypeOutline,
   User2Icon,
-} from 'lucide-react';
-import { ToolButton } from '../../components';
-import { PlaceholderVariant } from '../../types';
+} from "lucide-react";
+import { ToolButton } from "../../components";
+import { PlaceholderVariant } from "../../types";
 
 const PlaceholderDropdown = ({
   onClick,
@@ -24,29 +24,29 @@ const PlaceholderDropdown = ({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <ToolButton
-          title='Add Placeholder'
-          variant='ghost'
-          size='sm'
-          className='size-8'
+          title="Add Placeholder"
+          variant="ghost"
+          size="sm"
+          className="size-8"
         >
-          <TypeOutline className='size-4' strokeDasharray={3} />
+          <TypeOutline className="size-4" strokeDasharray={3} />
         </ToolButton>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuItem onClick={() => onClick('recipient')}>
+        <DropdownMenuItem onClick={() => onClick("recipient")}>
           <User2Icon />
           Recipient
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => onClick('qr-code')}>
+        <DropdownMenuItem onClick={() => onClick("qr-code")}>
           <QrCodeIcon />
           QR Code
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => onClick('certificate-id')}>
+        <DropdownMenuItem onClick={() => onClick("certificate-id")}>
           <IdCardIcon />
           Certificate ID
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => onClick('custom')}>
+        <DropdownMenuItem onClick={() => onClick("custom")}>
           <PencilLineIcon />
           Custom
         </DropdownMenuItem>

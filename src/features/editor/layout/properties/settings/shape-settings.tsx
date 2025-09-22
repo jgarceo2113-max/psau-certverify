@@ -1,27 +1,27 @@
-import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
-import { ColorInput } from '@/features/editor/components';
-import { useCanvasStore } from '@/features/editor/stores/canvas-store';
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { ColorInput } from "@/features/editor/components";
+import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import {
   CustomPolygon,
   isLine,
   isPolygon,
   isShape,
-} from '@/features/editor/types';
+} from "@/features/editor/types";
 import {
   updatePolygonPoints,
   useUpdateProperty,
-} from '@/features/editor/utils/shapes';
-import { memo, useCallback } from 'react';
-import { PropertySlider } from './shared-components';
+} from "@/features/editor/utils/shapes";
+import { memo, useCallback } from "react";
+import { PropertySlider } from "./shared-components";
 
 /* ----------------------------- Color Controls ----------------------------- */
 const ColorControls = memo(() => {
   const isLineObject = useCanvasStore((s) => isLine(s.objects));
-  const fillColor = useCanvasStore((s) => s.objects?.fill ?? '#000000');
-  const strokeColor = useCanvasStore((s) => s.objects?.stroke ?? '#000000');
-  const updateFill = useUpdateProperty('fill');
-  const updateStroke = useUpdateProperty('stroke');
+  const fillColor = useCanvasStore((s) => s.objects?.fill ?? "#000000");
+  const strokeColor = useCanvasStore((s) => s.objects?.stroke ?? "#000000");
+  const updateFill = useUpdateProperty("fill");
+  const updateStroke = useUpdateProperty("stroke");
 
   const handleFillChange = useCallback(
     (value: string) => updateFill(value),
@@ -35,19 +35,19 @@ const ColorControls = memo(() => {
   return (
     <>
       {!isLineObject && (
-        <div className='space-y-1'>
-          <Label htmlFor='fillInput'>Fill Color</Label>
+        <div className="space-y-1">
+          <Label htmlFor="fillInput">Fill Color</Label>
           <ColorInput
-            id='fillInput'
+            id="fillInput"
             value={fillColor as string}
             onChange={handleFillChange}
           />
         </div>
       )}
-      <div className='space-y-1'>
-        <Label htmlFor='strokeInput'>Stroke Color</Label>
+      <div className="space-y-1">
+        <Label htmlFor="strokeInput">Stroke Color</Label>
         <ColorInput
-          id='strokeInput'
+          id="strokeInput"
           value={strokeColor as string}
           onChange={handleStrokeChange}
         />
@@ -58,11 +58,11 @@ const ColorControls = memo(() => {
 
 /* ----------------------------- Stroke Control ----------------------------- */
 const StrokeWidthControl = memo(() => (
-  <div className='space-y-2'>
-    <Label htmlFor='strokeWidthInput'>Stroke Width</Label>
+  <div className="space-y-2">
+    <Label htmlFor="strokeWidthInput">Stroke Width</Label>
     <PropertySlider
-      id='strokeWidthInput'
-      property='strokeWidth'
+      id="strokeWidthInput"
+      property="strokeWidth"
       selector={(s) => Math.round(s.objects.strokeWidth ?? 0)}
       min={0}
       max={40}
@@ -75,16 +75,16 @@ const StrokeWidthControl = memo(() => (
 
 /* ---------------------------- Polygon Controls ---------------------------- */
 const PolygonSideControl = memo(() => (
-  <div className='space-y-2'>
-    <Label htmlFor='sidesInput'>Sides</Label>
+  <div className="space-y-2">
+    <Label htmlFor="sidesInput">Sides</Label>
     <PropertySlider
-      id='sidesInput'
+      id="sidesInput"
       customHandler={(newSides, object) => {
         const polygon = object as CustomPolygon;
         return updatePolygonPoints(
           newSides,
           polygon.starInset,
-          polygon.polygonType === 'star',
+          polygon.polygonType === "star",
         );
       }}
       selector={(s) => (s.objects as CustomPolygon)?.sides ?? 5}
@@ -98,7 +98,7 @@ const PolygonSideControl = memo(() => (
 
 const PolygonStarToggle = memo(() => {
   const isStar = useCanvasStore(
-    (s) => (s.objects as CustomPolygon).polygonType === 'star',
+    (s) => (s.objects as CustomPolygon).polygonType === "star",
   );
   const update = useUpdateProperty();
 
@@ -119,10 +119,10 @@ const PolygonStarToggle = memo(() => {
   );
 
   return (
-    <div className='flex items-center justify-between gap-4'>
-      <Label htmlFor='starToggle'>Star Polygon</Label>
+    <div className="flex items-center justify-between gap-4">
+      <Label htmlFor="starToggle">Star Polygon</Label>
       <Switch
-        id='starToggle'
+        id="starToggle"
         checked={isStar}
         onCheckedChange={handleToggleChange}
       />
@@ -134,16 +134,16 @@ const PolygonInsetControl = memo(() => {
   const isStarPolygon = useCanvasStore(
     (s) =>
       isPolygon(s.objects) &&
-      (s.objects as CustomPolygon).polygonType === 'star',
+      (s.objects as CustomPolygon).polygonType === "star",
   );
 
   if (!isStarPolygon) return null;
 
   return (
-    <div className='space-y-2'>
-      <Label htmlFor='insetsInput'>Insets</Label>
+    <div className="space-y-2">
+      <Label htmlFor="insetsInput">Insets</Label>
       <PropertySlider
-        id='insetsInput'
+        id="insetsInput"
         customHandler={(newInsets, object) => {
           const sides = (object as CustomPolygon).sides;
           return updatePolygonPoints(sides, newInsets, true);
@@ -179,7 +179,7 @@ const ShapeSettings = memo(() => {
   if (!isShapeObject) return null;
 
   return (
-    <div className='grid grid-cols-1 gap-4 rounded-lg border p-3'>
+    <div className="grid grid-cols-1 gap-4 rounded-lg border p-3">
       <Label>Shape Properties</Label>
       <ColorControls />
       <StrokeWidthControl />

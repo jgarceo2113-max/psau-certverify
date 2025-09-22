@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { getLoggedInUser } from '@/actions';
-import type { Models } from 'appwrite';
-import { createContext, useContext, useState } from 'react';
+import { getLoggedInUser } from "@/actions";
+import type { Models } from "appwrite";
+import { createContext, useContext, useState } from "react";
 
 type User = Models.User<Models.Preferences> | null;
 
@@ -41,7 +41,7 @@ export function UserProvider({ initialUser, children }: UserProviderProps) {
 export function useUser() {
   const context = useContext(UserContext);
   if (context === undefined) {
-    throw new Error('useUser must be used within a UserProvider');
+    throw new Error("useUser must be used within a UserProvider");
   }
   return context;
 }

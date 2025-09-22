@@ -15,15 +15,15 @@
 //   setId: (id) => set({ id }),
 // }));
 
-'use client';
+"use client";
 
-import { create } from 'zustand';
-import { TemplateState } from '../types/canvas';
+import { create } from "zustand";
+import { TemplateState } from "../types/canvas";
 
 export const useTemplateStore = create<TemplateState>((set) => ({
-  name: 'Test Template Store',
-  size: { w: 1056, h: 816, label: 'Letter (Short Bond)' },
-  meta: { isPortrait: false, searchTags: ['apple', 'iphone', 'mac', 'ipod'] },
+  name: "Test Template Store",
+  size: { w: 1056, h: 816, label: "Letter (Short Bond)" },
+  meta: { isPortrait: false, searchTags: ["apple", "iphone", "mac", "ipod"] },
   id: null,
   // name: null,
   // size: null,

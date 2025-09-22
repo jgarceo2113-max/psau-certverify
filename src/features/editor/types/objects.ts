@@ -7,23 +7,23 @@ import {
   Polygon,
   Rect,
   Triangle,
-} from 'fabric';
-import type { LucideIcon } from 'lucide-react';
-import { ShapeItems } from '../constants/shapes';
+} from "fabric";
+import type { LucideIcon } from "lucide-react";
+import { ShapeItems } from "../constants/shapes";
 
 /* ------------------------------- Type Guards ------------------------------ */
 export const isActiveSelection = (
   obj: FabricObject | null,
-): obj is ActiveSelection => obj?.type?.toLowerCase() === 'activeselection';
+): obj is ActiveSelection => obj?.type?.toLowerCase() === "activeselection";
 
 export const isEllipse = (obj: FabricObject | null): obj is Ellipse =>
-  obj?.type?.toLowerCase() === 'ellipse';
+  obj?.type?.toLowerCase() === "ellipse";
 
 export const isLine = (obj: FabricObject | null): obj is Line =>
-  obj?.type?.toLowerCase() === 'line';
+  obj?.type?.toLowerCase() === "line";
 
 export const isPolygon = (obj: FabricObject | null): obj is Polygon =>
-  obj?.type?.toLowerCase() === 'polygon';
+  obj?.type?.toLowerCase() === "polygon";
 
 export const isPlaceholder = (obj: FabricObject | null): obj is Placeholder =>
   !!(obj as Placeholder)?.isPlaceholder;
@@ -32,23 +32,23 @@ export const isShape = (
   obj: FabricObject | null,
 ): obj is Rect | Ellipse | Triangle | Line | Polygon =>
   !!obj &&
-  ['rect', 'ellipse', 'triangle', 'line', 'polygon'].includes(
+  ["rect", "ellipse", "triangle", "line", "polygon"].includes(
     obj.type?.toLowerCase(),
   );
 
 export const isText = (obj: FabricObject | null): obj is FabricText =>
   !!obj &&
   (isPlaceholder(obj) ||
-    ['text', 'textbox', 'i-text'].includes(obj.type?.toLowerCase()));
+    ["text", "textbox", "i-text"].includes(obj.type?.toLowerCase()));
 
 export const isCustomPlaceholder = (
   obj: FabricObject | null,
 ): obj is Placeholder =>
-  !!obj && isPlaceholder(obj) && obj.variant === 'custom';
+  !!obj && isPlaceholder(obj) && obj.variant === "custom";
 
 /* ---------------------------------- Text ---------------------------------- */
-export type TextAlignment = 'left' | 'center' | 'right' | 'justify';
-export type TextStyle = 'bold' | 'underline' | 'italic' | 'linethrough';
+export type TextAlignment = "left" | "center" | "right" | "justify";
+export type TextStyle = "bold" | "underline" | "italic" | "linethrough";
 
 export interface AlignmentOption {
   value: TextAlignment;
@@ -83,7 +83,7 @@ export type ShapeConfig = {
 };
 
 export interface CustomPolygon extends Polygon {
-  polygonType?: 'regular' | 'star';
+  polygonType?: "regular" | "star";
   sides?: number;
   starInset?: number;
   isPolygon?: boolean;
@@ -91,10 +91,10 @@ export interface CustomPolygon extends Polygon {
 
 /* ------------------------------ Placeholders ------------------------------ */
 export type PlaceholderVariant =
-  | 'recipient'
-  | 'qr-code'
-  | 'certificate-id'
-  | 'custom';
+  | "recipient"
+  | "qr-code"
+  | "certificate-id"
+  | "custom";
 
 export type Placeholder = (FabricText | Rect) & {
   isPlaceholder?: boolean;

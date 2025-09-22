@@ -1,1 +1,1 @@
-export * from './file-parser';
+export * from "./file-parser";

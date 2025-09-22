@@ -1,2 +1,2 @@
-export * from './template';
-export * from './widget';
+export * from "./template";
+export * from "./widget";

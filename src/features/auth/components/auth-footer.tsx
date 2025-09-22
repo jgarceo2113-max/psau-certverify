@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "next/link";
 
 const AuthFooter = (props: {
   text: string;
@@ -7,10 +7,10 @@ const AuthFooter = (props: {
 }) => {
   const { text, linkHref, linkText } = props;
   return (
-    <nav className='text-muted-foreground text-sm'>
+    <nav className="text-muted-foreground text-sm">
       <p>
-        {text}{' '}
-        <Link href={linkHref} className='hover:underline'>
+        {text}{" "}
+        <Link href={linkHref} className="hover:underline">
           {linkText}
         </Link>
       </p>

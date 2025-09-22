@@ -1,2 +1,2 @@
-import { SignupPage } from '@/features/auth/signup/page';
+import { SignupPage } from "@/features/auth/signup/page";
 export default SignupPage;

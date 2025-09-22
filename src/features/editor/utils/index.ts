@@ -1,7 +1,6 @@
-export * from './artboard';
-export * from './canvas';
-export * from './canvas-setup';
-export * from './shapes';
-export * from './snapping';
-export * from './viewport';
-
+export * from "./artboard";
+export * from "./canvas";
+export * from "./canvas-setup";
+export * from "./shapes";
+export * from "./snapping";
+export * from "./viewport";

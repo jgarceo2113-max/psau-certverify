@@ -1,2 +1,2 @@
-export * from './fonts';
-export * from './meta';
+export * from "./fonts";
+export * from "./meta";

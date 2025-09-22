@@ -1,17 +1,17 @@
-import Papa from 'papaparse';
-import * as XLSX from 'xlsx';
-import { DataRow } from '../contexts';
+import Papa from "papaparse";
+import * as XLSX from "xlsx";
+import { DataRow } from "../contexts";
 
 export async function parseFile(file: File): Promise<DataRow[]> {
-  const fileExtension = file.name.split('.').pop()?.toLowerCase();
+  const fileExtension = file.name.split(".").pop()?.toLowerCase();
 
-  if (fileExtension === 'csv') {
+  if (fileExtension === "csv") {
     return parseCSV(file);
-  } else if (fileExtension === 'xls' || fileExtension === 'xlsx') {
+  } else if (fileExtension === "xls" || fileExtension === "xlsx") {
     return parseExcel(file);
   } else {
     throw new Error(
-      'Unsupported file format. Please upload a CSV or Excel file.',
+      "Unsupported file format. Please upload a CSV or Excel file.",
     );
   }
 }
@@ -23,7 +23,7 @@ function parseCSV(file: File): Promise<DataRow[]> {
       skipEmptyLines: true,
       transformHeader: (header: string) => {
         // Clean and normalize header names
-        return header.trim().toLowerCase().replace(/\s+/g, '_');
+        return header.trim().toLowerCase().replace(/\s+/g, "_");
       },
       complete: (results) => {
         if (results.errors.length > 0) {
@@ -52,7 +52,7 @@ function parseExcel(file: File): Promise<DataRow[]> {
     reader.onload = (e) => {
       try {
         const data = new Uint8Array(e.target?.result as ArrayBuffer);
-        const workbook = XLSX.read(data, { type: 'array' });
+        const workbook = XLSX.read(data, { type: "array" });
 
         // Get the first worksheet
         const firstSheetName = workbook.SheetNames[0];
@@ -61,17 +61,17 @@ function parseExcel(file: File): Promise<DataRow[]> {
         // Convert to JSON with header row
         const jsonData = XLSX.utils.sheet_to_json(worksheet, {
           header: 1,
-          defval: '',
+          defval: "",
         }) as any[][];
 
         if (jsonData.length === 0) {
-          reject(new Error('Excel file is empty'));
+          reject(new Error("Excel file is empty"));
           return;
         }
 
         // Extract headers and normalize them
         const headers = jsonData[0].map((header: any) =>
-          String(header).trim().toLowerCase().replace(/\s+/g, '_'),
+          String(header).trim().toLowerCase().replace(/\s+/g, "_"),
         );
 
         // Convert rows to objects
@@ -80,7 +80,7 @@ function parseExcel(file: File): Promise<DataRow[]> {
           .map((row: any[], index: number) => {
             const rowData: DataRow = { id: `row-${index}` };
             headers.forEach((header: string, colIndex: number) => {
-              rowData[header] = row[colIndex] || '';
+              rowData[header] = row[colIndex] || "";
             });
             return rowData;
           });
@@ -89,14 +89,14 @@ function parseExcel(file: File): Promise<DataRow[]> {
       } catch (error) {
         reject(
           new Error(
-            `Failed to parse Excel file: ${error instanceof Error ? error.message : 'Unknown error'}`,
+            `Failed to parse Excel file: ${error instanceof Error ? error.message : "Unknown error"}`,
           ),
         );
       }
     };
 
     reader.onerror = () => {
-      reject(new Error('Failed to read file'));
+      reject(new Error("Failed to read file"));
     };
 
     reader.readAsArrayBuffer(file);

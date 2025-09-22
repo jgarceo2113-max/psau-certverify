@@ -1,21 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { fontFamilies } from '../constants/fonts';
+import { useEffect } from "react";
+import { fontFamilies } from "../constants/fonts";
 
 const FontLoader = () => {
-	useEffect(() => {
-		fontFamilies.forEach((family) => {
-			// Trigger loading of common variants
-			document.fonts.load(`400 16px "${family}"`);
-			document.fonts.load(`700 16px "${family}"`);
-			document.fonts.load(`400 italic 16px "${family}"`);
-			document.fonts.load(`700 italic 16px "${family}"`);
-		});
-	}, []);
+  useEffect(() => {
+    fontFamilies.forEach((family) => {
+      // Trigger loading of common variants
+      document.fonts.load(`400 16px "${family}"`);
+      document.fonts.load(`700 16px "${family}"`);
+      document.fonts.load(`400 italic 16px "${family}"`);
+      document.fonts.load(`700 italic 16px "${family}"`);
+    });
+  }, []);
 
-	return null;
+  return null;
 };
 
 export { FontLoader };
-

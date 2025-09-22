@@ -1,14 +1,14 @@
-import { Ellipse, FabricText, Line, Polygon, Rect, Triangle } from 'fabric';
-import { useCallback } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { Ellipse, FabricText, Line, Polygon, Rect, Triangle } from "fabric";
+import { useCallback } from "react";
+import { v4 as uuidv4 } from "uuid";
 import {
   PLACEHOLDER_CONFIG,
   QR_CODE_CONTROLS,
   QR_CODE_STYLE,
   VARIANT_CONFIG,
-} from '../constants/placeholder';
-import { OBJECT_SIZE, SHAPE_CONFIG } from '../constants/shapes';
-import { useCanvasStore } from '../stores/canvas-store';
+} from "../constants/placeholder";
+import { OBJECT_SIZE, SHAPE_CONFIG } from "../constants/shapes";
+import { useCanvasStore } from "../stores/canvas-store";
 import {
   CanvasState,
   CustomPolygon,
@@ -16,7 +16,7 @@ import {
   PlaceholderVariant,
   ShapeObject,
   ShapeType,
-} from '../types';
+} from "../types";
 
 /**
  * Generates a random hexadecimal color string in the format `#RRGGBB`.
@@ -32,9 +32,9 @@ const generateRandomHexColor = (): string => {
   let col = [1, 2, 3].map((v) =>
     Math.floor(Math.random() * 256)
       .toString(16)
-      .padStart(2, '0'),
+      .padStart(2, "0"),
   );
-  return `#${col.join('').toUpperCase()}`;
+  return `#${col.join("").toUpperCase()}`;
 };
 
 /**
@@ -54,7 +54,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
   const stroke = generateRandomHexColor();
 
   switch (type) {
-    case 'square':
+    case "square":
       return new Rect({
         width: cfg.width,
         height: cfg.height,
@@ -62,7 +62,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
         stroke,
         strokeWidth: cfg.strokeWidth,
       });
-    case 'ellipse':
+    case "ellipse":
       return new Ellipse({
         rx: cfg.rx,
         ry: cfg.ry,
@@ -70,7 +70,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
         stroke,
         strokeWidth: cfg.strokeWidth,
       });
-    case 'triangle':
+    case "triangle":
       return new Triangle({
         width: cfg.width,
         height: cfg.height,
@@ -79,7 +79,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
         strokeWidth: cfg.strokeWidth,
       });
 
-    case 'line':
+    case "line":
       const line = new Line(cfg.points! as [number, number, number, number], {
         stroke,
         strokeWidth: cfg.strokeWidth! * 3,
@@ -95,7 +95,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
       });
 
       return line;
-    case 'polygon':
+    case "polygon":
       const polygon = new Polygon(
         generateRegularPolygonPoints(5, OBJECT_SIZE / 2),
         {
@@ -106,7 +106,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
       ) as CustomPolygon;
       polygon.sides = 5;
       polygon.starInset = undefined;
-      polygon.polygonType = 'regular';
+      polygon.polygonType = "regular";
       polygon.isPolygon = true;
 
       return polygon;
@@ -171,8 +171,8 @@ export const updatePolygonPoints = (
   sides: number = 5,
   inset: number = 0.2,
   isStar: boolean,
-): Pick<CustomPolygon, 'sides' | 'starInset' | 'polygonType'> & {
-  points?: CustomPolygon['points'];
+): Pick<CustomPolygon, "sides" | "starInset" | "polygonType"> & {
+  points?: CustomPolygon["points"];
 } => {
   const { canvas, objects } = useCanvasStore.getState();
 
@@ -180,7 +180,7 @@ export const updatePolygonPoints = (
     return {
       sides,
       starInset: isStar ? inset : undefined,
-      polygonType: isStar ? 'star' : 'regular',
+      polygonType: isStar ? "star" : "regular",
     };
   }
 
@@ -193,12 +193,12 @@ export const updatePolygonPoints = (
     points: newPoints,
     sides,
     starInset: isStar ? inset : undefined,
-    polygonType: isStar ? 'star' : 'regular',
+    polygonType: isStar ? "star" : "regular",
   };
 };
 
 export const createPlaceholder = (variant: PlaceholderVariant): Placeholder => {
-  const isQrCode = variant === 'qr-code';
+  const isQrCode = variant === "qr-code";
   const config = isQrCode
     ? QR_CODE_STYLE
     : VARIANT_CONFIG[variant] || VARIANT_CONFIG.custom;
@@ -215,7 +215,7 @@ export const createPlaceholder = (variant: PlaceholderVariant): Placeholder => {
     placeholderId: uuidv4(),
     isPlaceholder: true,
     variant,
-    placeholderName: isQrCode ? 'QR Code' : config.name,
+    placeholderName: isQrCode ? "QR Code" : config.name,
   }) as Placeholder;
 };
 

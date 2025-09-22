@@ -6,16 +6,16 @@ import {
   updateAccountPassword,
   updatePrefs,
   updateProfilePhoto,
-} from '@/actions/settings';
-import { useUser } from '@/contexts';
-import { useToastStore } from '@/stores/toast-store';
-import { create } from 'zustand';
-import { Settings, SettingsState } from '../types';
+} from "@/actions/settings";
+import { useUser } from "@/contexts";
+import { useToastStore } from "@/stores/toast-store";
+import { create } from "zustand";
+import { Settings, SettingsState } from "../types";
 
 export const DefaultSettingsValue: Settings = {
   preferences: {
-    theme: 'light',
-    fontFamily: 'Roboto',
+    theme: "light",
+    fontFamily: "Roboto",
     autoSave: true,
     checkerboardBackground: true,
     autoClipToArtboard: false,
@@ -38,7 +38,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
         set({ ...res.settings });
       }
 
-      throw new Error('Failed to fetch settings');
+      throw new Error("Failed to fetch settings");
     } catch (err) {
       throw err;
     } finally {
@@ -50,10 +50,10 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     set({ isLoading: true });
     const { start, stopError, stopSuccess } = useToastStore.getState();
     try {
-      start('Updating Preferences');
+      start("Updating Preferences");
       const res = await updatePrefs(data);
       if (res.ok) {
-        stopSuccess('Settings Updated');
+        stopSuccess("Settings Updated");
         set((s) => ({
           preferences: {
             ...s.preferences,
@@ -63,10 +63,10 @@ export const useSettingsStore = create<SettingsState>((set) => ({
         return;
       }
 
-      throw new Error('Failed to update preference settings. Please try again');
+      throw new Error("Failed to update preference settings. Please try again");
     } catch (err: any) {
       console.error(err);
-      stopError(err.message || 'Something went wrong. Please try again.');
+      stopError(err.message || "Something went wrong. Please try again.");
     } finally {
       set({ isLoading: false });
     }
@@ -78,8 +78,8 @@ export const useSettingsStore = create<SettingsState>((set) => ({
 
     try {
       switch (type) {
-        case 'sessions': {
-          start('Logging out selected session(s).');
+        case "sessions": {
+          start("Logging out selected session(s).");
           if (!data.sessionIds || data.sessionIds.length === 0) return;
 
           const sessionIds = data.sessionIds;
@@ -95,7 +95,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
             },
           }));
 
-          stopSuccess('Successfully logged out of selected session(s).');
+          stopSuccess("Successfully logged out of selected session(s).");
           return;
         }
 
@@ -104,7 +104,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
       }
     } catch (err: any) {
       console.error(err);
-      stopError(err.message || 'Something went wrong. Please try again.');
+      stopError(err.message || "Something went wrong. Please try again.");
     } finally {
       set({ isLoading: false });
     }
@@ -117,61 +117,61 @@ export const useSettingsStore = create<SettingsState>((set) => ({
 
     try {
       switch (type) {
-        case 'profile': {
+        case "profile": {
           const profile = data.profile;
           if (!profile) return;
 
-          start('Updating profile info');
+          start("Updating profile info");
           const res = await updateAccounInfo(profile);
           if (res.ok) {
-            stopSuccess('Profile info updated');
+            stopSuccess("Profile info updated");
           } else {
-            throw new Error('Failed to update profile info');
+            throw new Error("Failed to update profile info");
           }
           break;
         }
-        case 'profilePhoto': {
+        case "profilePhoto": {
           const file = data.profilePhoto;
           if (!file) return;
 
-          start('Updating profile photo');
+          start("Updating profile photo");
           const res = await updateProfilePhoto(file, user);
 
           if (res.ok) {
-            stopSuccess('Profile photo updated');
+            stopSuccess("Profile photo updated");
           } else {
-            throw new Error('Failed to update profile');
+            throw new Error("Failed to update profile");
           }
           break;
         }
-        case 'password': {
+        case "password": {
           const pw = data.password;
           if (!pw) return;
 
-          start('Updating password');
+          start("Updating password");
           const res = await updateAccountPassword(
             pw.oldPassword,
             pw.newPassword,
           );
 
           if (res.ok) {
-            stopSuccess('Password updated');
+            stopSuccess("Password updated");
           } else {
-            throw new Error('Failed to update password');
+            throw new Error("Failed to update password");
           }
           break;
         }
-        case 'email': {
+        case "email": {
           const email = data.email;
           if (!email) return;
 
-          start('Updating email');
+          start("Updating email");
           const res = await updateAccountEmail(email.email, email.password);
 
           if (res.ok) {
-            stopSuccess('Email updated');
+            stopSuccess("Email updated");
           } else {
-            throw new Error('Failed to update email');
+            throw new Error("Failed to update email");
           }
           break;
         }
@@ -180,7 +180,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
       }
     } catch (err: any) {
       console.error(err);
-      stopError(err.message || 'Something went wrong. Please try again.');
+      stopError(err.message || "Something went wrong. Please try again.");
     } finally {
       set({ isLoading: false });
     }

@@ -1,42 +1,42 @@
-import { Tabs, TabsContent, TabsList } from '@/components/ui/tabs';
-import { LockIcon, Settings2Icon, UserIcon } from 'lucide-react';
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
+import { LockIcon, Settings2Icon, UserIcon } from "lucide-react";
 import {
   AccountSettings,
   AppPreferences,
   DisplaySettings,
   SessionsList,
   TabsTrigger,
-} from './components';
+} from "./components";
 
 const SettingsPage = () => {
   return (
-    <Tabs defaultValue='account'>
-      <TabsList className='w-full mb-5'>
-        <TabsTrigger value='account'>
+    <Tabs defaultValue="account">
+      <TabsList className="w-full mb-5">
+        <TabsTrigger value="account">
           <UserIcon />
           Account
         </TabsTrigger>
-        <TabsTrigger value='security'>
+        <TabsTrigger value="security">
           <LockIcon />
           Security
         </TabsTrigger>
-        <TabsTrigger value='preferences'>
+        <TabsTrigger value="preferences">
           <Settings2Icon />
           Preferences
         </TabsTrigger>
       </TabsList>
-      <TabsContent value='account'>
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 items-start'>
+      <TabsContent value="account">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <AccountSettings />
         </div>
       </TabsContent>
-      <TabsContent value='security'>
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 items-start'>
+      <TabsContent value="security">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <SessionsList />
         </div>
       </TabsContent>
-      <TabsContent value='preferences'>
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-4 items-start'>
+      <TabsContent value="preferences">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
           <DisplaySettings />
           <AppPreferences />
         </div>

@@ -1,14 +1,14 @@
-import { create } from 'zustand';
-import { VerifyState } from '../types/types';
+import { create } from "zustand";
+import { VerifyState } from "../types/types";
 
 export const useVerifyStore = create<VerifyState>((set) => ({
-	results: null,
-	processing: false,
-	displayResults: false,
+  results: null,
+  processing: false,
+  displayResults: false,
 
-	setProcessing: (processing) => set({ processing }),
-	setResults: (results) => set({ results, displayResults: true }),
-	setDisplayResults: (displayResults) => set({ displayResults }),
-	clearResults: () => set({ results: null }),
-	hideDialog: () => set({ displayResults: false }),
+  setProcessing: (processing) => set({ processing }),
+  setResults: (results) => set({ results, displayResults: true }),
+  setDisplayResults: (displayResults) => set({ displayResults }),
+  clearResults: () => set({ results: null }),
+  hideDialog: () => set({ displayResults: false }),
 }));

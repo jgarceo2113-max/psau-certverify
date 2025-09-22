@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { getLoggedInUser, loginWithEmail } from '@/actions';
-import { LoadingButton } from '@/components/shared/loading-button';
-import { PasswordInput } from '@/components/shared/password-input';
-import { Checkbox } from '@/components/ui/checkbox';
+import { getLoggedInUser, loginWithEmail } from "@/actions";
+import { LoadingButton } from "@/components/shared/loading-button";
+import { PasswordInput } from "@/components/shared/password-input";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -11,23 +11,23 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { useUser } from '@/contexts';
-import { cn } from '@/lib/utils';
-import { useToastStore } from '@/stores/toast-store';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useCallback, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { useShallow } from 'zustand/react/shallow';
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useUser } from "@/contexts";
+import { cn } from "@/lib/utils";
+import { useToastStore } from "@/stores/toast-store";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useCallback, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { useShallow } from "zustand/react/shallow";
 
 export const loginSchema = z.object({
   email: z
-    .email({ error: 'Invalid email address' })
-    .nonempty({ error: 'Email is required' }),
-  password: z.string().nonempty({ error: 'Password is required' }),
+    .email({ error: "Invalid email address" })
+    .nonempty({ error: "Email is required" }),
+  password: z.string().nonempty({ error: "Password is required" }),
   rememberMe: z.boolean(),
 });
 
@@ -50,8 +50,8 @@ const LoginForm = () => {
   const form = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: '',
-      password: '',
+      email: "",
+      password: "",
       rememberMe: false,
     },
   });
@@ -59,17 +59,17 @@ const LoginForm = () => {
   const handleLogin = useCallback(
     async (data: LoginFormData) => {
       setLoading(true);
-      start('Logging in...');
+      start("Logging in...");
 
       const res = await loginWithEmail(data);
 
       if (res.ok) {
         const user = await getLoggedInUser();
         setUser(user);
-        stop('Login successfully');
-        router.push('/app/dashboard');
+        stop("Login successfully");
+        router.push("/app/dashboard");
       } else {
-        error(res.error || 'Login failed');
+        error(res.error || "Login failed");
       }
 
       setLoading(false);
@@ -81,56 +81,56 @@ const LoginForm = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleLogin)} noValidate>
-        <fieldset className='space-y-5' disabled={loading}>
+        <fieldset className="space-y-5" disabled={loading}>
           <FormField
             control={form.control}
-            name='email'
+            name="email"
             render={({ field }) => (
-              <FormItem className='-space-y-1'>
+              <FormItem className="-space-y-1">
                 <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input
-                    type='email'
-                    placeholder='john_doe@example.com'
+                    type="email"
+                    placeholder="john_doe@example.com"
                     {...field}
                   />
                 </FormControl>
-                <FormMessage className='text-xs' />
+                <FormMessage className="text-xs" />
               </FormItem>
             )}
           />
 
           <FormField
             control={form.control}
-            name='password'
+            name="password"
             render={({ field }) => (
-              <FormItem className='-space-y-1'>
+              <FormItem className="-space-y-1">
                 <FormLabel>Password</FormLabel>
                 <FormControl>
                   <PasswordInput
-                    placeholder='••••••••'
-                    autoComplete='password'
+                    placeholder="••••••••"
+                    autoComplete="password"
                     {...field}
                   />
                 </FormControl>
-                <FormMessage className='text-xs' />
+                <FormMessage className="text-xs" />
               </FormItem>
             )}
           />
 
-          <div className='flex items-center justify-between gap-4'>
+          <div className="flex items-center justify-between gap-4">
             <FormField
               control={form.control}
-              name='rememberMe'
+              name="rememberMe"
               render={({ field }) => (
-                <FormItem className='flex flex-row items-center gap-2'>
+                <FormItem className="flex flex-row items-center gap-2">
                   <FormControl>
                     <Checkbox
                       checked={field.value}
                       onCheckedChange={field.onChange}
                     />
                   </FormControl>
-                  <FormLabel className='text-sm font-normal'>
+                  <FormLabel className="text-sm font-normal">
                     Remember Me?
                   </FormLabel>
                 </FormItem>
@@ -138,10 +138,10 @@ const LoginForm = () => {
             />
 
             <a
-              href='#'
+              href="#"
               className={cn(
-                'text-muted-foreground text-sm hover:text-foreground hover:underline',
-                loading && 'pointer-events-none opacity-50 cursor-not-allowed',
+                "text-muted-foreground text-sm hover:text-foreground hover:underline",
+                loading && "pointer-events-none opacity-50 cursor-not-allowed",
               )}
             >
               Forgot your password
@@ -149,11 +149,11 @@ const LoginForm = () => {
           </div>
 
           <LoadingButton
-            className='w-full'
-            label='Log In'
+            className="w-full"
+            label="Log In"
             loading={loading}
-            loadingLabel='Authenticating...'
-            size='lg'
+            loadingLabel="Authenticating..."
+            size="lg"
           />
         </fieldset>
       </form>

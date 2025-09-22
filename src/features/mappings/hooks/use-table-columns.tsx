@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import type { ColumnDef } from '@tanstack/react-table';
-import { useMemo } from 'react';
-import { DataRow } from '../contexts';
+import type { ColumnDef } from "@tanstack/react-table";
+import { useMemo } from "react";
+import { DataRow } from "../contexts";
 
 type ColumnHeaderMap = Record<string, string>;
 
@@ -17,7 +17,7 @@ export const useTableColumns = (
     const allKeys = new Set<string>();
     data.forEach((row) => {
       Object.keys(row).forEach((key) => {
-        if (key !== 'id') {
+        if (key !== "id") {
           allKeys.add(key);
         }
       });
@@ -30,7 +30,7 @@ export const useTableColumns = (
       cell: ({ row }) => {
         const value = row.getValue(key);
         return (
-          <div className='truncate max-w-[200px]' title={String(value)}>
+          <div className="truncate max-w-[200px]" title={String(value)}>
             {String(value)}
           </div>
         );

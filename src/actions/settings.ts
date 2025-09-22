@@ -1,27 +1,27 @@
-'use server';
+"use server";
 
-import { DefaultSettingsValue } from '@/features/settings/stores/use-settings-store';
-import { Settings } from '@/features/settings/types';
-import { createSessionClient } from '@/lib/server/appwrite';
-import { ID, Models, Permission, Role } from 'node-appwrite';
-import { InputFile } from 'node-appwrite/file';
-import sharp from 'sharp';
+import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
+import { Settings } from "@/features/settings/types";
+import { createSessionClient } from "@/lib/server/appwrite";
+import { ID, Models, Permission, Role } from "node-appwrite";
+import { InputFile } from "node-appwrite/file";
+import sharp from "sharp";
 
 type User = Models.User<Models.Preferences>;
 
 /** Helpers */
 const MIME_TO_EXT: Record<string, string> = {
-  'image/jpeg': 'jpg',
-  'image/jpg': 'jpg',
-  'image/png': 'png',
-  'image/webp': 'webp',
-  'image/gif': 'gif',
+  "image/jpeg": "jpg",
+  "image/jpg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "image/gif": "gif",
 };
 
 function sanitizeFileExtension(input: string): string {
   return input
     .toLowerCase()
-    .replace(/[^a-z0-9]/g, '') // Remove all non-alphanumeric chars
+    .replace(/[^a-z0-9]/g, "") // Remove all non-alphanumeric chars
     .slice(0, 4); // Limit length to prevent abuse
 }
 
@@ -29,14 +29,14 @@ function generateSecureFilename(file: File): string {
   const systemId = ID.unique();
 
   // Get extension from MIME type (more reliable than filename)
-  const extension = MIME_TO_EXT[file.type] || 'jpg';
+  const extension = MIME_TO_EXT[file.type] || "jpg";
 
   // Fallback: sanitize extension from filename if MIME type mapping fails
-  const fallbackExt = file.name.includes('.')
-    ? sanitizeFileExtension(file.name.split('.').pop() || '')
-    : '';
+  const fallbackExt = file.name.includes(".")
+    ? sanitizeFileExtension(file.name.split(".").pop() || "")
+    : "";
 
-  const finalExt = extension || fallbackExt || 'jpg';
+  const finalExt = extension || fallbackExt || "jpg";
 
   return `${systemId}.${finalExt}`;
 }
@@ -95,7 +95,7 @@ export async function updateProfilePhoto(file: File, user: User) {
 
   const bucketId = process.env.APPWRITE_STORAGE_AVATAR;
   if (!bucketId) {
-    throw new Error('Avatar bucket is not configured');
+    throw new Error("Avatar bucket is not configured");
   }
 
   try {
@@ -104,7 +104,7 @@ export async function updateProfilePhoto(file: File, user: User) {
 
     // Resize/compress to maxx width of 500px, keeping aspec ratio
     const resizedBuffer = await sharp(buffer)
-      .resize({ width: 500, fit: 'inside' }) // only width is limited
+      .resize({ width: 500, fit: "inside" }) // only width is limited
       .jpeg({ quality: 80 }) // compress to ~80% quality
       .toBuffer();
 

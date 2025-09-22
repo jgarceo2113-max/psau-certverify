@@ -1,5 +1,5 @@
-'use server';
-import { cookies } from 'next/headers';
+"use server";
+import { cookies } from "next/headers";
 import {
   Account,
   Client,
@@ -7,7 +7,7 @@ import {
   Health,
   Storage,
   Users,
-} from 'node-appwrite';
+} from "node-appwrite";
 
 export async function createAdminClient() {
   const client = new Client()
@@ -44,10 +44,10 @@ export async function createSessionClient() {
     .setProject(process.env.NEXT_PUBLIC_APPWRITE_PROJECT!);
 
   const session = (await cookies()).get(
-    process.env.APPWRITE_COOKIE_NAME ?? 'aw-certverify',
+    process.env.APPWRITE_COOKIE_NAME ?? "aw-certverify",
   );
   if (!session || !session.value) {
-    throw new Error('No session');
+    throw new Error("No session");
   }
 
   client.setSession(session.value);

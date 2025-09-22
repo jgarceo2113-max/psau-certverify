@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { LoadingButton } from '@/components/shared/loading-button';
-import { ImageZoom } from '@/components/ui/shadcn-io/image-zoom';
-import Image from 'next/image';
-import { useCallback, useEffect, useState } from 'react';
-import { useData } from '../../contexts';
-import { CardWrapper } from '../layout/card-wrapper';
+import { LoadingButton } from "@/components/shared/loading-button";
+import { ImageZoom } from "@/components/ui/shadcn-io/image-zoom";
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+import { useData } from "../../contexts";
+import { CardWrapper } from "../layout/card-wrapper";
 
 const Preview = () => {
   const { state, generatePreview } = useData();
@@ -18,7 +18,7 @@ const Preview = () => {
     try {
       URL.revokeObjectURL(url);
     } catch (err) {
-      console.warn('Failed to revoke URL:', err);
+      console.warn("Failed to revoke URL:", err);
     }
   }, []);
 
@@ -39,9 +39,9 @@ const Preview = () => {
       setPreviewUrl(url);
     } catch (error) {
       const message =
-        error instanceof Error ? error.message : 'Failed to generate preview';
+        error instanceof Error ? error.message : "Failed to generate preview";
       setError(message);
-      console.error('Preview generation error:', error);
+      console.error("Preview generation error:", error);
     } finally {
       setIsGenerating(false);
     }
@@ -92,33 +92,33 @@ const Preview = () => {
   }, [previewUrl, cleanupUrl]);
 
   return (
-    <CardWrapper group='livePreview' className='space-y-2'>
+    <CardWrapper group="livePreview" className="space-y-2">
       {previewUrl ? (
         <ImageZoom>
-          <div className='aspect-video overflow-hidden rounded-sm border bg-secondary'>
+          <div className="aspect-video overflow-hidden rounded-sm border bg-secondary">
             <Image
               width={200}
               height={150}
-              className='h-full w-full object-contain shadow'
+              className="h-full w-full object-contain shadow"
               src={previewUrl}
-              alt='Template preview'
+              alt="Template preview"
               draggable={false}
             />
           </div>
         </ImageZoom>
       ) : (
-        <div className='aspect-video overflow-hidden rounded-sm border bg-secondary' />
+        <div className="aspect-video overflow-hidden rounded-sm border bg-secondary" />
       )}
 
       <LoadingButton
         onClick={handleGeneratePreview}
         disabled={!state.activeRowId}
-        className='w-full'
-        variant={error ? 'destructive' : 'default'}
+        className="w-full"
+        variant={error ? "destructive" : "default"}
         showLoader
         loading={isGenerating || state.loading}
-        loadingLabel='Generating'
-        label={error ? 'Retry Generate' : 'Generate Preview'}
+        loadingLabel="Generating"
+        label={error ? "Retry Generate" : "Generate Preview"}
       />
     </CardWrapper>
   );

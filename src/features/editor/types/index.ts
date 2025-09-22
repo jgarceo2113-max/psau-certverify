@@ -1,3 +1,2 @@
-export * from './canvas';
-export * from './objects';
-
+export * from "./canvas";
+export * from "./objects";

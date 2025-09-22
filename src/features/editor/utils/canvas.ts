@@ -1,14 +1,14 @@
-import { saveTemplate } from '@/actions';
-import { base64ToBlob } from '@/lib/utils';
-import { Models } from 'appwrite';
-import { ActiveSelection, Canvas, Group } from 'fabric';
-import { toast } from 'sonner';
-import { ObjectPosition } from '../constants/object-alignment';
-import { useCanvasStore } from '../stores/canvas-store';
-import { useTemplateStore } from '../stores/template-store';
-import { SnapContext } from '../types';
-import { getArtboardSnapshot } from './artboard';
-import { relativePanToKeepCenter } from './viewport';
+import { saveTemplate } from "@/actions";
+import { base64ToBlob } from "@/lib/utils";
+import { Models } from "appwrite";
+import { ActiveSelection, Canvas, Group } from "fabric";
+import { toast } from "sonner";
+import { ObjectPosition } from "../constants/object-alignment";
+import { useCanvasStore } from "../stores/canvas-store";
+import { useTemplateStore } from "../stores/template-store";
+import { SnapContext } from "../types";
+import { getArtboardSnapshot } from "./artboard";
+import { relativePanToKeepCenter } from "./viewport";
 
 export const loadCanvasFromTemplate = async (
   canvas: Canvas,
@@ -81,8 +81,8 @@ export const onDuplicateObject = async (offset = 15) => {
       clone.set({
         left: left + offset,
         top: top + offset,
-        originX: 'center',
-        originY: 'center',
+        originX: "center",
+        originY: "center",
       });
 
       canvas.add(clone);
@@ -102,8 +102,8 @@ export const onDuplicateObject = async (offset = 15) => {
         clone.set({
           left: groupLeft + left + offset,
           top: groupTop + top + offset,
-          originX: 'center',
-          originY: 'center',
+          originX: "center",
+          originY: "center",
         });
 
         canvas.add(clone);
@@ -116,7 +116,7 @@ export const onDuplicateObject = async (offset = 15) => {
       canvas.setActiveObject(newSelection);
     }
   } catch (err) {
-    console.error('Cloning failed:', err);
+    console.error("Cloning failed:", err);
   }
 };
 
@@ -152,22 +152,22 @@ export const onAlignSingleObject = (position: ObjectPosition) => {
   const updates: { left?: number; top?: number } = {};
 
   switch (position) {
-    case 'left':
+    case "left":
       updates.left = artLeft + objW / 2;
       break;
-    case 'center':
+    case "center":
       updates.left = artLeft + artW / 2;
       break;
-    case 'right':
+    case "right":
       updates.left = artLeft + artW - objW / 2;
       break;
-    case 'top':
+    case "top":
       updates.top = artTop + objH / 2;
       break;
-    case 'middle':
+    case "middle":
       updates.top = artTop + artH / 2;
       break;
-    case 'bottom':
+    case "bottom":
       updates.top = artTop + artH - objH / 2;
       break;
   }
@@ -201,40 +201,40 @@ export const onAlignMultipleObject = (position: ObjectPosition) => {
   });
 
   switch (position) {
-    case 'left': {
+    case "left": {
       const minLeft = Math.min(...bounds.map((b) => b.left));
       bounds.forEach(({ obj, w }) =>
         obj.set({ left: minLeft + w / 2 }).setCoords(),
       );
       break;
     }
-    case 'center': {
+    case "center": {
       const avgX =
         bounds.reduce((sum, b) => sum + b.centerX, 0) / bounds.length;
       bounds.forEach(({ obj }) => obj.set({ left: avgX }).setCoords());
       break;
     }
-    case 'right': {
+    case "right": {
       const maxRight = Math.max(...bounds.map((b) => b.right));
       bounds.forEach(({ obj, w }) =>
         obj.set({ left: maxRight - w / 2 }).setCoords(),
       );
       break;
     }
-    case 'top': {
+    case "top": {
       const minTop = Math.min(...bounds.map((b) => b.top));
       bounds.forEach(({ obj, h }) =>
         obj.set({ top: minTop + h / 2 }).setCoords(),
       );
       break;
     }
-    case 'middle': {
+    case "middle": {
       const avgY =
         bounds.reduce((sum, b) => sum + b.centerY, 0) / bounds.length;
       bounds.forEach(({ obj }) => obj.set({ top: avgY }).setCoords());
       break;
     }
-    case 'bottom': {
+    case "bottom": {
       const maxBottom = Math.max(...bounds.map((b) => b.bottom));
       bounds.forEach(({ obj, h }) =>
         obj.set({ top: maxBottom - h / 2 }).setCoords(),
@@ -253,10 +253,10 @@ export const onAlignMultipleObject = (position: ObjectPosition) => {
 /* ----------------------------- Layer Controls ----------------------------- */
 export const onLayerChange = (
   method:
-    | 'bringObjectForward'
-    | 'sendObjectBackwards'
-    | 'bringObjectToFront'
-    | 'sendObjectToBack',
+    | "bringObjectForward"
+    | "sendObjectBackwards"
+    | "bringObjectToFront"
+    | "sendObjectToBack",
 ) => {
   const { canvas } = useCanvasStore.getState();
   if (!canvas) return;
@@ -269,14 +269,14 @@ export const onLayerChange = (
 };
 
 /* --------------------------- Distribute Settngs --------------------------- */
-export const onDistributeObjects = (direction: 'horizontal' | 'vertical') => {
+export const onDistributeObjects = (direction: "horizontal" | "vertical") => {
   const { canvas } = useCanvasStore.getState();
   if (!canvas) return;
 
   const activeObjects = canvas.getActiveObjects();
   if (activeObjects.length < 3) return;
 
-  const isHorizontal = direction === 'horizontal';
+  const isHorizontal = direction === "horizontal";
 
   // Get bounding rectangles of each object (rotation-aware)
   const rects = activeObjects.map((obj) => ({
@@ -399,43 +399,43 @@ export const saveCanvas = async (user: Models.User<Models.Preferences>) => {
 
   const templateData = canvasToJSON(canvas);
   const jsonBlob = new Blob([JSON.stringify(templateData)], {
-    type: 'application/json',
+    type: "application/json",
   });
 
-  const jsonFile = new File([jsonBlob], 'template.json', {
-    type: 'application/json',
+  const jsonFile = new File([jsonBlob], "template.json", {
+    type: "application/json",
   });
 
-  const imgBlob = base64ToBlob(screenshotB64, 'image/jpeg');
-  const screenshotFile = new File([imgBlob], 'screenshot.jpg', {
-    type: 'image/jpeg',
+  const imgBlob = base64ToBlob(screenshotB64, "image/jpeg");
+  const screenshotFile = new File([imgBlob], "screenshot.jpg", {
+    type: "image/jpeg",
   });
 
   const formData = new FormData();
-  formData.append('jsonFile', jsonFile);
-  formData.append('screenshot', screenshotFile);
-  formData.append('name', name);
-  formData.append('size', JSON.stringify(size));
-  formData.append('searchTags', JSON.stringify(meta.searchTags ?? []));
-  formData.append('isPortrait', JSON.stringify(meta.isPortrait ?? ''));
-  if (id) formData.append('templateId', id);
+  formData.append("jsonFile", jsonFile);
+  formData.append("screenshot", screenshotFile);
+  formData.append("name", name);
+  formData.append("size", JSON.stringify(size));
+  formData.append("searchTags", JSON.stringify(meta.searchTags ?? []));
+  formData.append("isPortrait", JSON.stringify(meta.isPortrait ?? ""));
+  if (id) formData.append("templateId", id);
 
   try {
-    setSaveStatus('saving');
+    setSaveStatus("saving");
     const res = await saveTemplate(formData, user);
     if (res.ok) {
       setId(res.id);
-      setSaveStatus('saved');
+      setSaveStatus("saved");
     } else {
-      toast.error('Error saving template');
-      setSaveStatus('unsaved');
+      toast.error("Error saving template");
+      setSaveStatus("unsaved");
     }
   } catch (error) {
     toast.error(
       (error as Error).message ||
-        'Unknown error occured. See console for more info',
+        "Unknown error occured. See console for more info",
     );
     console.error(error);
-    setSaveStatus('unsaved');
+    setSaveStatus("unsaved");
   }
 };

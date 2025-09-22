@@ -1,6 +1,6 @@
-import { LucideIcon } from 'lucide-react';
+import { LucideIcon } from "lucide-react";
 
-export type WidgetState = 'loading' | 'success' | 'error';
+export type WidgetState = "loading" | "success" | "error";
 
 export interface WidgetCardProps {
   icon?: LucideIcon;

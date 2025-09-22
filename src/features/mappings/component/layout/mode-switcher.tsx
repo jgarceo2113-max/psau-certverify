@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   AlertDialog,
@@ -9,13 +9,13 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { PenLineIcon, UploadIcon } from 'lucide-react';
-import { useState } from 'react';
-import { type InputMode, useData } from '../../contexts';
-import { useAppActions } from '../../hooks/use-app-actions';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PenLineIcon, UploadIcon } from "lucide-react";
+import { useState } from "react";
+import { type InputMode, useData } from "../../contexts";
+import { useAppActions } from "../../hooks/use-app-actions";
 
 interface ModeSwitcherProps {
   children: React.ReactNode;
@@ -57,22 +57,22 @@ export function ModeSwitcher({ children }: ModeSwitcherProps) {
         value={state.mode}
         onValueChange={handleTabChange as (value: string) => void}
       >
-        <TabsList className='w-full h-10'>
-          <TabsTrigger value='file' className='flex items-center gap-2'>
-            <UploadIcon className='size-4' />
+        <TabsList className="w-full h-10">
+          <TabsTrigger value="file" className="flex items-center gap-2">
+            <UploadIcon className="size-4" />
             File Upload
           </TabsTrigger>
-          <TabsTrigger value='manual' className='flex items-center gap-2'>
-            <PenLineIcon className='size-4' />
+          <TabsTrigger value="manual" className="flex items-center gap-2">
+            <PenLineIcon className="size-4" />
             Manual Input
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value='file' className='mt-6'>
+        <TabsContent value="file" className="mt-6">
           {children}
         </TabsContent>
 
-        <TabsContent value='manual' className='mt-6'>
+        <TabsContent value="manual" className="mt-6">
           {children}
         </TabsContent>
       </Tabs>
@@ -82,10 +82,10 @@ export function ModeSwitcher({ children }: ModeSwitcherProps) {
           <AlertDialogHeader>
             <AlertDialogTitle>Switch Input Mode?</AlertDialogTitle>
             <AlertDialogDescription>
-              You have existing data in{' '}
-              {state.mode === 'file' ? 'file upload' : 'manual input'} mode.
-              Switching to{' '}
-              {pendingMode === 'file' ? 'file upload' : 'manual input'} mode
+              You have existing data in{" "}
+              {state.mode === "file" ? "file upload" : "manual input"} mode.
+              Switching to{" "}
+              {pendingMode === "file" ? "file upload" : "manual input"} mode
               will clear all current data.
               <br />
               <br />
@@ -97,7 +97,7 @@ export function ModeSwitcher({ children }: ModeSwitcherProps) {
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction asChild>
-              <Button variant='destructive' onClick={handleConfirmSwitch}>
+              <Button variant="destructive" onClick={handleConfirmSwitch}>
                 Clear Data & Switch
               </Button>
             </AlertDialogAction>

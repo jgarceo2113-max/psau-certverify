@@ -1,4 +1,4 @@
-import { Footer, Header } from './layout';
+import { Footer, Header } from "./layout";
 import {
   FAQ,
   Features,
@@ -6,14 +6,14 @@ import {
   HowItWorks,
   ResultsDialog,
   Verification,
-} from './sections';
+} from "./sections";
 
 const HomePage = () => {
   return (
     <>
-      <div className='bg-background min-h-screen w-full'>
+      <div className="bg-background min-h-screen w-full">
         <Header />
-        <main role='main'>
+        <main role="main">
           <Hero />
           <Verification />
           <HowItWorks />

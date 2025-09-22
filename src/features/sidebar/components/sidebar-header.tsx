@@ -1,19 +1,19 @@
-'use client';
+"use client";
 
-import { Brand } from '@/components/shared/branding';
+import { Brand } from "@/components/shared/branding";
 import {
   SidebarHeader,
   SidebarMenuButton,
   useSidebar,
-} from '@/components/ui/sidebar';
+} from "@/components/ui/sidebar";
 
 export const SidebarHeaderComponent = () => {
   const { toggleSidebar } = useSidebar();
 
   return (
     <SidebarHeader>
-      <SidebarMenuButton size='lg' onClick={toggleSidebar}>
-        <Brand size='xs' showTagline boxed />
+      <SidebarMenuButton size="lg" onClick={toggleSidebar}>
+        <Brand size="xs" showTagline boxed />
       </SidebarMenuButton>
     </SidebarHeader>
   );

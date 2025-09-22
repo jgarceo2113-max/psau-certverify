@@ -1,10 +1,10 @@
-'use server';
+"use server";
 
-import { createSessionClient } from '@/lib/server/appwrite';
-import { revalidateTag, unstable_cache } from 'next/cache';
-import { Databases, ID, Models, Permission, Query, Role } from 'node-appwrite';
-import { InputFile } from 'node-appwrite/file';
-import { getLoggedInUser } from '.';
+import { createSessionClient } from "@/lib/server/appwrite";
+import { revalidateTag, unstable_cache } from "next/cache";
+import { Databases, ID, Models, Permission, Query, Role } from "node-appwrite";
+import { InputFile } from "node-appwrite/file";
+import { getLoggedInUser } from ".";
 
 type User = Models.User<Models.Preferences> | null;
 
@@ -25,7 +25,7 @@ async function fetchTemplateCount(userId: string, databases: Databases) {
   const result = await databases.listDocuments({
     databaseId: DatabaseId!,
     collectionId: Templates!,
-    queries: [Query.equal('author', userId), Query.equal('isDeleted', false)],
+    queries: [Query.equal("author", userId), Query.equal("isDeleted", false)],
   });
 
   return result;
@@ -40,10 +40,10 @@ async function fetchIssuedCertificates(userId: string, databases: Databases) {
     databaseId: DatabaseId!,
     collectionId: Certificates!,
     queries: [
-      Query.equal('issuer', userId),
-      Query.equal('status', 'valid'),
-      Query.greaterThanEqual('$createdAt', startOfMonth.toISOString()),
-      Query.lessThanEqual('$createdAt', endOfMonth.toISOString()),
+      Query.equal("issuer", userId),
+      Query.equal("status", "valid"),
+      Query.greaterThanEqual("$createdAt", startOfMonth.toISOString()),
+      Query.lessThanEqual("$createdAt", endOfMonth.toISOString()),
     ],
   });
 
@@ -54,7 +54,7 @@ async function fetchPendingCertificates(userId: string, databases: Databases) {
   const result = await databases.listDocuments({
     databaseId: DatabaseId!,
     collectionId: Certificates!,
-    queries: [Query.equal('issuer', userId), Query.equal('status', 'pending')],
+    queries: [Query.equal("issuer", userId), Query.equal("status", "pending")],
   });
 
   return result;
@@ -64,7 +64,7 @@ async function fetchUserTemplates(userId: string, databases: Databases) {
   const result = await databases.listDocuments({
     databaseId: DatabaseId!,
     collectionId: Templates!,
-    queries: [Query.equal('author', userId), Query.equal('isDeleted', false)],
+    queries: [Query.equal("author", userId), Query.equal("isDeleted", false)],
   });
 
   const templates = result.documents.map((row) => {
@@ -98,7 +98,7 @@ export async function getTemplateCount(user?: User, refresh = false) {
   const { databases } = await createSessionClient();
 
   if (!currentUser) {
-    throw new Error('Not authenticated');
+    throw new Error("Not authenticated");
   }
 
   // Create parameterless wrapper that captures user and databases
@@ -118,7 +118,7 @@ export async function getIssuedCertificates(user?: User, refresh = false) {
   const { databases } = await createSessionClient();
 
   if (!currentUser) {
-    throw new Error('Not authenticated');
+    throw new Error("Not authenticated");
   }
 
   const wrappedFetch = () =>
@@ -138,7 +138,7 @@ export async function getPendingCertificates(user?: User, refresh = false) {
   const { databases } = await createSessionClient();
 
   if (!currentUser) {
-    throw new Error('Not authenticated');
+    throw new Error("Not authenticated");
   }
 
   const wrappedFetch = () =>
@@ -158,7 +158,7 @@ export async function getAllTemplates(user?: User, refresh = false) {
   const { databases } = await createSessionClient();
 
   if (!currentUser) {
-    throw new Error('Not authenticated');
+    throw new Error("Not authenticated");
   }
 
   const wrappedFetch = () => fetchUserTemplates(currentUser.$id, databases);
@@ -173,25 +173,25 @@ export async function getAllTemplates(user?: User, refresh = false) {
 }
 
 export async function saveTemplate(formData: FormData, user: User) {
-  if (!user) throw new Error('Unauthenticated user');
+  if (!user) throw new Error("Unauthenticated user");
 
-  const jsonFile = formData.get('jsonFile') as File | null;
-  if (!jsonFile) throw new Error('Missing template data. Please try again');
+  const jsonFile = formData.get("jsonFile") as File | null;
+  if (!jsonFile) throw new Error("Missing template data. Please try again");
 
-  const screenshotFile = formData.get('screenshot') as File | null;
-  if (!screenshotFile) throw new Error('Missing cover data. Please try again');
+  const screenshotFile = formData.get("screenshot") as File | null;
+  if (!screenshotFile) throw new Error("Missing cover data. Please try again");
 
   // Metadata
-  const name = formData.get('name') as string;
-  const searchTags = JSON.parse((formData.get('searchTags') as string) || '[]');
-  const size = JSON.parse((formData.get('size') as string) || '{}');
-  const isPortrait = JSON.parse((formData.get('isPortrait') as string) || '{}');
+  const name = formData.get("name") as string;
+  const searchTags = JSON.parse((formData.get("searchTags") as string) || "[]");
+  const size = JSON.parse((formData.get("size") as string) || "{}");
+  const isPortrait = JSON.parse((formData.get("isPortrait") as string) || "{}");
 
-  const templateId = formData.get('templateId') as string | null;
+  const templateId = formData.get("templateId") as string | null;
 
   if (!size?.w || !size?.h || !size?.label) {
     throw new Error(
-      'Missing required size properties: width, height, or label',
+      "Missing required size properties: width, height, or label",
     );
   }
 
@@ -214,7 +214,7 @@ export async function saveTemplate(formData: FormData, user: User) {
     fileId: ID.unique(),
     file: InputFile.fromBuffer(jsonBuffer, `${baseFileName}.json`),
     permissions: [
-      Permission.read(Role.label('issuer')),
+      Permission.read(Role.label("issuer")),
       Permission.update(Role.user(user.$id)),
       Permission.delete(Role.user(user.$id)),
     ],
@@ -227,7 +227,7 @@ export async function saveTemplate(formData: FormData, user: User) {
     fileId: ID.unique(),
     file: InputFile.fromBuffer(coverImageBuffer, `${baseFileName}.jpeg`),
     permissions: [
-      Permission.read(Role.label('issuer')),
+      Permission.read(Role.label("issuer")),
       Permission.update(Role.user(user.$id)),
       Permission.delete(Role.user(user.$id)),
     ],
@@ -244,7 +244,7 @@ export async function saveTemplate(formData: FormData, user: User) {
           fileId: existingData.jsonFileId,
         });
       } catch (err) {
-        console.error('Cant delete JSON template:', err);
+        console.error("Cant delete JSON template:", err);
       }
     }
 
@@ -256,7 +256,7 @@ export async function saveTemplate(formData: FormData, user: User) {
           fileId: existingData.coverFileId,
         });
       } catch (err) {
-        console.error('Cant delete cover image:', err);
+        console.error("Cant delete cover image:", err);
       }
     }
 
@@ -302,7 +302,7 @@ export async function saveTemplate(formData: FormData, user: User) {
 }
 
 export async function deleteTemplateById(id: string, user?: User) {
-  if (!id) throw new Error('Template id is missing');
+  if (!id) throw new Error("Template id is missing");
   const { databases, storage } = await createSessionClient();
 
   // Step 1: Fetch template
@@ -312,7 +312,7 @@ export async function deleteTemplateById(id: string, user?: User) {
     documentId: id,
   });
 
-  if (!existing) throw new Error('Template not found');
+  if (!existing) throw new Error("Template not found");
 
   const { jsonFileId, coverFileId } = existing;
 

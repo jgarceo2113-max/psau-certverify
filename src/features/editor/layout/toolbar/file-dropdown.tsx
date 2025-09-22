@@ -1,15 +1,15 @@
-import { Brand } from '@/components/shared/branding';
+import { Brand } from "@/components/shared/branding";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { useUser } from '@/contexts';
-import { useRouter } from 'next/navigation';
-import { useCallback } from 'react';
-import { saveCanvas } from '../../utils';
+} from "@/components/ui/dropdown-menu";
+import { useUser } from "@/contexts";
+import { useRouter } from "next/navigation";
+import { useCallback } from "react";
+import { saveCanvas } from "../../utils";
 
 const FileDropdown = () => {
   const { user } = useUser();
@@ -23,15 +23,15 @@ const FileDropdown = () => {
   const handleSaveAndExit = useCallback(async () => {
     if (!user) return;
     await saveCanvas(user);
-    router.push('/app/dashboard');
+    router.push("/app/dashboard");
   }, [router, user]);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Brand variant='icon-only' size='xs' roundness='sm' boxed />
+        <Brand variant="icon-only" size="xs" roundness="sm" boxed />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align='start'>
+      <DropdownMenuContent align="start">
         <DropdownMenuItem onClick={handleTemplateSave}>
           Save Template
         </DropdownMenuItem>

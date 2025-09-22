@@ -1,6 +1,6 @@
-import { ToolButton } from '../../components';
-import { ShapeItems } from '../../constants/shapes';
-import { ShapeType } from '../../types';
+import { ToolButton } from "../../components";
+import { ShapeItems } from "../../constants/shapes";
+import { ShapeType } from "../../types";
 
 const ShapeButtons = ({
   onAddShape,
@@ -11,12 +11,12 @@ const ShapeButtons = ({
     <ToolButton
       key={key}
       title={label}
-      variant='ghost'
-      size='icon'
-      className='size-8'
+      variant="ghost"
+      size="icon"
+      className="size-8"
       onClick={() => onAddShape(key as ShapeType)}
     >
-      <Icon className='size-4' />
+      <Icon className="size-4" />
     </ToolButton>
   ));
 };

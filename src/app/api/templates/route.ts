@@ -1,7 +1,7 @@
-import { createSessionClient } from '@/lib/server/appwrite';
-import { unstable_cache } from 'next/cache';
-import { NextRequest, NextResponse } from 'next/server';
-import { Storage } from 'node-appwrite';
+import { createSessionClient } from "@/lib/server/appwrite";
+import { unstable_cache } from "next/cache";
+import { NextRequest, NextResponse } from "next/server";
+import { Storage } from "node-appwrite";
 
 const BUCKET_ID = process.env.APPWRITE_STORAGE_JSON!;
 
@@ -12,16 +12,16 @@ const getTemplateFile = unstable_cache(
       fileId,
     });
   },
-  ['template-json'],
+  ["template-json"],
   { revalidate: 60 },
 );
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const fileId = searchParams.get('fileId');
+  const fileId = searchParams.get("fileId");
 
   if (!fileId) {
-    return NextResponse.json({ error: 'Missing fileId' }, { status: 400 });
+    return NextResponse.json({ error: "Missing fileId" }, { status: 400 });
   }
 
   try {
@@ -29,12 +29,12 @@ export async function GET(req: NextRequest) {
     const fileObject = await getTemplateFile(fileId, storage);
 
     return new NextResponse(JSON.stringify(fileObject), {
-      headers: { 'Content-Type': 'application/json' },
+      headers: { "Content-Type": "application/json" },
     });
   } catch (err) {
-    console.error('API Error:', err);
+    console.error("API Error:", err);
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { error: "Internal server error" },
       { status: 500 },
     );
   }

@@ -5,14 +5,14 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { memo, useCallback } from 'react';
+} from "@/components/ui/form";
+import { memo, useCallback } from "react";
 import {
   Control,
   ControllerRenderProps,
   FieldPath,
   FieldValues,
-} from 'react-hook-form';
+} from "react-hook-form";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;
@@ -21,7 +21,7 @@ interface FormInputProps<T extends FieldValues> {
   description?: string;
   className?: string;
   showError?: boolean;
-  errorPosition?: 'top' | 'bottom' | 'label';
+  errorPosition?: "top" | "bottom" | "label";
   children: (
     field: ControllerRenderProps<T, FieldPath<T>>,
   ) => React.ReactElement;
@@ -37,13 +37,13 @@ const FormInputComponent = <T extends FieldValues>(
     description,
     className,
     showError = true,
-    errorPosition = 'label',
+    errorPosition = "label",
     children,
   } = props;
 
   const renderError = useCallback(() => {
     if (showError) {
-      return <FormMessage className='text-xs' />;
+      return <FormMessage className="text-xs" />;
     } else {
       return null;
     }
@@ -54,20 +54,20 @@ const FormInputComponent = <T extends FieldValues>(
       control={control}
       name={name}
       render={({ field }) => (
-        <FormItem className='-space-y-1'>
+        <FormItem className="-space-y-1">
           <div className={className}>
-            <div className='flex-1'>
+            <div className="flex-1">
               {label && <FormLabel>{label}</FormLabel>}
               {description && (
-                <FormDescription className='leading-snug'>
+                <FormDescription className="leading-snug">
                   {description}
                 </FormDescription>
               )}
-              {errorPosition === 'label' && renderError()}
+              {errorPosition === "label" && renderError()}
             </div>
-            {errorPosition === 'top' && renderError()}
+            {errorPosition === "top" && renderError()}
             <FormControl>{children(field)}</FormControl>
-            {errorPosition === 'bottom' && renderError()}
+            {errorPosition === "bottom" && renderError()}
           </div>
         </FormItem>
       )}

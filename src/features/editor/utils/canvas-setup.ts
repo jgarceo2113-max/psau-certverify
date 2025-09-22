@@ -1,52 +1,52 @@
-import { throttle } from '@/lib/utils';
-import { BaseFabricObject, Canvas, InteractiveFabricObject } from 'fabric';
-import { useCanvasStore } from '../stores/canvas-store';
-import { FabricTransformEvent, SnapContext } from '../types';
-import { makeSnapshotHandler } from './artboard';
-import { makeResizeHandler } from './canvas';
-import { clearSnapLines, handleObjectMoving, snapToPosition } from './snapping';
+import { throttle } from "@/lib/utils";
+import { BaseFabricObject, Canvas, InteractiveFabricObject } from "fabric";
+import { useCanvasStore } from "../stores/canvas-store";
+import { FabricTransformEvent, SnapContext } from "../types";
+import { makeSnapshotHandler } from "./artboard";
+import { makeResizeHandler } from "./canvas";
+import { clearSnapLines, handleObjectMoving, snapToPosition } from "./snapping";
 
 export const applyDefaults = () => {
   InteractiveFabricObject.ownDefaults = {
     ...InteractiveFabricObject.ownDefaults,
-    cornerStyle: 'circle',
-    cornerColor: '#000',
-    borderColor: '#000',
+    cornerStyle: "circle",
+    cornerColor: "#000",
+    borderColor: "#000",
     cornerSize: 10,
     padding: 4,
     centeredRotation: true,
     borderDashArray: [5, 5],
-    originX: 'center',
-    originY: 'center',
-    hoverCursor: 'pointer',
-    moveCursor: 'move',
+    originX: "center",
+    originY: "center",
+    hoverCursor: "pointer",
+    moveCursor: "move",
   };
 
   InteractiveFabricObject.customProperties = [
-    'isPlaceholder',
-    'placeholderName',
-    'variant',
-    'placeholderId',
-    'polygonType',
-    'variant',
-    'sides',
-    'isPolygon',
-    'starInset',
-    'isArtboard',
-    'selectable',
-    'evented',
+    "isPlaceholder",
+    "placeholderName",
+    "variant",
+    "placeholderId",
+    "polygonType",
+    "variant",
+    "sides",
+    "isPolygon",
+    "starInset",
+    "isArtboard",
+    "selectable",
+    "evented",
   ];
 
   BaseFabricObject.ownDefaults = {
     ...BaseFabricObject.ownDefaults,
-    originX: 'center',
-    originY: 'center',
+    originX: "center",
+    originY: "center",
     strokeUniform: true,
   };
 
   BaseFabricObject.customProperties = [
     ...(BaseFabricObject.customProperties || []),
-    'isArtboard',
+    "isArtboard",
   ];
 };
 
@@ -55,8 +55,8 @@ const blockContextMenu = (container: HTMLDivElement) => {
     e.preventDefault();
     return false;
   };
-  container.addEventListener('contextmenu', handler);
-  return () => container.removeEventListener('contextmenu', handler);
+  container.addEventListener("contextmenu", handler);
+  return () => container.removeEventListener("contextmenu", handler);
 };
 
 export const attachCanvasEvents = (
@@ -69,7 +69,7 @@ export const attachCanvasEvents = (
 
   const throttleSetObjects = throttle(() => {
     setObjects(canvas.getActiveObject() ?? null);
-    setSaveStatus('unsaved');
+    setSaveStatus("unsaved");
   }, 100);
 
   // Handle artboard snapshot
@@ -134,44 +134,44 @@ export const attachCanvasEvents = (
   const cleanupContextMenu = blockContextMenu(container);
 
   // --- Register listeners ---
-  window.addEventListener('resize', handleResize);
+  window.addEventListener("resize", handleResize);
 
-  canvas.on('object:moving', onObjectMoving);
-  canvas.on('object:modified', onObjectModifiedSnap);
+  canvas.on("object:moving", onObjectMoving);
+  canvas.on("object:modified", onObjectModifiedSnap);
 
-  canvas.on('object:scaling', handleObjectScaling);
-  canvas.on('object:rotating', handleObjectRotating);
+  canvas.on("object:scaling", handleObjectScaling);
+  canvas.on("object:rotating", handleObjectRotating);
 
-  canvas.on('selection:created', handleSelectionCreated);
-  canvas.on('selection:updated', handleSelectionUpdated);
-  canvas.on('selection:cleared', handleSelectionCleared);
+  canvas.on("selection:created", handleSelectionCreated);
+  canvas.on("selection:updated", handleSelectionUpdated);
+  canvas.on("selection:cleared", handleSelectionCleared);
 
-  canvas.on('mouse:up', onMouseUp);
+  canvas.on("mouse:up", onMouseUp);
 
   // --- Return cleanup ---
   return () => {
     cleanupContextMenu();
-    window.removeEventListener('resize', handleResize);
+    window.removeEventListener("resize", handleResize);
 
-    canvas.off('object:moving', onObjectMoving);
-    canvas.off('object:modified', onObjectModifiedSnap);
+    canvas.off("object:moving", onObjectMoving);
+    canvas.off("object:modified", onObjectModifiedSnap);
 
-    canvas.off('object:scaling', handleObjectScaling);
-    canvas.off('object:rotating', handleObjectRotating);
+    canvas.off("object:scaling", handleObjectScaling);
+    canvas.off("object:rotating", handleObjectRotating);
 
-    canvas.off('object:added', getArtboardSnapshot);
-    canvas.off('object:removed', getArtboardSnapshot);
-    canvas.off('object:modified', getArtboardSnapshot);
+    canvas.off("object:added", getArtboardSnapshot);
+    canvas.off("object:removed", getArtboardSnapshot);
+    canvas.off("object:modified", getArtboardSnapshot);
 
-    canvas.off('selection:created', handleSelectionCreated);
-    canvas.off('selection:updated', handleSelectionUpdated);
-    canvas.off('selection:cleared', handleSelectionCleared);
+    canvas.off("selection:created", handleSelectionCreated);
+    canvas.off("selection:updated", handleSelectionUpdated);
+    canvas.off("selection:cleared", handleSelectionCleared);
 
-    canvas.off('mouse:up', onMouseUp);
+    canvas.off("mouse:up", onMouseUp);
 
     clearSnapLines(canvas, snapCtx);
     setObjects(null);
     setArtboardPreview(null);
-    setSaveStatus('unsaved');
+    setSaveStatus("unsaved");
   };
 };

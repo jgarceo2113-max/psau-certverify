@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
-import { EyeIcon, EyeOffIcon } from 'lucide-react';
-import React, { useCallback, useState } from 'react';
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
+import React, { useCallback, useState } from "react";
 
 interface PasswordInputProps
-  extends Omit<React.ComponentProps<typeof Input>, 'type'> {}
+  extends Omit<React.ComponentProps<typeof Input>, "type"> {}
 
 const PasswordInput = React.memo(
   React.forwardRef<HTMLInputElement, PasswordInputProps>(
@@ -18,21 +18,21 @@ const PasswordInput = React.memo(
       }, [disabled]);
 
       return (
-        <div className='relative'>
+        <div className="relative">
           <Input
             ref={ref}
-            className={cn('pr-10', className)}
-            type={isVisible ? 'text' : 'password'}
+            className={cn("pr-10", className)}
+            type={isVisible ? "text" : "password"}
             disabled={disabled}
             {...props}
           />
           <button
-            type='button'
+            type="button"
             tabIndex={-1}
             onClick={toggleVisibility}
             disabled={disabled}
-            aria-label={isVisible ? 'Hide password' : 'Show password'}
-            className='text-muted-foreground hover:text-foreground disabled:hover:text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 transition-colors disabled:opacity-50'
+            aria-label={isVisible ? "Hide password" : "Show password"}
+            className="text-muted-foreground hover:text-foreground disabled:hover:text-muted-foreground absolute top-1/2 right-3 -translate-y-1/2 transition-colors disabled:opacity-50"
           >
             {isVisible ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
           </button>
@@ -42,6 +42,6 @@ const PasswordInput = React.memo(
   ),
 );
 
-PasswordInput.displayName = 'PasswordInput';
+PasswordInput.displayName = "PasswordInput";
 
 export { PasswordInput };

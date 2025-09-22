@@ -1,17 +1,17 @@
-import { Badge } from '@/components/ui/badge';
-import { ActiveSelection } from 'fabric';
-import { useCanvasStore } from '../stores/canvas-store';
-import { isActiveSelection, Placeholder } from '../types';
+import { Badge } from "@/components/ui/badge";
+import { ActiveSelection } from "fabric";
+import { useCanvasStore } from "../stores/canvas-store";
+import { isActiveSelection, Placeholder } from "../types";
 
 const ObjectTypeBadge = () => {
   const activeLabel = useCanvasStore((s) => {
     const obj = s.objects;
 
-    if (!obj) return '';
+    if (!obj) return "";
 
     // Handle placeholder case
     if ((obj as Placeholder).isPlaceholder) {
-      return 'placeholder';
+      return "placeholder";
     }
 
     // ActiveSelection case (multiple objects selected)
@@ -21,7 +21,7 @@ const ObjectTypeBadge = () => {
     }
 
     // Fall back gracefully if type is missing
-    return obj.type ? obj.type.toLowerCase() : 'object';
+    return obj.type ? obj.type.toLowerCase() : "object";
   });
 
   return (
@@ -32,4 +32,3 @@ const ObjectTypeBadge = () => {
 };
 
 export { ObjectTypeBadge };
-

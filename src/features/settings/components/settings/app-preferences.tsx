@@ -1,38 +1,38 @@
-'use client';
+"use client";
 
-import { Form } from '@/components/ui/form';
-import { Separator } from '@/components/ui/separator';
-import { Switch } from '@/components/ui/switch';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { FieldPath, useForm } from 'react-hook-form';
-import { useShallow } from 'zustand/react/shallow';
-import { useUpdateSettings } from '../../hooks';
-import { AppPreferences, appPreferencesSchema } from '../../schema';
-import { useSettingsStore } from '../../stores/use-settings-store';
-import { Settings } from '../../types';
-import { CardWrapper } from '../ui/card-wrapper';
-import { FormField } from '../ui/form-field';
-import { SaveButton } from '../ui/save-button';
+import { Form } from "@/components/ui/form";
+import { Separator } from "@/components/ui/separator";
+import { Switch } from "@/components/ui/switch";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { FieldPath, useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
+import { useUpdateSettings } from "../../hooks";
+import { AppPreferences, appPreferencesSchema } from "../../schema";
+import { useSettingsStore } from "../../stores/use-settings-store";
+import { Settings } from "../../types";
+import { CardWrapper } from "../ui/card-wrapper";
+import { FormField } from "../ui/form-field";
+import { SaveButton } from "../ui/save-button";
 
 const ToggleFields: Record<
-  keyof Omit<Settings['preferences'], 'theme' | 'fontFamily'>,
+  keyof Omit<Settings["preferences"], "theme" | "fontFamily">,
   { label: string; description: string }
 > = {
   autoSave: {
-    label: 'Auto Save',
-    description: 'Automatically save your work every 5 minutes.',
+    label: "Auto Save",
+    description: "Automatically save your work every 5 minutes.",
   },
   checkerboardBackground: {
-    label: 'Checkerboard Background',
-    description: 'Show a checkerboard pattern for transparent areas.',
+    label: "Checkerboard Background",
+    description: "Show a checkerboard pattern for transparent areas.",
   },
   autoClipToArtboard: {
-    label: 'Auto Clip to Artboard',
-    description: 'Automatically crop content to the artboard boundaries.',
+    label: "Auto Clip to Artboard",
+    description: "Automatically crop content to the artboard boundaries.",
   },
   enableDragToMove: {
-    label: 'Drag to Move Panels',
-    description: 'Enable dragging to rearrange interface panels and toolbars.',
+    label: "Drag to Move Panels",
+    description: "Enable dragging to rearrange interface panels and toolbars.",
   },
 };
 
@@ -60,10 +60,10 @@ const AppSettings = () => {
   });
 
   return (
-    <CardWrapper settings='preferences'>
+    <CardWrapper settings="preferences">
       <Form {...form}>
         <form
-          className='space-y-6'
+          className="space-y-6"
           onSubmit={form.handleSubmit(handleSubmit)}
           noValidate
         >
@@ -71,7 +71,7 @@ const AppSettings = () => {
             <FormField
               key={name}
               control={form.control}
-              className='flex items-center sm:items-start gap-3'
+              className="flex items-center sm:items-start gap-3"
               name={name as FieldPath<AppPreferences>}
               {...props}
             >

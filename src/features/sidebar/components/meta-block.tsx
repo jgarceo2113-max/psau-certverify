@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { usePathname } from 'next/navigation';
-import { PageMeta } from '../config';
+import { usePathname } from "next/navigation";
+import { PageMeta } from "../config";
 
 const MetaBlock = () => {
   const pathname = usePathname();
@@ -12,7 +12,7 @@ const MetaBlock = () => {
   // If no exact match, try to find closest parent
   if (!page) {
     const entry = Object.entries(PageMeta).find(([key]) =>
-      pathname.startsWith(key + '/'),
+      pathname.startsWith(key + "/"),
     );
     if (entry) {
       page = entry[1];
@@ -22,12 +22,12 @@ const MetaBlock = () => {
   if (!page) return null;
 
   return (
-    <section className='mb-8' aria-labelledby='pageTitle'>
+    <section className="mb-8" aria-labelledby="pageTitle">
       <header>
-        <h1 id='pageTitle' className='mb-0 text-3xl font-semibold'>
+        <h1 id="pageTitle" className="mb-0 text-3xl font-semibold">
           {page.title}
         </h1>
-        <p className='text-muted-foreground'>{page.description}</p>
+        <p className="text-muted-foreground">{page.description}</p>
       </header>
     </section>
   );

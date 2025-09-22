@@ -1,7 +1,7 @@
-'use server';
+"use server";
 
-import { createAdminClient } from '@/lib/server/appwrite';
-import { Query } from 'node-appwrite';
+import { createAdminClient } from "@/lib/server/appwrite";
+import { Query } from "node-appwrite";
 
 export async function verifyCertificateId(id: string) {
   try {
@@ -14,11 +14,11 @@ export async function verifyCertificateId(id: string) {
     const response = await databases.listDocuments({
       databaseId: process.env.APPWRITE_DATABASE_ID!,
       collectionId: process.env.APPWRITE_CERTIFICATES!,
-      queries: [Query.equal('status', ['-1', '1']), Query.equal('$id', id)],
+      queries: [Query.equal("status", ["-1", "1"]), Query.equal("$id", id)],
     });
 
     if (!response.documents.length) {
-      return { validity: false, status: '0', id, data: null };
+      return { validity: false, status: "0", id, data: null };
     }
 
     const certificate = response.documents[0];
@@ -35,6 +35,6 @@ export async function verifyCertificateId(id: string) {
       },
     };
   } catch (err) {
-    return { validity: false, status: '0', id, data: null };
+    return { validity: false, status: "0", id, data: null };
   }
 }

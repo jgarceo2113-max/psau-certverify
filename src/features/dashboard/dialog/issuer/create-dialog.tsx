@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -10,7 +10,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
+} from "@/components/ui/dialog";
 import {
   Form,
   FormControl,
@@ -18,38 +18,38 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { ScrollArea } from '@/components/ui/scroll-area';
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { XIcon } from 'lucide-react';
-import { memo, useCallback, useRef } from 'react';
-import { useForm, UseFormReturn } from 'react-hook-form';
-import { z } from 'zod';
-import { PaperSizeLabels, PaperSizeMap } from '../../constans';
+} from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { XIcon } from "lucide-react";
+import { memo, useCallback, useRef } from "react";
+import { useForm, UseFormReturn } from "react-hook-form";
+import { z } from "zod";
+import { PaperSizeLabels, PaperSizeMap } from "../../constans";
 
 // Form schema
 const templateFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, { message: 'Template name is required' })
-    .max(100, { message: 'Template name must be 100 characters or less' }),
+    .min(1, { message: "Template name is required" })
+    .max(100, { message: "Template name must be 100 characters or less" }),
   paperSize: z.enum(PaperSizeLabels, {
-    message: 'Paper size is required',
+    message: "Paper size is required",
   }),
-  isPortrait: z.boolean({ message: 'Orientation is required' }),
+  isPortrait: z.boolean({ message: "Orientation is required" }),
   searchTags: z
     .array(z.string().min(1))
-    .max(20, { message: 'Maximum 20 tags allowed' })
+    .max(20, { message: "Maximum 20 tags allowed" })
     .optional(),
 });
 
@@ -104,21 +104,21 @@ const TagsInput = memo(
         const value = e.currentTarget.value;
 
         switch (e.key) {
-          case 'Enter':
+          case "Enter":
             e.preventDefault();
             if (addTag(value)) {
-              e.currentTarget.value = '';
+              e.currentTarget.value = "";
             }
             break;
 
-          case 'Backspace':
+          case "Backspace":
             if (!value && tags.length > 0) {
               e.preventDefault();
               removeTag(tags[tags.length - 1]);
             }
             break;
 
-          case 'Escape':
+          case "Escape":
             e.currentTarget.blur();
             break;
         }
@@ -130,22 +130,22 @@ const TagsInput = memo(
       (e: React.FocusEvent<HTMLInputElement>) => {
         const value = e.target.value;
         if (addTag(value)) {
-          e.target.value = '';
+          e.target.value = "";
         }
       },
       [addTag],
     );
 
     return (
-      <div className='space-y-2'>
+      <div className="space-y-2">
         <Input
           ref={inputRef}
           maxLength={maxTagLength}
-          type='text'
+          type="text"
           placeholder={
             tags.length >= maxTags
               ? `Maximum ${maxTags} tags reached`
-              : 'Enter a tag and press Enter'
+              : "Enter a tag and press Enter"
           }
           disabled={tags.length >= maxTags}
           onKeyDown={handleKeyDown}
@@ -153,21 +153,21 @@ const TagsInput = memo(
         />
 
         {tags.length > 0 && (
-          <div className='flex flex-wrap gap-2'>
+          <div className="flex flex-wrap gap-2">
             {tags.map((tag) => (
               <Badge
                 key={tag}
-                variant='secondary'
-                className='flex items-center gap-1 animate-in slide-in-from-left-1 duration-200'
+                variant="secondary"
+                className="flex items-center gap-1 animate-in slide-in-from-left-1 duration-200"
               >
                 {tag}
                 <button
-                  type='button'
+                  type="button"
                   onClick={() => removeTag(tag)}
-                  className='ml-1 hover:text-destructive transition-colors'
+                  className="ml-1 hover:text-destructive transition-colors"
                   aria-label={`Remove ${tag} tag`}
                 >
-                  <XIcon className='size-3' />
+                  <XIcon className="size-3" />
                 </button>
               </Badge>
             ))}
@@ -175,7 +175,7 @@ const TagsInput = memo(
         )}
 
         {tags.length > 0 && (
-          <p className='text-xs text-muted-foreground'>
+          <p className="text-xs text-muted-foreground">
             {tags.length}/{maxTags} tags
           </p>
         )}
@@ -184,26 +184,26 @@ const TagsInput = memo(
   },
 );
 
-TagsInput.displayName = 'TagsInput';
+TagsInput.displayName = "TagsInput";
 
 // Memoized form fields to prevent unnecessary rerenders
 const TemplateNameField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField
       control={form.control}
-      name='name'
+      name="name"
       render={({ field }) => (
         <FormItem>
           <FormLabel>Template Name</FormLabel>
           <FormControl>
             <Input
-              type='text'
-              placeholder='Enter template name'
+              type="text"
+              placeholder="Enter template name"
               {...field}
               onChange={(e) => field.onChange(e.target.value.trimStart())}
             />
           </FormControl>
-          <FormMessage className='text-xs' />
+          <FormMessage className="text-xs" />
         </FormItem>
       )}
     />
@@ -214,7 +214,7 @@ const PaperSizeField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField
       control={form.control}
-      name='paperSize'
+      name="paperSize"
       render={({ field }) => (
         <FormItem>
           <FormLabel>Paper Size</FormLabel>
@@ -224,8 +224,8 @@ const PaperSizeField = memo(
               value={field.value}
               defaultValue={field.value}
             >
-              <SelectTrigger className='w-full'>
-                <SelectValue placeholder='Select paper size' />
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select paper size" />
               </SelectTrigger>
               <SelectContent>
                 {Object.entries(PaperSizeMap).map(([value, label]) => (
@@ -236,7 +236,7 @@ const PaperSizeField = memo(
               </SelectContent>
             </Select>
           </FormControl>
-          <FormMessage className='text-xs' />
+          <FormMessage className="text-xs" />
         </FormItem>
       )}
     />
@@ -247,31 +247,31 @@ const OrientationField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField
       control={form.control}
-      name='isPortrait'
+      name="isPortrait"
       render={({ field }) => (
         <FormItem>
           <FormLabel>Orientation</FormLabel>
           <FormControl>
             <ToggleGroup
-              variant='outline'
-              type='single'
-              className='w-full'
+              variant="outline"
+              type="single"
+              className="w-full"
               value={String(field.value)}
               onValueChange={(v) =>
                 field.onChange(
-                  v === 'true' ? true : v === 'false' ? false : null,
+                  v === "true" ? true : v === "false" ? false : null,
                 )
               }
             >
-              <ToggleGroupItem value='true' className='flex-1'>
+              <ToggleGroupItem value="true" className="flex-1">
                 Portrait
               </ToggleGroupItem>
-              <ToggleGroupItem value='false' className='flex-1'>
+              <ToggleGroupItem value="false" className="flex-1">
                 Landscape
               </ToggleGroupItem>
             </ToggleGroup>
           </FormControl>
-          <FormMessage className='text-xs' />
+          <FormMessage className="text-xs" />
         </FormItem>
       )}
     />
@@ -282,24 +282,24 @@ const SearchTagsField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField
       control={form.control}
-      name='searchTags'
+      name="searchTags"
       render={({ field }) => (
         <FormItem>
           <FormLabel>Search Tags</FormLabel>
           <FormControl>
             <TagsInput tags={field.value || []} onTagsChange={field.onChange} />
           </FormControl>
-          <FormMessage className='text-xs' />
+          <FormMessage className="text-xs" />
         </FormItem>
       )}
     />
   ),
 );
 
-TemplateNameField.displayName = 'TemplateNameField';
-PaperSizeField.displayName = 'PaperSizeField';
-OrientationField.displayName = 'OrientationField';
-SearchTagsField.displayName = 'SearchTagsField';
+TemplateNameField.displayName = "TemplateNameField";
+PaperSizeField.displayName = "PaperSizeField";
+OrientationField.displayName = "OrientationField";
+SearchTagsField.displayName = "SearchTagsField";
 
 const CreateTemplateDialog = ({
   open,
@@ -309,12 +309,12 @@ const CreateTemplateDialog = ({
   const form = useForm<TemplateFormType>({
     resolver: zodResolver(templateFormSchema),
     defaultValues: {
-      name: '',
-      paperSize: 'a4',
+      name: "",
+      paperSize: "a4",
       isPortrait: false,
       searchTags: [],
     },
-    mode: 'onChange',
+    mode: "onChange",
   });
 
   const handleClose = useCallback(() => {
@@ -341,7 +341,7 @@ const CreateTemplateDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={handleClose}>
-      <DialogContent className='sm:max-w-md'>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Create Template</DialogTitle>
           <DialogDescription>
@@ -351,8 +351,8 @@ const CreateTemplateDialog = ({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
-            <ScrollArea className='h-[350px] pr-4 mb-4'>
-              <div className='space-y-4'>
+            <ScrollArea className="h-[350px] pr-4 mb-4">
+              <div className="space-y-4">
                 <TemplateNameField form={form} />
                 <PaperSizeField form={form} />
                 <OrientationField form={form} />
@@ -360,19 +360,19 @@ const CreateTemplateDialog = ({
               </div>
             </ScrollArea>
 
-            <DialogFooter className='gap-2'>
+            <DialogFooter className="gap-2">
               <DialogClose asChild>
-                <Button type='button' variant='ghost' onClick={handleClose}>
+                <Button type="button" variant="ghost" onClick={handleClose}>
                   Cancel
                 </Button>
               </DialogClose>
               <Button
-                type='submit'
+                type="submit"
                 disabled={
                   !form.formState.isValid || form.formState.isSubmitting
                 }
               >
-                {form.formState.isSubmitting ? 'Creating...' : 'Continue'}
+                {form.formState.isSubmitting ? "Creating..." : "Continue"}
               </Button>
             </DialogFooter>
           </form>

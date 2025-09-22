@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { sendVerificationEmail } from '@/actions';
-import { LoadingButton } from '@/components/shared/loading-button';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { useToastStore } from '@/stores/toast-store';
-import { useCallback, useState } from 'react';
-import { useShallow } from 'zustand/react/shallow';
+import { sendVerificationEmail } from "@/actions";
+import { LoadingButton } from "@/components/shared/loading-button";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useToastStore } from "@/stores/toast-store";
+import { useCallback, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 const UnverifiedAlert = ({ status }: { status: boolean }) => {
   const [sending, setSending] = useState(false);
@@ -21,13 +21,13 @@ const UnverifiedAlert = ({ status }: { status: boolean }) => {
   const handleResend = useCallback(async () => {
     setSending(true);
     try {
-      start('Sending email');
+      start("Sending email");
 
       await sendVerificationEmail();
-      success('Resent email succesfully');
+      success("Resent email succesfully");
     } catch (err) {
       console.error(err);
-      error('Failed to send verification email. Please try again.');
+      error("Failed to send verification email. Please try again.");
     } finally {
       setSending(false);
     }
@@ -35,17 +35,17 @@ const UnverifiedAlert = ({ status }: { status: boolean }) => {
 
   if (!status) {
     return (
-      <Alert className='gap-y-2'>
+      <Alert className="gap-y-2">
         <AlertTitle>Verify Your Email</AlertTitle>
         <AlertDescription>
           Your email is not verified. Please verify it first.
         </AlertDescription>
         <LoadingButton
-          className='bg-sidebar-primary text-sidebar-primary-foreground col-start-2 shadow-none'
-          label='Send Verification'
+          className="bg-sidebar-primary text-sidebar-primary-foreground col-start-2 shadow-none"
+          label="Send Verification"
           loading={sending}
           onClick={handleResend}
-          size='sm'
+          size="sm"
         />
       </Alert>
     );

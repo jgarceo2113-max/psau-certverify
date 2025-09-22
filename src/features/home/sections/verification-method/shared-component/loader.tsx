@@ -1,4 +1,4 @@
-import { Loader2Icon } from "lucide-react"
+import { Loader2Icon } from "lucide-react";
 
 const Loader = () => {
   return (
@@ -6,8 +6,7 @@ const Loader = () => {
       <Loader2Icon className="animate-spin" />
       <span className="sr-only">Loading...</span>
     </div>
-  )
-}
+  );
+};
 
-export { Loader }
-
+export { Loader };

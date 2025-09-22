@@ -1,22 +1,22 @@
-'use client';
+"use client";
 
-import { getDashboardStats } from '@/actions';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useUser } from '@/contexts';
+import { getDashboardStats } from "@/actions";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useUser } from "@/contexts";
 import {
   BadgeCheckIcon,
   ClockFadingIcon,
   NotepadTextDashedIcon,
   SquareActivityIcon,
-} from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { WidgetCardProps } from '../../types';
-import { WidgetCard } from '../shared';
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { WidgetCardProps } from "../../types";
+import { WidgetCard } from "../shared";
 
 const SkeletonContent = () => (
   <>
-    <Skeleton className='mt-2 mb-2 h-(--text-2xl) w-1/4 bg-(--b)' />
-    <Skeleton className='h-(--text-xs) w-1/2 bg-(--b)' />
+    <Skeleton className="mt-2 mb-2 h-(--text-2xl) w-1/4 bg-(--b)" />
+    <Skeleton className="h-(--text-xs) w-1/2 bg-(--b)" />
   </>
 );
 
@@ -35,10 +35,10 @@ const IssuerWidgets = () => {
       if (loading || !data) return <SkeletonContent />;
       return (
         <>
-          <div className='text-card-foreground mb-1 text-2xl font-bold'>
-            {data.total ?? 'N/A'}
+          <div className="text-card-foreground mb-1 text-2xl font-bold">
+            {data.total ?? "N/A"}
           </div>
-          <p className='text-card-foreground/60 text-xs'>{data.description}</p>
+          <p className="text-card-foreground/60 text-xs">{data.description}</p>
         </>
       );
     },
@@ -50,10 +50,10 @@ const IssuerWidgets = () => {
       if (loading || !data) return <SkeletonContent />;
       return (
         <>
-          <div className='text-card-foreground mb-1 text-2xl font-bold capitalize'>
+          <div className="text-card-foreground mb-1 text-2xl font-bold capitalize">
             {data.health}
           </div>
-          <p className='text-card-foreground/60 text-xs'>
+          <p className="text-card-foreground/60 text-xs">
             {data.description}: {new Date(data.timestamp).toLocaleTimeString()}
           </p>
         </>
@@ -66,52 +66,52 @@ const IssuerWidgets = () => {
     () => [
       {
         icon: NotepadTextDashedIcon,
-        title: 'Active Templates',
+        title: "Active Templates",
         initialData: initialData?.templates,
         fetchData: () =>
-          import('@/actions').then((m) => m.getTemplateCount(user, true)),
+          import("@/actions").then((m) => m.getTemplateCount(user, true)),
         renderData: (data, loading) =>
           renderData(
-            { ...data, description: 'Templates ready to use' },
+            { ...data, description: "Templates ready to use" },
             loading,
           ),
       },
       {
-        title: 'Issued Certificates',
+        title: "Issued Certificates",
         icon: BadgeCheckIcon,
         initialData: initialData?.issuedCertificates,
         fetchData: () =>
-          import('@/actions').then((m) => m.getIssuedCertificates(user, true)),
+          import("@/actions").then((m) => m.getIssuedCertificates(user, true)),
         renderData: (data, loading) =>
           renderData(
-            { ...data, description: 'Certificates issued this month' },
+            { ...data, description: "Certificates issued this month" },
             loading,
           ),
       },
       {
-        title: 'Pending Certificates',
+        title: "Pending Certificates",
         icon: ClockFadingIcon,
         initialData: initialData?.pendingCertificates,
         fetchData: () =>
-          import('@/actions').then((m) => m.getPendingCertificates(user, true)),
+          import("@/actions").then((m) => m.getPendingCertificates(user, true)),
         renderData: (data, loading) =>
-          renderData({ ...data, description: 'Awaiting approval' }, loading),
+          renderData({ ...data, description: "Awaiting approval" }, loading),
       },
       {
-        title: 'System Status',
+        title: "System Status",
         icon: SquareActivityIcon,
         initialData: initialData?.health,
         pollInterval: 5 * 60 * 1000, // 5 Minutes
-        fetchData: () => import('@/actions').then((m) => m.getHealth()),
+        fetchData: () => import("@/actions").then((m) => m.getHealth()),
         renderData: (data, loading) =>
-          renderStatus({ ...data, description: 'Last Update' }, loading),
+          renderStatus({ ...data, description: "Last Update" }, loading),
       },
     ],
     [initialData, renderData, renderStatus],
   );
 
   return (
-    <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {widgets.map(({ title, ...props }) => (
         <WidgetCard key={title} title={title} {...props} />
       ))}

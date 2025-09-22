@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { ExternalToast, toast } from 'sonner';
-import { create } from 'zustand';
-import { subscribeWithSelector } from 'zustand/middleware';
+import { ExternalToast, toast } from "sonner";
+import { create } from "zustand";
+import { subscribeWithSelector } from "zustand/middleware";
 
-type ToastProps = Omit<ExternalToast, 'classNames' | 'className'>;
+type ToastProps = Omit<ExternalToast, "classNames" | "className">;
 
 type ToastCallback = (
   title?: string,
@@ -28,7 +28,7 @@ const withBoldTitle = <T extends ToastProps>(
   description?: string,
 ): T => {
   if (!description) return opts;
-  return { ...opts, classNames: { title: '!font-bold' } };
+  return { ...opts, classNames: { title: "!font-bold" } };
 };
 
 export const useToastStore = create<ToastState>()(
@@ -36,7 +36,7 @@ export const useToastStore = create<ToastState>()(
     toastID: null,
     isActive: false,
 
-    start: (title = 'Loading', description, opts = {}) => {
+    start: (title = "Loading", description, opts = {}) => {
       const { isActive, toastID } = get();
 
       if (isActive && toastID) {
@@ -62,7 +62,7 @@ export const useToastStore = create<ToastState>()(
       );
     },
 
-    stopSuccess: (title = 'Done', description, opts = {}) => {
+    stopSuccess: (title = "Done", description, opts = {}) => {
       const { toastID, isActive } = get();
 
       if (!isActive || !toastID) return;
@@ -75,7 +75,7 @@ export const useToastStore = create<ToastState>()(
       set({ toastID: null, isActive: false });
     },
 
-    stopError: (title = 'Error', description, opts = {}) => {
+    stopError: (title = "Error", description, opts = {}) => {
       const { toastID, isActive } = get();
 
       if (!isActive || !toastID) return;
@@ -88,7 +88,7 @@ export const useToastStore = create<ToastState>()(
       set({ toastID: null, isActive: false });
     },
 
-    stopInfo: (title = 'Info', description, opts = {}) => {
+    stopInfo: (title = "Info", description, opts = {}) => {
       const { toastID, isActive } = get();
 
       if (!isActive || !toastID) return;

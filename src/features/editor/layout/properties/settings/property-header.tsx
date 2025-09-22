@@ -1,9 +1,9 @@
-import { ObjectTypeBadge } from '@/features/editor/components';
+import { ObjectTypeBadge } from "@/features/editor/components";
 
 const PropertyHeader = () => {
   return (
-    <div className='flex items-center justify-between sticky top-0 bg-background z-1'>
-      <p className='text-lg leading-none font-medium'>Properties</p>
+    <div className="flex items-center justify-between sticky top-0 bg-background z-1">
+      <p className="text-lg leading-none font-medium">Properties</p>
       <ObjectTypeBadge />
     </div>
   );

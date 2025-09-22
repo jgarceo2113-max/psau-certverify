@@ -1,4 +1,4 @@
-import { MappingsPage } from '@/features/mappings';
+import { MappingsPage } from "@/features/mappings";
 
 const Mappings = async ({ params }: { params: Promise<{ id?: string }> }) => {
   const { id } = await params;

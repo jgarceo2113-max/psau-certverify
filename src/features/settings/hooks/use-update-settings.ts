@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { FieldValues } from 'react-hook-form';
+import { useCallback } from "react";
+import { FieldValues } from "react-hook-form";
 
 interface UpdateSettingsProps<T extends FieldValues> {
   defaultValues: T;

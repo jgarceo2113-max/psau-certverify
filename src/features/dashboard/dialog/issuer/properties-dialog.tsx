@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   DialogClose,
   DialogContent,
@@ -6,14 +6,14 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { ScrollArea } from '@/components/ui/scroll-area';
+} from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   cn,
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
-} from '@/lib/utils';
-import { Dialog } from '@radix-ui/react-dialog';
+} from "@/lib/utils";
+import { Dialog } from "@radix-ui/react-dialog";
 import {
   Clock3Icon,
   Clock8Icon,
@@ -23,10 +23,10 @@ import {
   type LucideIcon,
   RatioIcon,
   TagIcon,
-} from 'lucide-react';
-import { memo, useCallback, useMemo } from 'react';
-import { Tags } from '../../components/shared';
-import { TemplateData, TemplateId } from '../../types';
+} from "lucide-react";
+import { memo, useCallback, useMemo } from "react";
+import { Tags } from "../../components/shared";
+import { TemplateData, TemplateId } from "../../types";
 
 const PropertyRow = memo<{
   icon: LucideIcon;
@@ -39,15 +39,15 @@ const PropertyRow = memo<{
 
   return (
     <>
-      <div className='flex items-center gap-2'>
-        <Icon className='size-4 hidden sm:block' /> <span>{label}</span>
+      <div className="flex items-center gap-2">
+        <Icon className="size-4 hidden sm:block" /> <span>{label}</span>
       </div>
       {children ? (
-        <div className='mb-2 sm:mb-0'>{children}</div>
+        <div className="mb-2 sm:mb-0">{children}</div>
       ) : (
         <span
           className={cn(
-            'text-muted-foreground line-clamp-2 break-all mb-2 sm:mb-0',
+            "text-muted-foreground line-clamp-2 break-all mb-2 sm:mb-0",
             className,
           )}
         >
@@ -57,7 +57,7 @@ const PropertyRow = memo<{
     </>
   );
 });
-PropertyRow.displayName = 'Property';
+PropertyRow.displayName = "Property";
 
 const PropertiesDialog = memo<
   React.ComponentProps<typeof Dialog> & {
@@ -93,42 +93,42 @@ const PropertiesDialog = memo<
 
   return (
     <Dialog open={open} onOpenChange={handleTemplateUse} {...rest}>
-      <DialogContent className='sm:max-w-md'>
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Template Properties</DialogTitle>
           <DialogDescription>
             Detailed information about this certificate template.
           </DialogDescription>
         </DialogHeader>
-        <ScrollArea className='h-[350px] pr-4 mb-4'>
-          <div className='grid grid-cols-1 sm:grid-cols-[auto_1fr] items-start gap-x-2 lg:gap-x-4 sm:gap-y-3 text-sm'>
+        <ScrollArea className="h-[350px] pr-4 mb-4">
+          <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] items-start gap-x-2 lg:gap-x-4 sm:gap-y-3 text-sm">
             <PropertyRow
               icon={IdCardIcon}
-              label='Template ID'
+              label="Template ID"
               value={template.id}
             />
             <PropertyRow
               icon={FileTextIcon}
-              label='Name'
+              label="Name"
               value={template.name}
             />
-            <PropertyRow icon={Clock3Icon} label='Created'>
+            <PropertyRow icon={Clock3Icon} label="Created">
               <div>
-                <p className='text-muted-foreground line-clamp-2 break-all'>
+                <p className="text-muted-foreground line-clamp-2 break-all">
                   {timestamps?.created.readable}
                 </p>
-                <p className='text-muted-foreground line-clamp-2 break-all'>
+                <p className="text-muted-foreground line-clamp-2 break-all">
                   ({timestamps?.created.relative})
                 </p>
               </div>
             </PropertyRow>
 
-            <PropertyRow icon={Clock8Icon} label='Modified'>
+            <PropertyRow icon={Clock8Icon} label="Modified">
               <div>
-                <p className='text-muted-foreground line-clamp-2 break-all'>
+                <p className="text-muted-foreground line-clamp-2 break-all">
                   {timestamps?.modified.readable}
                 </p>
-                <p className='text-muted-foreground line-clamp-2 break-all'>
+                <p className="text-muted-foreground line-clamp-2 break-all">
                   ({timestamps?.modified.relative})
                 </p>
               </div>
@@ -136,26 +136,26 @@ const PropertiesDialog = memo<
 
             <PropertyRow
               icon={FileIcon}
-              label='Paper Size'
+              label="Paper Size"
               value={template.meta.size.paper}
-              className='capitalize'
+              className="capitalize"
             />
 
             <PropertyRow
               icon={RatioIcon}
-              label='Orientation'
-              value={template.meta.isPortrait ? 'portrait' : 'landscape'}
-              className='capitalize'
+              label="Orientation"
+              value={template.meta.isPortrait ? "portrait" : "landscape"}
+              className="capitalize"
             />
 
-            <PropertyRow icon={TagIcon} label='Search Tags'>
+            <PropertyRow icon={TagIcon} label="Search Tags">
               <Tags tags={template.meta.searchTags} maxTag={5} />
             </PropertyRow>
           </div>
         </ScrollArea>
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant='outline'>Close</Button>
+            <Button variant="outline">Close</Button>
           </DialogClose>
           <Button onClick={handleTemplateUse}>Use Template</Button>
         </DialogFooter>
@@ -163,6 +163,6 @@ const PropertiesDialog = memo<
     </Dialog>
   );
 });
-PropertiesDialog.displayName = 'PropertiesDialog';
+PropertiesDialog.displayName = "PropertiesDialog";
 
 export { PropertiesDialog };

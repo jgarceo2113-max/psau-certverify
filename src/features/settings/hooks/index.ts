@@ -1,1 +1,1 @@
-export * from './use-update-settings';
+export * from "./use-update-settings";

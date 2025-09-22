@@ -1,6 +1,6 @@
-'use server';
+"use server";
 
-import { createAdminClient } from '@/lib/server/appwrite';
+import { createAdminClient } from "@/lib/server/appwrite";
 
 export async function getHealth() {
   try {
@@ -8,7 +8,7 @@ export async function getHealth() {
     const result = await health.get();
 
     return {
-      health: result.status === 'pass' ? 'online' : 'offline',
+      health: result.status === "pass" ? "online" : "offline",
       timestamp: new Date(),
       ping: result.ping,
     };

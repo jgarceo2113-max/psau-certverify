@@ -1,7 +1,7 @@
-import { Input } from '@/features/editor/components';
-import { useCanvasStore } from '@/features/editor/stores/canvas-store';
-import { useUpdateProperty } from '@/features/editor/utils';
-import { JSX, memo, useCallback } from 'react';
+import { Input } from "@/features/editor/components";
+import { useCanvasStore } from "@/features/editor/stores/canvas-store";
+import { useUpdateProperty } from "@/features/editor/utils";
+import { JSX, memo, useCallback } from "react";
 
 interface PropertyInputProps<T = number> {
   id: string;
@@ -10,10 +10,10 @@ interface PropertyInputProps<T = number> {
   selector: (state: any) => T;
   transformer?: (value: T) => T;
   parser?: (value: T) => T;
-  type?: 'number' | 'text';
+  type?: "number" | "text";
 }
 
-const PropertyInput = memo(<T = number,>(props: PropertyInputProps<T>) => {
+const PropertyInput = memo(<T = number>(props: PropertyInputProps<T>) => {
   const {
     id,
     name,
@@ -21,7 +21,7 @@ const PropertyInput = memo(<T = number,>(props: PropertyInputProps<T>) => {
     selector,
     transformer,
     parser,
-    type = 'number',
+    type = "number",
   } = props;
   const value = useCanvasStore(selector);
   const update = useUpdateProperty(name as any);

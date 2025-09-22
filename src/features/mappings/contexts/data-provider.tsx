@@ -1,13 +1,13 @@
-'use client';
+"use client";
 
 import type {
   Artboard,
   Placeholder as PlaceholderObject,
-} from '@/features/editor/types';
-import { applyDefaults } from '@/features/editor/utils';
-import { useToastStore } from '@/stores/toast-store';
-import { Canvas, Rect } from 'fabric';
-import type React from 'react';
+} from "@/features/editor/types";
+import { applyDefaults } from "@/features/editor/utils";
+import { useToastStore } from "@/stores/toast-store";
+import { Canvas, Rect } from "fabric";
+import type React from "react";
 import {
   createContext,
   useCallback,
@@ -18,10 +18,10 @@ import {
   useRef,
   useState,
   type ReactNode,
-} from 'react';
+} from "react";
 
 // Types
-export type InputMode = 'file' | 'manual';
+export type InputMode = "file" | "manual";
 
 export interface DataRow {
   id: string;
@@ -50,18 +50,18 @@ export interface AppState {
 }
 
 export type AppAction =
-  | { type: 'SET_MODE'; payload: InputMode }
-  | { type: 'SET_DATA'; payload: DataRow[] }
-  | { type: 'ADD_ROW'; payload: DataRow }
-  | { type: 'DELETE_ROW'; payload: string }
-  | { type: 'CLEAR_DATA' }
-  | { type: 'SET_ACTIVE_ROW'; payload: string | null }
-  | { type: 'SET_PLACEHOLDER_MAPPINGS'; payload: PlaceholderMapping[] }
-  | { type: 'UPDATE_PLACEHOLDER_MAPPING'; payload: PlaceholderMapping }
-  | { type: 'RESET_MAPPINGS' }
-  | { type: 'SET_LOADING'; payload: boolean }
-  | { type: 'SET_ERROR'; payload: string | null }
-  | { type: 'SET_PLACEHOLDERS'; payload: Placeholder[] };
+  | { type: "SET_MODE"; payload: InputMode }
+  | { type: "SET_DATA"; payload: DataRow[] }
+  | { type: "ADD_ROW"; payload: DataRow }
+  | { type: "DELETE_ROW"; payload: string }
+  | { type: "CLEAR_DATA" }
+  | { type: "SET_ACTIVE_ROW"; payload: string | null }
+  | { type: "SET_PLACEHOLDER_MAPPINGS"; payload: PlaceholderMapping[] }
+  | { type: "UPDATE_PLACEHOLDER_MAPPING"; payload: PlaceholderMapping }
+  | { type: "RESET_MAPPINGS" }
+  | { type: "SET_LOADING"; payload: boolean }
+  | { type: "SET_ERROR"; payload: string | null }
+  | { type: "SET_PLACEHOLDERS"; payload: Placeholder[] };
 
 const createInitialMappings = (
   placeholders: Placeholder[],
@@ -69,11 +69,11 @@ const createInitialMappings = (
   placeholders.map((p) => ({
     placeholderKey: p.key,
     columns: [],
-    separator: ' ',
+    separator: " ",
   }));
 
 const createInitialState = (): AppState => ({
-  mode: 'manual',
+  mode: "manual",
   data: [],
   activeRowId: null,
   placeholderMappings: [],
@@ -85,24 +85,24 @@ const createInitialState = (): AppState => ({
 const createAppReducer = (placeholders: Placeholder[]) => {
   return function appReducer(state: AppState, action: AppAction): AppState {
     switch (action.type) {
-      case 'SET_MODE':
+      case "SET_MODE":
         return { ...state, mode: action.payload };
 
-      case 'SET_DATA':
+      case "SET_DATA":
         return {
           ...state,
           data: action.payload,
           activeRowId: action.payload.length > 0 ? action.payload[0].id : null,
         };
 
-      case 'ADD_ROW':
+      case "ADD_ROW":
         return {
           ...state,
           data: [...state.data, action.payload],
           activeRowId: action.payload.id,
         };
 
-      case 'DELETE_ROW':
+      case "DELETE_ROW":
         const filteredData = state.data.filter(
           (row) => row.id !== action.payload,
         );
@@ -117,7 +117,7 @@ const createAppReducer = (placeholders: Placeholder[]) => {
               : null,
         };
 
-      case 'CLEAR_DATA':
+      case "CLEAR_DATA":
         return {
           ...state,
           data: [],
@@ -125,13 +125,13 @@ const createAppReducer = (placeholders: Placeholder[]) => {
           placeholderMappings: createInitialMappings(placeholders),
         };
 
-      case 'SET_ACTIVE_ROW':
+      case "SET_ACTIVE_ROW":
         return { ...state, activeRowId: action.payload };
 
-      case 'SET_PLACEHOLDER_MAPPINGS':
+      case "SET_PLACEHOLDER_MAPPINGS":
         return { ...state, placeholderMappings: action.payload };
 
-      case 'UPDATE_PLACEHOLDER_MAPPING':
+      case "UPDATE_PLACEHOLDER_MAPPING":
         return {
           ...state,
           placeholderMappings: state.placeholderMappings.map((mapping) =>
@@ -141,19 +141,19 @@ const createAppReducer = (placeholders: Placeholder[]) => {
           ),
         };
 
-      case 'RESET_MAPPINGS':
+      case "RESET_MAPPINGS":
         return {
           ...state,
           placeholderMappings: createInitialMappings(placeholders),
         };
 
-      case 'SET_LOADING':
+      case "SET_LOADING":
         return { ...state, loading: action.payload };
 
-      case 'SET_ERROR':
+      case "SET_ERROR":
         return { ...state, error: action.payload };
 
-      case 'SET_PLACEHOLDERS':
+      case "SET_PLACEHOLDERS":
         return {
           ...state,
           placeholderMappings: createInitialMappings(action.payload),
@@ -218,23 +218,23 @@ export function DataProvider({
   const generatePreview = useCallback(
     async (rowId: string | null): Promise<string> => {
       if (!loadTemplate) {
-        throw new Error('Template not loaded');
+        throw new Error("Template not loaded");
       }
 
       if (!rowId) {
-        throw new Error('No active row id');
+        throw new Error("No active row id");
       }
 
       const canvas = canvasRef.current;
       const artboard = artboardRef.current;
 
       if (!canvas || !artboard) {
-        throw new Error('Canvas or artboard not initialized');
+        throw new Error("Canvas or artboard not initialized");
       }
 
       const row = dataMap.get(rowId);
       if (!row) {
-        throw new Error('Row not found');
+        throw new Error("Row not found");
       }
 
       // Batch object updates for better performance
@@ -244,20 +244,20 @@ export function DataProvider({
       objects.forEach((obj: any, index: number) => {
         if ((obj as PlaceholderObject).isPlaceholder) {
           const ph = obj as PlaceholderObject;
-          const key = ph.placeholderId ?? `${ph.variant || 'default'}_${index}`;
+          const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
           const mapping = mappingsMap.get(key);
 
-          let newText = '';
+          let newText = "";
 
-          if (state.mode === 'manual') {
+          if (state.mode === "manual") {
             // In manual mode, use the direct field value
-            newText = row[key] || '';
+            newText = row[key] || "";
           } else {
             // In file mode, concatenate mapped columns
             if (mapping?.columns.length) {
               const values = mapping.columns
-                .map((col) => row[col] || '')
-                .filter((val) => val !== '');
+                .map((col) => row[col] || "")
+                .filter((val) => val !== "");
 
               if (values.length > 0) {
                 newText = values.join(mapping.separator);
@@ -265,7 +265,7 @@ export function DataProvider({
             }
           }
 
-          if (newText && (obj.type === 'textbox' || obj.type === 'text')) {
+          if (newText && (obj.type === "textbox" || obj.type === "text")) {
             obj.set({ text: newText });
           }
         }
@@ -283,7 +283,7 @@ export function DataProvider({
 
       try {
         const snapshot = canvas.toDataURL({
-          format: 'png', // PNG for better quality
+          format: "png", // PNG for better quality
           left: artboardLeft,
           top: artboardTop,
           width: artboard.width,
@@ -297,10 +297,10 @@ export function DataProvider({
         return new Promise((resolve, reject) => {
           const img = new Image();
           img.onload = () => {
-            const canvas = document.createElement('canvas');
+            const canvas = document.createElement("canvas");
             canvas.width = img.width;
             canvas.height = img.height;
-            const ctx = canvas.getContext('2d')!;
+            const ctx = canvas.getContext("2d")!;
             ctx.drawImage(img, 0, 0);
 
             canvas.toBlob(
@@ -308,14 +308,14 @@ export function DataProvider({
                 if (blob) {
                   resolve(URL.createObjectURL(blob));
                 } else {
-                  reject(new Error('Failed to create blob'));
+                  reject(new Error("Failed to create blob"));
                 }
               },
-              'image/png',
+              "image/png",
               1,
             );
           };
-          img.onerror = () => reject(new Error('Failed to load image'));
+          img.onerror = () => reject(new Error("Failed to load image"));
           img.src = snapshot;
         });
       } finally {
@@ -329,8 +329,8 @@ export function DataProvider({
     if (loadingRef.current) return;
     loadingRef.current = true;
 
-    dispatch({ type: 'SET_LOADING', payload: true });
-    dispatch({ type: 'SET_ERROR', payload: null });
+    dispatch({ type: "SET_LOADING", payload: true });
+    dispatch({ type: "SET_ERROR", payload: null });
 
     try {
       const fetchURL = `/api/templates?fileId=${id}`;
@@ -344,7 +344,7 @@ export function DataProvider({
       }
 
       const templateData = await res.json();
-      const hiddenCanvas = document.createElement('canvas');
+      const hiddenCanvas = document.createElement("canvas");
       const fabricCanvas = new Canvas(hiddenCanvas);
 
       applyDefaults();
@@ -356,7 +356,7 @@ export function DataProvider({
 
       // Single loop for better performance
       objects.forEach((obj: any, index: number) => {
-        if (obj.type.toLowerCase() === 'rect' && (obj as Artboard).isArtboard) {
+        if (obj.type.toLowerCase() === "rect" && (obj as Artboard).isArtboard) {
           artboard = obj as Rect;
         }
 
@@ -364,12 +364,12 @@ export function DataProvider({
           const ph = obj as PlaceholderObject;
           const placeholderName =
             ph.placeholderName || `Placeholder ${index + 1}`;
-          const isMappable = !['qr-code', 'certificate-id'].includes(
+          const isMappable = !["qr-code", "certificate-id"].includes(
             ph.variant,
           );
 
           placeholdersList.push({
-            key: ph.placeholderId ?? `${ph.variant || 'default'}_${index}`,
+            key: ph.placeholderId ?? `${ph.variant || "default"}_${index}`,
             label: placeholderName,
             mappable: isMappable,
           });
@@ -381,16 +381,16 @@ export function DataProvider({
       artboardRef.current = artboard;
       setPlaceholders(placeholdersList);
       setTemplateLoaded(true);
-      dispatch({ type: 'SET_PLACEHOLDERS', payload: placeholdersList });
-      stopSuccess('Template loaded');
+      dispatch({ type: "SET_PLACEHOLDERS", payload: placeholdersList });
+      stopSuccess("Template loaded");
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : 'Failed to load template';
-      dispatch({ type: 'SET_ERROR', payload: message });
-      console.error('Template loading error:', err);
-      stopError('Something went wrong. Please try again.');
+        err instanceof Error ? err.message : "Failed to load template";
+      dispatch({ type: "SET_ERROR", payload: message });
+      console.error("Template loading error:", err);
+      stopError("Something went wrong. Please try again.");
     } finally {
-      dispatch({ type: 'SET_LOADING', payload: false });
+      dispatch({ type: "SET_LOADING", payload: false });
       loadingRef.current = false;
     }
   }, [id, stopError, stopSuccess]);
@@ -427,7 +427,7 @@ export function DataProvider({
 export function useData() {
   const context = useContext(AppContext);
   if (!context) {
-    throw new Error('useData must be used within a DataProvider');
+    throw new Error("useData must be used within a DataProvider");
   }
   return context;
 }

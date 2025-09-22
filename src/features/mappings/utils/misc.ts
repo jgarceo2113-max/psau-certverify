@@ -1,6 +1,6 @@
-import { applyDefaults } from '@/features/editor/utils';
-import { Canvas } from 'fabric';
-import { DataRow, InputMode, PlaceholderMapping } from '../contexts';
+import { applyDefaults } from "@/features/editor/utils";
+import { Canvas } from "fabric";
+import { DataRow, InputMode, PlaceholderMapping } from "../contexts";
 
 export const getPreviewValue = (
   inputMode: InputMode,
@@ -11,16 +11,16 @@ export const getPreviewValue = (
   const mapping = placeholderMappings.find(
     (m) => m.placeholderKey === placeholderKey,
   );
-  if (!mapping || !activeRow) return '';
+  if (!mapping || !activeRow) return "";
 
-  if (inputMode === 'manual') {
+  if (inputMode === "manual") {
     // In manual mode, use the direct field value
-    return activeRow[placeholderKey] || '';
+    return activeRow[placeholderKey] || "";
   } else {
     // In file mode, concatenate mapped columns
     const values = mapping.columns
-      .map((column) => activeRow[column] || '')
-      .filter((value) => String(value).trim() !== '');
+      .map((column) => activeRow[column] || "")
+      .filter((value) => String(value).trim() !== "");
 
     return values.join(mapping.separator);
   }

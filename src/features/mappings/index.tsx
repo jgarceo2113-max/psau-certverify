@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { memo } from 'react';
-import { DataInput, DataTable, FieldMapping, Preview } from './component';
-import { DataProvider, useData } from './contexts';
+import { memo } from "react";
+import { DataInput, DataTable, FieldMapping, Preview } from "./component";
+import { DataProvider, useData } from "./contexts";
 
 const Mappings = memo(() => {
   const { state } = useData();
@@ -11,14 +11,14 @@ const Mappings = memo(() => {
   if (state.error) return <div>Error: {state.error}</div>;
 
   return (
-    <div className='grid grid-cols-1 lg:grid-cols-6 gap-6'>
-      <div className='lg:col-span-4 space-y-6'>
+    <div className="grid grid-cols-1 lg:grid-cols-6 gap-6">
+      <div className="lg:col-span-4 space-y-6">
         <DataInput />
         <DataTable />
         <FieldMapping />
       </div>
-      <div className='lg:col-span-2 order-first lg:order-last'>
-        <div className='lg:sticky lg:top-8'>
+      <div className="lg:col-span-2 order-first lg:order-last">
+        <div className="lg:sticky lg:top-8">
           <Preview />
         </div>
       </div>

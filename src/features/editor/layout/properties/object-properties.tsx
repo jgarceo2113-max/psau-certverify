@@ -8,23 +8,22 @@ import {
   PropertyHeader,
   ShapeSettings,
   TextSettings,
-} from './settings';
+} from "./settings";
 
 const ObjectProperties = () => {
-	return (
-		<div className="grid grid-cols-1 gap-4">
-			<PropertyHeader />
-			<AlignmentControls />
-			<LayerControls />
-			<DistributeSettings />
-			<GroupSettings />
-      <PositionSizeControls/>
-      <ShapeSettings/>
-      <TextSettings/>
-      <PlaceholderSettings/>
-		</div>
-	);
+  return (
+    <div className="grid grid-cols-1 gap-4">
+      <PropertyHeader />
+      <AlignmentControls />
+      <LayerControls />
+      <DistributeSettings />
+      <GroupSettings />
+      <PositionSizeControls />
+      <ShapeSettings />
+      <TextSettings />
+      <PlaceholderSettings />
+    </div>
+  );
 };
 
 export { ObjectProperties };
-

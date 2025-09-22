@@ -1,48 +1,48 @@
-import { Label } from '@/components/ui/label';
+import { Label } from "@/components/ui/label";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { fontFamilies } from '@/features/editor/constants/fonts';
+} from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { fontFamilies } from "@/features/editor/constants/fonts";
 import {
   ALIGNMENT_OPTIONS,
   DEFAULT_FONT_COLOR,
   DEFAULT_FONT_SIZE,
   DEFAULT_TEXT_ALIGNMENT,
   STYLE_OPTIONS,
-} from '@/features/editor/constants/text';
-import { useCanvasStore } from '@/features/editor/stores/canvas-store';
-import { useUpdateProperty } from '@/features/editor/utils';
+} from "@/features/editor/constants/text";
+import { useCanvasStore } from "@/features/editor/stores/canvas-store";
+import { useUpdateProperty } from "@/features/editor/utils";
 
-import { ColorInput } from '@/features/editor/components';
-import { isPlaceholder, isText } from '@/features/editor/types';
-import { FabricText } from 'fabric';
-import { memo, useCallback } from 'react';
-import { useShallow } from 'zustand/react/shallow';
-import { PropertySlider } from './shared-components';
+import { ColorInput } from "@/features/editor/components";
+import { isPlaceholder, isText } from "@/features/editor/types";
+import { FabricText } from "fabric";
+import { memo, useCallback } from "react";
+import { useShallow } from "zustand/react/shallow";
+import { PropertySlider } from "./shared-components";
 
 /* ---------------------------- Reusable Toggle Component --------------------------- */
 const ToggleControl = memo<{
   id: string;
   label: string;
   value: string | string[];
-  type: 'single' | 'multiple';
+  type: "single" | "multiple";
   options: Array<{ value: string; icon: React.ComponentType }>;
   onValueChange: (value: any) => void;
 }>(({ id, label, value, type, options, onValueChange }) => (
-  <div className='space-y-1'>
+  <div className="space-y-1">
     <Label htmlFor={id}>{label}</Label>
-    {type === 'single' ? (
+    {type === "single" ? (
       <ToggleGroup
         id={id}
         value={value as string}
-        type='single'
-        className='w-full'
-        variant='outline'
+        type="single"
+        className="w-full"
+        variant="outline"
         onValueChange={onValueChange}
       >
         {options.map(({ value: optionValue, icon: Icon }) => (
@@ -55,9 +55,9 @@ const ToggleControl = memo<{
       <ToggleGroup
         id={id}
         value={value as string[]}
-        type='multiple'
-        className='w-full'
-        variant='outline'
+        type="multiple"
+        className="w-full"
+        variant="outline"
         onValueChange={onValueChange}
       >
         {options.map(({ value: optionValue, icon: Icon }) => (
@@ -73,9 +73,9 @@ const ToggleControl = memo<{
 /* ---------------------------- Font Controls --------------------------- */
 const FontFamily = memo(() => {
   const fontFamily = useCanvasStore(
-    (s) => (s.objects as FabricText).fontFamily ?? 'Arial',
+    (s) => (s.objects as FabricText).fontFamily ?? "Arial",
   );
-  const updateFont = useUpdateProperty('fontFamily');
+  const updateFont = useUpdateProperty("fontFamily");
 
   const handleFamilyChange = useCallback(
     (newFont: string) => {
@@ -85,11 +85,11 @@ const FontFamily = memo(() => {
   );
 
   return (
-    <div className='space-y-1'>
-      <Label htmlFor='fontInput'>Font Family</Label>
+    <div className="space-y-1">
+      <Label htmlFor="fontInput">Font Family</Label>
       <Select value={fontFamily} onValueChange={handleFamilyChange}>
-        <SelectTrigger className='w-full truncate' style={{ fontFamily }}>
-          <SelectValue placeholder='Select a font' />
+        <SelectTrigger className="w-full truncate" style={{ fontFamily }}>
+          <SelectValue placeholder="Select a font" />
         </SelectTrigger>
         <SelectContent>
           {fontFamilies.map((font) => (
@@ -107,7 +107,7 @@ const FillColor = memo(() => {
   const fillColor = useCanvasStore(
     (s) => s.objects?.fill ?? DEFAULT_FONT_COLOR,
   );
-  const updateFill = useUpdateProperty('fill');
+  const updateFill = useUpdateProperty("fill");
 
   const handleFillChange = useCallback(
     (value: string) => updateFill(value),
@@ -115,10 +115,10 @@ const FillColor = memo(() => {
   );
 
   return (
-    <div className='space-y-1'>
-      <Label htmlFor='fontColorInput'>Fill Color</Label>
+    <div className="space-y-1">
+      <Label htmlFor="fontColorInput">Fill Color</Label>
       <ColorInput
-        id='fontColorInput'
+        id="fontColorInput"
         value={fillColor as string}
         onChange={handleFillChange}
       />
@@ -128,11 +128,11 @@ const FillColor = memo(() => {
 
 const FontSize = memo(() => {
   return (
-    <div className='space-y-2'>
-      <Label htmlFor='fontSizeInput'>Font Size</Label>
+    <div className="space-y-2">
+      <Label htmlFor="fontSizeInput">Font Size</Label>
       <PropertySlider
-        id='fontSizeInput'
-        property='fontSize'
+        id="fontSizeInput"
+        property="fontSize"
         selector={(s) =>
           Math.round((s.objects as FabricText).fontSize ?? DEFAULT_FONT_SIZE)
         }
@@ -154,10 +154,10 @@ const StyleControls = memo(() => {
       if (!obj) return [];
 
       const activeStyles: string[] = [];
-      if (obj.fontWeight === 'bold') activeStyles.push('bold');
-      if (obj.underline) activeStyles.push('underline');
-      if (obj.fontStyle === 'italic') activeStyles.push('italic');
-      if (obj.linethrough) activeStyles.push('linethrough');
+      if (obj.fontWeight === "bold") activeStyles.push("bold");
+      if (obj.underline) activeStyles.push("underline");
+      if (obj.fontStyle === "italic") activeStyles.push("italic");
+      if (obj.linethrough) activeStyles.push("linethrough");
 
       return activeStyles;
     }),
@@ -168,15 +168,15 @@ const StyleControls = memo(() => {
   );
 
   const updateStyle = useUpdateProperty();
-  const updateAlignment = useUpdateProperty('textAlign');
+  const updateAlignment = useUpdateProperty("textAlign");
 
   const handleStyleChange = useCallback(
     (styles: string[]) => {
       updateStyle({
-        fontWeight: styles.includes('bold') ? 'bold' : 'normal',
-        underline: styles.includes('underline'),
-        fontStyle: styles.includes('italic') ? 'italic' : 'normal',
-        linethrough: styles.includes('linethrough'),
+        fontWeight: styles.includes("bold") ? "bold" : "normal",
+        underline: styles.includes("underline"),
+        fontStyle: styles.includes("italic") ? "italic" : "normal",
+        linethrough: styles.includes("linethrough"),
       });
     },
     [updateStyle],
@@ -190,19 +190,19 @@ const StyleControls = memo(() => {
   return (
     <>
       <ToggleControl
-        id='stylesToggle'
-        label='Styles'
+        id="stylesToggle"
+        label="Styles"
         value={styles}
-        type='multiple'
+        type="multiple"
         options={[...STYLE_OPTIONS]}
         onValueChange={handleStyleChange}
       />
 
       <ToggleControl
-        id='alignmentToggle'
-        label='Alignment'
+        id="alignmentToggle"
+        label="Alignment"
         value={alignment}
-        type='single'
+        type="single"
         options={[...ALIGNMENT_OPTIONS]}
         onValueChange={handleAlignmentChange}
       />
@@ -214,13 +214,13 @@ const StyleControls = memo(() => {
 const TextSettings = memo(() => {
   const isTextObject = useCanvasStore((s) => isText(s.objects));
   const isQRCodePlaceholder = useCanvasStore(
-    (s) => isPlaceholder(s.objects) && s.objects.variant === 'qr-code',
+    (s) => isPlaceholder(s.objects) && s.objects.variant === "qr-code",
   );
 
   if (!isTextObject || isQRCodePlaceholder) return null;
 
   return (
-    <div className='grid grid-cols-1 gap-4 rounded-lg border p-3'>
+    <div className="grid grid-cols-1 gap-4 rounded-lg border p-3">
       <Label>Text Properties</Label>
       <FontFamily />
       <FontSize />

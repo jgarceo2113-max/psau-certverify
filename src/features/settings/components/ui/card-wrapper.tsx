@@ -4,8 +4,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import { SettingsMeta } from '../../constants';
+} from "@/components/ui/card";
+import { SettingsMeta } from "../../constants";
 
 interface CardWrapperProps {
   settings: keyof typeof SettingsMeta;
@@ -20,8 +20,8 @@ const CardWrapper = (props: CardWrapperProps) => {
   return (
     <Card>
       <CardHeader>
-        <div className='flex items-center gap-3'>
-          <meta.icon className='size-4' />
+        <div className="flex items-center gap-3">
+          <meta.icon className="size-4" />
           <CardTitle>{meta.title}</CardTitle>
         </div>
         <CardDescription>{meta.description}</CardDescription>

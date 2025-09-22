@@ -1,5 +1,5 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FeatureItems } from '../constants';
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { FeatureItems } from "../constants";
 
 const FeatureCard = (props: (typeof FeatureItems)[0]) => {
   const { icon: Icon, feature, description } = props;
@@ -21,4 +21,3 @@ const FeatureCard = (props: (typeof FeatureItems)[0]) => {
 };
 
 export { FeatureCard };
-

@@ -1,7 +1,7 @@
-import { verifyCertificateId } from '@/actions';
-import jsQR from 'jsqr';
-import { useCallback } from 'react';
-import { CertificateData } from '../types/types';
+import { verifyCertificateId } from "@/actions";
+import jsQR from "jsqr";
+import { useCallback } from "react";
+import { CertificateData } from "../types/types";
 
 /** Maximum dimension for image processing to maintain performance */
 const MAX_IMAGE_DIMENSION = 2048;
@@ -114,19 +114,19 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
    * @throws {Error} When unable to create canvas context
    */
   const createCanvas = useCallback((width: number, height: number) => {
-    const canvas = document.createElement('canvas');
+    const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;
 
     // Request context optimized for frequent pixel data reading
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
     if (!ctx) {
-      throw new Error('Unable to create canvas context');
+      throw new Error("Unable to create canvas context");
     }
 
     // Enable high-quality image smoothing for better QR detection
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
+    ctx.imageSmoothingQuality = "high";
 
     return { canvas, ctx };
   }, []);
@@ -180,9 +180,9 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
   const scanForQRCode = useCallback(
     (canvas: HTMLCanvasElement): string | null => {
       try {
-        const ctx = canvas.getContext('2d');
+        const ctx = canvas.getContext("2d");
         if (!ctx) {
-          console.warn('Unable to get canvas context for QR scanning');
+          console.warn("Unable to get canvas context for QR scanning");
           return null;
         }
 
@@ -191,12 +191,12 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
 
         // Attempt QR detection with both normal and inverted colors
         const result = jsQR(imageData.data, canvas.width, canvas.height, {
-          inversionAttempts: 'attemptBoth',
+          inversionAttempts: "attemptBoth",
         });
 
         return result?.data ?? null;
       } catch (error) {
-        console.warn('QR scanning failed:', error);
+        console.warn("QR scanning failed:", error);
         return null;
       }
     },
@@ -220,26 +220,26 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
       try {
         // Skip UI notifications for internal calls (e.g., from QR processing)
         if (!silent) {
-          startProcessing('Validating certificate...');
+          startProcessing("Validating certificate...");
         }
 
         // Validate ID format and content
-        if (!id || typeof id !== 'string' || id.trim() === '') {
-          throw new Error('Invalid Certificate ID: ID cannot be empty');
+        if (!id || typeof id !== "string" || id.trim() === "") {
+          throw new Error("Invalid Certificate ID: ID cannot be empty");
         }
 
         const trimmedId = id.trim();
         if (trimmedId.length < 3) {
-          throw new Error('Invalid Certificate ID: ID too short');
+          throw new Error("Invalid Certificate ID: ID too short");
         }
 
         const result = await verifyCertificateId(id);
 
         onDataChange(result);
-        stopProcessing('Validation Complete');
+        stopProcessing("Validation Complete");
       } catch (error) {
         const errorMessage =
-          error instanceof Error ? error.message : 'Unknown validation error';
+          error instanceof Error ? error.message : "Unknown validation error";
         stopProcessingWithError(
           error instanceof Error ? error : undefined,
           false,
@@ -267,7 +267,7 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
    */
   const processPDF = useCallback(
     async (file: File) => {
-      startProcessing('Processing PDF...');
+      startProcessing("Processing PDF...");
 
       // Resource tracking for proper cleanup
       let pdf: any = null;
@@ -276,13 +276,13 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
 
       try {
         // Dynamic import of PDF.js to reduce initial bundle size
-        const pdfjs = await import('pdfjs-dist');
-        pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+        const pdfjs = await import("pdfjs-dist");
+        pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
-        updateProcessingMessage('Reading PDF file...');
+        updateProcessingMessage("Reading PDF file...");
         const arrayBuffer = await file.arrayBuffer();
 
-        updateProcessingMessage('Loading PDF document...');
+        updateProcessingMessage("Loading PDF document...");
         try {
           const loadingTask = pdfjs.getDocument({
             data: arrayBuffer,
@@ -291,22 +291,22 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
           pdf = await loadingTask.promise;
         } catch (err: any) {
           // Handle specific PDF errors with user-friendly messages
-          if (err?.name === 'PasswordException') {
-            throw new Error('Password protected PDFs are not supported');
+          if (err?.name === "PasswordException") {
+            throw new Error("Password protected PDFs are not supported");
           }
           throw new Error(
-            `Failed to load PDF: ${err.message || 'Unknown error'}`,
+            `Failed to load PDF: ${err.message || "Unknown error"}`,
           );
         }
 
         // Enforce single-page requirement for certificates
         if (pdf.numPages !== 1) {
           throw new Error(
-            'Issued certificates must have exactly one page. Please try again',
+            "Issued certificates must have exactly one page. Please try again",
           );
         }
 
-        updateProcessingMessage('Rendering PDF page...');
+        updateProcessingMessage("Rendering PDF page...");
         const page = await pdf.getPage(1);
         const viewport = page.getViewport({ scale: PDF_SCALE });
 
@@ -318,31 +318,31 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
         await page.render({
           canvasContext: canvasResult.ctx,
           viewport,
-          intent: 'print',
+          intent: "print",
         }).promise;
 
-        updateProcessingMessage('Optimizing image for scanning...');
+        updateProcessingMessage("Optimizing image for scanning...");
         // Resize if necessary to stay within performance limits
         finalCanvas = resizeCanvas(canvas, MAX_IMAGE_DIMENSION);
 
-        updateProcessingMessage('Scanning for QR code...');
+        updateProcessingMessage("Scanning for QR code...");
         const qrData = scanForQRCode(finalCanvas);
 
         if (qrData) {
-          updateProcessingMessage('QR code detected, validating...');
+          updateProcessingMessage("QR code detected, validating...");
           // Process QR data silently since UI is already handling this operation
           await processID(qrData, true);
         } else {
-          throw new Error('No QR code found in the PDF');
+          throw new Error("No QR code found in the PDF");
         }
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : String(err);
 
         // Classify errors as known/user-friendly vs critical/technical
         const isKnownError =
-          errorMessage.includes('Password protected') ||
-          errorMessage.includes('exactly one page') ||
-          errorMessage.includes('No QR code found');
+          errorMessage.includes("Password protected") ||
+          errorMessage.includes("exactly one page") ||
+          errorMessage.includes("No QR code found");
 
         stopProcessingWithError(
           err instanceof Error ? err : new Error(errorMessage),
@@ -357,7 +357,7 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
           if (canvas && canvas !== finalCanvas) canvas.remove(); // Remove intermediate canvas
           if (finalCanvas) finalCanvas.remove(); // Remove final canvas
         } catch (cleanupError) {
-          console.warn('Cleanup warning:', cleanupError);
+          console.warn("Cleanup warning:", cleanupError);
         }
       }
     },
@@ -389,7 +389,7 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
    */
   const processImage = useCallback(
     async (file: File) => {
-      startProcessing('Processing image...');
+      startProcessing("Processing image...");
 
       // Resource tracking for proper cleanup
       let imageBitmap: ImageBitmap | null = null;
@@ -397,7 +397,7 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
       let canvas: HTMLCanvasElement | null = null;
 
       try {
-        updateProcessingMessage('Decoding image...');
+        updateProcessingMessage("Decoding image...");
 
         // Efficiently check if resizing is needed before creating ImageBitmap
         const needsResize = await new Promise<boolean>((resolve) => {
@@ -429,14 +429,14 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
           resizedBitmap = await createImageBitmap(file, {
             resizeWidth: newWidth,
             resizeHeight: newHeight,
-            resizeQuality: 'high',
+            resizeQuality: "high",
           });
         } else {
           // Create bitmap at original size
           resizedBitmap = await createImageBitmap(file);
         }
 
-        updateProcessingMessage('Preparing image for scanning...');
+        updateProcessingMessage("Preparing image for scanning...");
         // Transfer bitmap to canvas for QR scanning
         const canvasResult = createCanvas(
           resizedBitmap.width,
@@ -445,19 +445,19 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
         canvas = canvasResult.canvas;
         canvasResult.ctx.drawImage(resizedBitmap, 0, 0);
 
-        updateProcessingMessage('Scanning for QR code...');
+        updateProcessingMessage("Scanning for QR code...");
         const qrData = scanForQRCode(canvas);
 
         if (qrData) {
-          updateProcessingMessage('QR code detected, validating...');
+          updateProcessingMessage("QR code detected, validating...");
           // Process QR data silently since UI is already handling this operation
           await processID(qrData, true);
         } else {
-          throw new Error('No QR code found in the image');
+          throw new Error("No QR code found in the image");
         }
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : String(err);
-        const isKnownError = errorMessage.includes('No QR code found');
+        const isKnownError = errorMessage.includes("No QR code found");
 
         stopProcessingWithError(
           err instanceof Error ? err : new Error(errorMessage),
@@ -473,7 +473,7 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
             resizedBitmap.close();
           if (canvas) canvas.remove(); // Remove canvas from DOM
         } catch (cleanupError) {
-          console.warn('Cleanup warning:', cleanupError);
+          console.warn("Cleanup warning:", cleanupError);
         }
       }
     },

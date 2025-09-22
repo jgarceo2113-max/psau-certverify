@@ -1,22 +1,22 @@
-import { Brand, BRAND_CONFIG } from '@/components/shared/branding';
-import { Button } from '@/components/ui/button';
+import { Brand, BRAND_CONFIG } from "@/components/shared/branding";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
-} from '@/components/ui/card';
-import Link from 'next/link';
+} from "@/components/ui/card";
+import Link from "next/link";
 
 const MobileNotice = () => {
   return (
-    <div className='absolute inset-0 sm:hidden'>
-      <div className='flex size-full flex-col justify-center space-y-6 p-4'>
-        <Brand variant='icon-only' size='lg' boxed />
-        <Card className='text-center'>
+    <div className="absolute inset-0 sm:hidden">
+      <div className="flex size-full flex-col justify-center space-y-6 p-4">
+        <Brand variant="icon-only" size="lg" boxed />
+        <Card className="text-center">
           <CardHeader>
-            <CardTitle className='text-xl'>{BRAND_CONFIG.name}</CardTitle>
+            <CardTitle className="text-xl">{BRAND_CONFIG.name}</CardTitle>
             <CardDescription>
               This application is designed for an optimal experience on desktop
               and tablet devices. Due to the complexity and interactive nature
@@ -26,8 +26,8 @@ const MobileNotice = () => {
             </CardDescription>
           </CardHeader>
           <CardFooter>
-            <Button variant='link' className='mx-auto' asChild>
-              <Link href='/app/dashboard'>Return To Dashboard</Link>
+            <Button variant="link" className="mx-auto" asChild>
+              <Link href="/app/dashboard">Return To Dashboard</Link>
             </Button>
           </CardFooter>
         </Card>

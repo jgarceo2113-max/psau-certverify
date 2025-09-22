@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import {
   AlertDialog,
@@ -9,14 +9,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { FileSpreadsheet, PenLineIcon } from 'lucide-react';
-import { useCallback, useState } from 'react';
-import { InputMode, useData } from '../../contexts';
-import { useAppActions } from '../../hooks';
-import { CardWrapper, FileUpload, ManualInput } from '../layout/';
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FileSpreadsheet, PenLineIcon } from "lucide-react";
+import { useCallback, useState } from "react";
+import { InputMode, useData } from "../../contexts";
+import { useAppActions } from "../../hooks";
+import { CardWrapper, FileUpload, ManualInput } from "../layout/";
 
 const DataInput = () => {
   const { state } = useData();
@@ -54,25 +54,25 @@ const DataInput = () => {
 
   return (
     <>
-      <CardWrapper group='dataInput'>
+      <CardWrapper group="dataInput">
         <Tabs
           value={state.mode}
           onValueChange={(value) => handleTabChange(value as InputMode)}
         >
-          <TabsList className='w-full lg:h-12 mb-5'>
-            <TabsTrigger value='manual'>
+          <TabsList className="w-full lg:h-12 mb-5">
+            <TabsTrigger value="manual">
               <PenLineIcon />
               Manual Input
             </TabsTrigger>
-            <TabsTrigger value='file'>
+            <TabsTrigger value="file">
               <FileSpreadsheet />
               File Upload
             </TabsTrigger>
           </TabsList>
-          <TabsContent value='manual'>
+          <TabsContent value="manual">
             <ManualInput />
           </TabsContent>
-          <TabsContent value='file'>
+          <TabsContent value="file">
             <FileUpload />
           </TabsContent>
         </Tabs>
@@ -83,10 +83,10 @@ const DataInput = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Switch Input Mode?</AlertDialogTitle>
             <AlertDialogDescription>
-              You have existing data in{' '}
-              {state.mode === 'file' ? 'file upload' : 'manual input'} mode.
-              Switching to{' '}
-              {pendingMode === 'file' ? 'file upload' : 'manual input'} mode
+              You have existing data in{" "}
+              {state.mode === "file" ? "file upload" : "manual input"} mode.
+              Switching to{" "}
+              {pendingMode === "file" ? "file upload" : "manual input"} mode
               will clear all current data. Are you sure you want to continue?
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -96,7 +96,7 @@ const DataInput = () => {
             </AlertDialogCancel>
             <AlertDialogAction asChild>
               <Button
-                className='bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60'
+                className="bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60"
                 onClick={handleConfirmSwitch}
               >
                 Clear Data & Switch

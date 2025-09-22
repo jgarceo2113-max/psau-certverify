@@ -1,43 +1,43 @@
-import { Button } from '@/components/ui/button';
-import { BugIcon, Loader2Icon, PackageOpenIcon } from 'lucide-react';
-import { memo, useCallback, useState } from 'react';
-import { PropertiesDialog } from '../../dialog';
-import { TemplateActions, TemplateData, TemplateId } from '../../types';
-import { TemplateCard } from './template-card';
+import { Button } from "@/components/ui/button";
+import { BugIcon, Loader2Icon, PackageOpenIcon } from "lucide-react";
+import { memo, useCallback, useState } from "react";
+import { PropertiesDialog } from "../../dialog";
+import { TemplateActions, TemplateData, TemplateId } from "../../types";
+import { TemplateCard } from "./template-card";
 
 const TemplateLoadError = memo<{
   error: string;
   refetch: () => void;
 }>(({ error, refetch }) => (
-  <div className='mx-auto my-5 max-w-sm space-y-2 text-center'>
-    <BugIcon className='mx-auto size-(--text-6xl)' />
-    <p className='text-2xl font-bold'>Oops, something went wrong.</p>
-    <p className='text-muted-foreground text-sm'>{error}</p>
-    <Button size='sm' className='mt-5' onClick={refetch}>
+  <div className="mx-auto my-5 max-w-sm space-y-2 text-center">
+    <BugIcon className="mx-auto size-(--text-6xl)" />
+    <p className="text-2xl font-bold">Oops, something went wrong.</p>
+    <p className="text-muted-foreground text-sm">{error}</p>
+    <Button size="sm" className="mt-5" onClick={refetch}>
       Try Again
     </Button>
   </div>
 ));
-TemplateLoadError.displayName = 'TemplateLoadEditor';
+TemplateLoadError.displayName = "TemplateLoadEditor";
 
 const TemplateLoader = memo(() => (
-  <div className='mx-auto my-5 max-w-sm space-y-2 text-center'>
-    <Loader2Icon className='mx-auto size-(--text-6xl) animate-spin' />
-    <p className='text-muted-foreground'>Loading Templates</p>
+  <div className="mx-auto my-5 max-w-sm space-y-2 text-center">
+    <Loader2Icon className="mx-auto size-(--text-6xl) animate-spin" />
+    <p className="text-muted-foreground">Loading Templates</p>
   </div>
 ));
-TemplateLoader.displayName = 'Loader';
+TemplateLoader.displayName = "Loader";
 
 const NoTemplatesBlock = memo(() => (
-  <div className='mx-auto my-5 max-w-sm space-y-2 text-center'>
-    <PackageOpenIcon className='mx-auto size-(--text-6xl)' />
-    <p className='text-2xl font-bold'>No Templates Available</p>
+  <div className="mx-auto my-5 max-w-sm space-y-2 text-center">
+    <PackageOpenIcon className="mx-auto size-(--text-6xl)" />
+    <p className="text-2xl font-bold">No Templates Available</p>
   </div>
 ));
-NoTemplatesBlock.displayName = 'NoTemplatesBlock';
+NoTemplatesBlock.displayName = "NoTemplatesBlock";
 
 const TemplateGrid = (
-  props: Omit<TemplateActions, 'onViewProperties'> & {
+  props: Omit<TemplateActions, "onViewProperties"> & {
     data: { templates: TemplateData[] | null; error: string | null };
     refetch: () => void;
   },
@@ -78,7 +78,7 @@ const TemplateGrid = (
   return (
     <>
       {templates.length ? (
-        <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {templates.map((template) => (
             <TemplateCard
               key={template.id}

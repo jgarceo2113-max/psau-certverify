@@ -1,4 +1,4 @@
-import { createContext, RefObject, useContext } from 'react';
+import { createContext, RefObject, useContext } from "react";
 
 type DragConstraintsRef = RefObject<HTMLDivElement | null>;
 
@@ -8,7 +8,7 @@ export const useDragConstraints = (): DragConstraintsRef => {
   const ctx = useContext(DragConstraintsContext);
   if (!ctx) {
     throw new Error(
-      'useDragConstraints must be used inside DragConstraintsProvider',
+      "useDragConstraints must be used inside DragConstraintsProvider",
     );
   }
   return ctx;

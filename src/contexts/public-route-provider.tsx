@@ -1,23 +1,23 @@
-'use client';
+"use client";
 
-import { useEffect } from 'react';
-import { Toaster } from 'sonner';
-import { ThemeProvider } from './theme-provider';
+import { useEffect } from "react";
+import { Toaster } from "sonner";
+import { ThemeProvider } from "./theme-provider";
 
 const PublicRouteProvider = ({
   children,
 }: Readonly<{ children: React.ReactNode }>) => {
   useEffect(() => {
-    document.body.style.removeProperty('font-family');
+    document.body.style.removeProperty("font-family");
   }, []);
 
   return (
-    <ThemeProvider defaultTheme='light' attribute='class' enableSystem={false}>
+    <ThemeProvider defaultTheme="light" attribute="class" enableSystem={false}>
       <Toaster
         duration={8000}
         expand={false}
-        position='top-center'
-        style={{ fontFamily: 'inherit' }}
+        position="top-center"
+        style={{ fontFamily: "inherit" }}
         richColors
       />
       {children}

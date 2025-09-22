@@ -1,2 +1,2 @@
-import { SidebarLayout } from '@/features/sidebar';
+import { SidebarLayout } from "@/features/sidebar";
 export default SidebarLayout;

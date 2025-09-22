@@ -1,14 +1,14 @@
-import { useUser } from '@/contexts';
-import { useSettingsStore } from '@/features/settings/stores';
-import { useToastStore } from '@/stores/toast-store';
-import { Canvas, Line, Rect } from 'fabric';
-import { notFound } from 'next/navigation';
-import React, { useEffect, useRef } from 'react';
-import { toast } from 'sonner';
-import { useShallow } from 'zustand/react/shallow';
-import { useCanvasStore } from '../stores/canvas-store';
-import { useTemplateStore } from '../stores/template-store';
-import { Artboard, SnapContext } from '../types';
+import { useUser } from "@/contexts";
+import { useSettingsStore } from "@/features/settings/stores";
+import { useToastStore } from "@/stores/toast-store";
+import { Canvas, Line, Rect } from "fabric";
+import { notFound } from "next/navigation";
+import React, { useEffect, useRef } from "react";
+import { toast } from "sonner";
+import { useShallow } from "zustand/react/shallow";
+import { useCanvasStore } from "../stores/canvas-store";
+import { useTemplateStore } from "../stores/template-store";
+import { Artboard, SnapContext } from "../types";
 import {
   applyDefaults,
   attachCanvasEvents,
@@ -17,7 +17,7 @@ import {
   loadCanvasFromTemplate,
   protectArtboard,
   saveCanvas,
-} from '../utils';
+} from "../utils";
 
 interface UseCanvas {
   canvasRef: React.RefObject<HTMLCanvasElement | null>;
@@ -51,7 +51,7 @@ export const useCanvas = (): UseCanvas => {
     return (
       (objects.find(
         (obj) =>
-          obj.type.toLowerCase() === 'rect' && (obj as Artboard).isArtboard,
+          obj.type.toLowerCase() === "rect" && (obj as Artboard).isArtboard,
       ) as Rect) || null
     );
   };
@@ -105,14 +105,14 @@ export const useCanvas = (): UseCanvas => {
       canvasInstanceRef.current = null;
     };
 
-    stop('Template loaded');
+    stop("Template loaded");
   };
 
   useEffect(() => {
     if (!name || !size) notFound();
 
     if (!canvasRef.current || !canvasContainerRef.current) {
-      toast.error('Canvas failed to initialize, please try again.');
+      toast.error("Canvas failed to initialize, please try again.");
       return;
     }
 
@@ -141,8 +141,8 @@ export const useCanvas = (): UseCanvas => {
 
     // Setup canvas safely
     setupCanvas(fabricCanvas, container).catch((error) => {
-      console.error('Canvas setup failed:', error);
-      stopError('Failed to load template, please try again.');
+      console.error("Canvas setup failed:", error);
+      stopError("Failed to load template, please try again.");
       if (fabricCanvas) {
         fabricCanvas.clear();
         fabricCanvas.dispose();

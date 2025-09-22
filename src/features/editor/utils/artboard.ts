@@ -1,12 +1,12 @@
-import { useSettingsStore } from '@/features/settings/stores';
-import { Canvas, FabricObject, Rect } from 'fabric';
-import { useCanvasStore } from '../stores/canvas-store';
-import { Artboard, TemplateState } from '../types';
+import { useSettingsStore } from "@/features/settings/stores";
+import { Canvas, FabricObject, Rect } from "fabric";
+import { useCanvasStore } from "../stores/canvas-store";
+import { Artboard, TemplateState } from "../types";
 
 export const createArtboard = (
   canvas: Canvas,
   container: HTMLDivElement,
-  size: TemplateState['size'],
+  size: TemplateState["size"],
 ): Rect => {
   const width = container.clientWidth;
   const height = container.clientHeight;
@@ -15,13 +15,13 @@ export const createArtboard = (
   const artboardHeight = (size?.h ?? 0) / 2;
 
   const artboard = new Rect({
-    originX: 'center',
-    originY: 'center',
+    originX: "center",
+    originY: "center",
     top: height / 2,
     left: width / 2,
     width: artboardWidth,
     height: artboardHeight,
-    fill: '#ffffff',
+    fill: "#ffffff",
     selectable: false,
     evented: false,
   });
@@ -92,7 +92,7 @@ export const makeSnapshotHandler =
     canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
 
     const snapshot = canvas.toDataURL({
-      format: 'jpeg',
+      format: "jpeg",
       left: artboardLeft,
       top: artboardTop,
       width: artboard.width,
@@ -115,7 +115,7 @@ export const getArtboardSnapshot = (canvas: Canvas, artboard: Rect) => {
   canvas.viewportTransform = [1, 0, 0, 1, 0, 0];
 
   const snapshot = canvas.toDataURL({
-    format: 'jpeg',
+    format: "jpeg",
     left: artboardLeft,
     top: artboardTop,
     width: artboard.width,
@@ -158,16 +158,16 @@ export const addToArtboard = (
   canvas.requestRenderAll();
 };
 
-export const toArtboardCoord = (coords: 'left' | 'top', value: number) => {
+export const toArtboardCoord = (coords: "left" | "top", value: number) => {
   const { artboard } = useCanvasStore.getState();
   if (!artboard) return value;
 
   switch (coords) {
-    case 'left':
+    case "left":
       const artboardLeft =
         artboard.left - (artboard.width * artboard.scaleX) / 2;
       return Math.round(value - artboardLeft);
-    case 'top':
+    case "top":
       const artboardTop =
         artboard.top - (artboard.height * artboard.scaleY) / 2;
       return Math.round(value - artboardTop);
@@ -176,16 +176,16 @@ export const toArtboardCoord = (coords: 'left' | 'top', value: number) => {
   }
 };
 
-export const toCanvasCoord = (coords: 'left' | 'top', value: number) => {
+export const toCanvasCoord = (coords: "left" | "top", value: number) => {
   const { artboard } = useCanvasStore.getState();
   if (!artboard) return value;
 
   switch (coords) {
-    case 'left':
+    case "left":
       const artboardLeft =
         artboard.left - (artboard.width * artboard.scaleX) / 2;
       return Math.round(value + artboardLeft);
-    case 'top':
+    case "top":
       const artboardTop =
         artboard.top - (artboard.height * artboard.scaleY) / 2;
       return Math.round(value + artboardTop);

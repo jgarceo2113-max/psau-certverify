@@ -1,5 +1,5 @@
-import { PublicRouteProvider } from '@/contexts';
-import React from 'react';
+import { PublicRouteProvider } from "@/contexts";
+import React from "react";
 
 const PublicRouteLayout = ({
   children,

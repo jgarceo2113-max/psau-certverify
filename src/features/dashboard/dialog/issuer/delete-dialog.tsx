@@ -7,14 +7,14 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
+} from "@/components/ui/alert-dialog";
 
-import { memo } from 'react';
-import { TemplateData } from '../../types';
+import { memo } from "react";
+import { TemplateData } from "../../types";
 
 const DeleteDialog = memo<
   React.ComponentProps<typeof AlertDialog> & {
-    name: TemplateData['name'] | undefined;
+    name: TemplateData["name"] | undefined;
     onDelete: () => void;
   }
 >((props) => {
@@ -27,8 +27,8 @@ const DeleteDialog = memo<
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. This will permanently delete{' '}
-            <span className='font-bold underline'>{name ?? ''}</span> template
+            This action cannot be undone. This will permanently delete{" "}
+            <span className="font-bold underline">{name ?? ""}</span> template
             and remove it from our servers.
           </AlertDialogDescription>
         </AlertDialogHeader>
@@ -40,6 +40,6 @@ const DeleteDialog = memo<
     </AlertDialog>
   );
 });
-DeleteDialog.displayName = 'DeleteDialog';
+DeleteDialog.displayName = "DeleteDialog";
 
 export { DeleteDialog };

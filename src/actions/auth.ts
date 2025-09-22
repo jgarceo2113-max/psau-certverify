@@ -1,13 +1,13 @@
-'use server';
+"use server";
 
-import { LoginFormData } from '@/features/auth/login/login-form';
-import { SignupFormData } from '@/features/auth/signup/signup-schema';
-import { createAdminClient, createSessionClient } from '@/lib/server/appwrite';
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { ID } from 'node-appwrite';
+import { LoginFormData } from "@/features/auth/login/login-form";
+import { SignupFormData } from "@/features/auth/signup/signup-schema";
+import { createAdminClient, createSessionClient } from "@/lib/server/appwrite";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { ID } from "node-appwrite";
 
-const COOKIE_NAME = process.env.APPWRITE_COOKIE_NAME ?? 'aw-certverify';
+const COOKIE_NAME = process.env.APPWRITE_COOKIE_NAME ?? "aw-certverify";
 
 export async function getLoggedInUser() {
   try {
@@ -43,13 +43,13 @@ export async function loginWithEmail(data: LoginFormData) {
     (await cookies()).set(COOKIE_NAME, session.secret, {
       httpOnly: true,
       secure: true,
-      sameSite: 'strict',
+      sameSite: "strict",
       maxAge: rememberMe ? 60 * 60 * 24 * 30 : undefined,
     });
 
     return { ok: true };
   } catch (error: any) {
-    return { ok: false, error: error.message ?? 'Login failed' };
+    return { ok: false, error: error.message ?? "Login failed" };
   }
 }
 
@@ -66,17 +66,17 @@ export async function signupWithEmail(data: SignupFormData) {
       name: fullName,
     });
 
-    await users.updateLabels({ userId: user.$id, labels: ['user'] });
+    await users.updateLabels({ userId: user.$id, labels: ["user"] });
 
-    redirect('/login');
+    redirect("/login");
   } catch (error: any) {
     if (
-      error.message === 'NEXT_REDIRECT' ||
-      error.digest?.startsWith('NEXT_REDIRECT')
+      error.message === "NEXT_REDIRECT" ||
+      error.digest?.startsWith("NEXT_REDIRECT")
     ) {
       return;
     }
-    return { ok: false, error: error.message ?? 'Sign up failed' };
+    return { ok: false, error: error.message ?? "Sign up failed" };
   }
 }
 
@@ -85,16 +85,16 @@ export async function logOut() {
     const { account } = await createSessionClient();
 
     (await cookies()).delete(COOKIE_NAME);
-    await account.deleteSession({ sessionId: 'current' });
+    await account.deleteSession({ sessionId: "current" });
 
-    redirect('/login');
+    redirect("/login");
   } catch (error: any) {
     if (
-      error.message === 'NEXT_REDIRECT' ||
-      error.digest?.startsWith('NEXT_REDIRECT')
+      error.message === "NEXT_REDIRECT" ||
+      error.digest?.startsWith("NEXT_REDIRECT")
     ) {
       return;
     }
-    return { ok: false, error: error.message ?? 'Logout failed' };
+    return { ok: false, error: error.message ?? "Logout failed" };
   }
 }

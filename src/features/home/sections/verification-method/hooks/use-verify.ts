@@ -1,8 +1,8 @@
-import { useToastStore } from '@/stores/toast-store';
-import { useShallow } from 'zustand/react/shallow';
-import { useVerifyStore } from '../store/verifyStore';
-import { CertificateData } from '../types/types';
-import { UseValidate, useValidate } from './use-validate';
+import { useToastStore } from "@/stores/toast-store";
+import { useShallow } from "zustand/react/shallow";
+import { useVerifyStore } from "../store/verifyStore";
+import { CertificateData } from "../types/types";
+import { UseValidate, useValidate } from "./use-validate";
 
 /**
  * Custom React hook for certificate verification with integrated UI state management
@@ -86,7 +86,7 @@ export const useVerify = (): UseValidate => {
      * Initializes loading state and displays progress toast
      * @param {string} [message='Verifying...'] - Progress message to display
      */
-    startProcessing: (message: string = 'Verifying...') => {
+    startProcessing: (message: string = "Verifying...") => {
       setProcessing(true); // Set global loading state
       start(message); // Display progress toast notification
     },
@@ -102,7 +102,7 @@ export const useVerify = (): UseValidate => {
      * Clears loading state and displays success notification
      * @param {string} [successMessage='Completed'] - Success message to display
      */
-    stopProcessing: (successMessage: string = 'Completed') => {
+    stopProcessing: (successMessage: string = "Completed") => {
       setProcessing(false); // Clear global loading state
       stopSuccess(successMessage); // Display success toast notification
     },
@@ -117,7 +117,7 @@ export const useVerify = (): UseValidate => {
     stopProcessingWithError: (
       error: Error | string | undefined,
       critical: boolean = false,
-      errorMessage: string = 'Failed',
+      errorMessage: string = "Failed",
     ) => {
       setProcessing(false); // Clear global loading state
 
@@ -130,7 +130,7 @@ export const useVerify = (): UseValidate => {
       if (critical) console.error(errorMessage, error);
 
       // Display error toast with title and description
-      stopError('Verification Failed', description);
+      stopError("Verification Failed", description);
     },
 
     /**

@@ -1,19 +1,19 @@
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@/components/ui/tooltip';
+} from "@/components/ui/tooltip";
 import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
-} from '@/lib/utils';
+} from "@/lib/utils";
 import {
   ClockIcon,
   EditIcon,
@@ -21,48 +21,48 @@ import {
   MoreHorizontalIcon,
   PlayIcon,
   Trash2Icon,
-} from 'lucide-react';
-import Image from 'next/image';
-import { memo, useCallback } from 'react';
-import { TemplateActions, TemplateData } from '../../types';
-import { Tags as TemplateTags } from '../shared';
+} from "lucide-react";
+import Image from "next/image";
+import { memo, useCallback } from "react";
+import { TemplateActions, TemplateData } from "../../types";
+import { Tags as TemplateTags } from "../shared";
 
 const TemplateImage = memo<{ src: string; alt: string }>(({ src, alt }) => (
   <Image
     width={200}
     height={150}
     draggable={false}
-    className='bg-secondary aspect-[4/3] h-auto w-full object-cover object-top text-sm'
+    className="bg-secondary aspect-[4/3] h-auto w-full object-cover object-top text-sm"
     src={src}
     alt={alt}
-    loading='lazy'
+    loading="lazy"
   />
 ));
-TemplateImage.displayName = 'Template Image';
+TemplateImage.displayName = "Template Image";
 
 const TemplateTitle = memo<{ title: string }>(({ title }) => (
   <Tooltip>
-    <TooltipTrigger className='w-fit text-left'>
-      <p className='line-clamp-1 leading-none font-semibold'>{title}</p>
+    <TooltipTrigger className="w-fit text-left">
+      <p className="line-clamp-1 leading-none font-semibold">{title}</p>
     </TooltipTrigger>
     <TooltipContent>{title}</TooltipContent>
   </Tooltip>
 ));
-TemplateTitle.displayName = 'Title';
+TemplateTitle.displayName = "Title";
 
 const TemplateMetadata = memo<
-  Pick<TemplateData['meta'], 'date_created' | 'date_modified'>
+  Pick<TemplateData["meta"], "date_created" | "date_modified">
 >(({ date_created, date_modified }) => (
-  <div className='text-muted-foreground flex items-center gap-3 text-xs'>
-    <div className='flex flex-shrink-0 items-center gap-1'>
-      <ClockIcon className='size-3 flex-none' />
-      <span>{formatToReadableTimestamp(date_created, 'short')}</span>
+  <div className="text-muted-foreground flex items-center gap-3 text-xs">
+    <div className="flex flex-shrink-0 items-center gap-1">
+      <ClockIcon className="size-3 flex-none" />
+      <span>{formatToReadableTimestamp(date_created, "short")}</span>
     </div>
     <span>&bull;</span>
-    <span className='flex flex-shrink-0'>{`Modified ${formatToRelativeTimestamp(date_modified)}`}</span>
+    <span className="flex flex-shrink-0">{`Modified ${formatToRelativeTimestamp(date_modified)}`}</span>
   </div>
 ));
-TemplateMetadata.displayName = 'TemplateMeta';
+TemplateMetadata.displayName = "TemplateMeta";
 
 const TemplateDropdownMenu = memo<{
   onUseTemplate: () => void;
@@ -76,10 +76,10 @@ const TemplateDropdownMenu = memo<{
         <MoreHorizontalIcon className='size-4' />
       </Button> */}
       <button>
-        <MoreHorizontalIcon className='size-4' />
+        <MoreHorizontalIcon className="size-4" />
       </button>
     </DropdownMenuTrigger>
-    <DropdownMenuContent align='end'>
+    <DropdownMenuContent align="end">
       <DropdownMenuItem onClick={onUseTemplate}>
         <PlayIcon />
         Use Template
@@ -92,29 +92,29 @@ const TemplateDropdownMenu = memo<{
         <EyeIcon />
         View Properties
       </DropdownMenuItem>
-      <DropdownMenuItem variant='destructive' onClick={onDeleteTemplate}>
+      <DropdownMenuItem variant="destructive" onClick={onDeleteTemplate}>
         <Trash2Icon />
         Delete
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>
 ));
-TemplateDropdownMenu.displayName = 'TemplateDropdownMenu';
+TemplateDropdownMenu.displayName = "TemplateDropdownMenu";
 
 const TemplateQuickActions = memo<{
   onUseTemplate: () => void;
   onEditTemplate: () => void;
 }>(({ onUseTemplate, onEditTemplate }) => (
-  <div className='flex items-center gap-3'>
-    <Button className='flex-1' onClick={onUseTemplate}>
+  <div className="flex items-center gap-3">
+    <Button className="flex-1" onClick={onUseTemplate}>
       Use Template
     </Button>
-    <Button variant='outline' onClick={onEditTemplate}>
+    <Button variant="outline" onClick={onEditTemplate}>
       Edit
     </Button>
   </div>
 ));
-TemplateQuickActions.displayName = 'TemplateQuickActions';
+TemplateQuickActions.displayName = "TemplateQuickActions";
 
 // Main component
 const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
@@ -145,16 +145,16 @@ const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
     }, [id, onDeleteTemplate]);
 
     return (
-      <div className='w-full h-full'>
-        <div className='bg-card h-full text-card-foreground flex flex-col gap-3 overflow-hidden rounded-xl border shadow-sm'>
+      <div className="w-full h-full">
+        <div className="bg-card h-full text-card-foreground flex flex-col gap-3 overflow-hidden rounded-xl border shadow-sm">
           <TemplateImage
             src={`/api/templates/cover?fileId=${preview}`}
             alt={`${name} preview`}
           />
 
-          <div className='flex flex-1 flex-col justify-between gap-4 p-4'>
-            <div className='flex items-start gap-3'>
-              <div className='min-w-0 flex-1'>
+          <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+            <div className="flex items-start gap-3">
+              <div className="min-w-0 flex-1">
                 <TemplateTitle title={name} />
                 <TemplateMetadata
                   date_modified={date_modified}
@@ -182,6 +182,6 @@ const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
     );
   },
 );
-TemplateCard.displayName = 'TemplateCard';
+TemplateCard.displayName = "TemplateCard";
 
 export { TemplateCard };

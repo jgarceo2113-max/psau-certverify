@@ -18,11 +18,11 @@ export interface TemplateData {
   meta: TemplateMeta;
 }
 
-export type TemplateId = TemplateData['id'];
+export type TemplateId = TemplateData["id"];
 
 export interface TemplateActions {
-  onUseTemplate: (id: TemplateData['id']) => void;
-  onEditTemplate: (id: TemplateData['id']) => void;
-  onViewProperties: (id: TemplateData['id']) => void;
-  onDeleteTemplate: (id: TemplateData['id']) => void;
+  onUseTemplate: (id: TemplateData["id"]) => void;
+  onEditTemplate: (id: TemplateData["id"]) => void;
+  onViewProperties: (id: TemplateData["id"]) => void;
+  onDeleteTemplate: (id: TemplateData["id"]) => void;
 }

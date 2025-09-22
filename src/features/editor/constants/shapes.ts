@@ -1,22 +1,22 @@
-import { Ellipse, Line, Polygon, Rect, Triangle } from 'fabric';
+import { Ellipse, Line, Polygon, Rect, Triangle } from "fabric";
 import {
   CircleIcon,
   MinusIcon,
   PentagonIcon,
   SquareIcon,
   TriangleIcon,
-} from 'lucide-react';
-import { ShapeConfig, ShapeType } from '../types/objects';
+} from "lucide-react";
+import { ShapeConfig, ShapeType } from "../types/objects";
 
 export const OBJECT_SIZE = 80;
 export const OBJECT_STROKE = 3;
 
 export const ShapeItems = {
-  square: { label: 'Add Square', icon: SquareIcon },
-  ellipse: { label: 'Add Circle', icon: CircleIcon },
-  triangle: { label: 'Add Triangle', icon: TriangleIcon },
-  line: { label: 'Add Line', icon: MinusIcon },
-  polygon: { label: 'Add Polygon', icon: PentagonIcon },
+  square: { label: "Add Square", icon: SquareIcon },
+  ellipse: { label: "Add Circle", icon: CircleIcon },
+  triangle: { label: "Add Triangle", icon: TriangleIcon },
+  line: { label: "Add Line", icon: MinusIcon },
+  polygon: { label: "Add Polygon", icon: PentagonIcon },
 } as const;
 
 export const SHAPE_CONFIG: Record<ShapeType, ShapeConfig> = {

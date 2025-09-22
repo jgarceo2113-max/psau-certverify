@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { signupWithEmail } from '@/actions';
-import { LoadingButton } from '@/components/shared/loading-button';
-import { PasswordInput } from '@/components/shared/password-input';
+import { signupWithEmail } from "@/actions";
+import { LoadingButton } from "@/components/shared/loading-button";
+import { PasswordInput } from "@/components/shared/password-input";
 import {
   Form,
   FormControl,
@@ -10,15 +10,15 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import { useToastStore } from '@/stores/toast-store';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useCallback, useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useShallow } from 'zustand/react/shallow';
-import { PasswordRuleDisplay } from './password-rules';
-import { SignupFormData, signupSchema } from './signup-schema';
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { useToastStore } from "@/stores/toast-store";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
+import { PasswordRuleDisplay } from "./password-rules";
+import { SignupFormData, signupSchema } from "./signup-schema";
 
 const SignupForm = () => {
   const [loading, setLoading] = useState(false);
@@ -33,10 +33,10 @@ const SignupForm = () => {
   const form = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
-      fullName: '',
-      email: '',
-      password: '',
-      confirmPassword: '',
+      fullName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
@@ -44,16 +44,16 @@ const SignupForm = () => {
     async (data: SignupFormData) => {
       setLoading(true);
       try {
-        start('Creating account...');
+        start("Creating account...");
         const result = await signupWithEmail(data);
 
         if (result && !result.ok) {
           error(result.error);
         } else {
-          stop('Account created successfully');
+          stop("Account created successfully");
         }
       } catch (err) {
-        error('Unexpected error occurred');
+        error("Unexpected error occurred");
       } finally {
         setLoading(false);
         form.reset();
@@ -65,55 +65,55 @@ const SignupForm = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleSignup)} noValidate>
-        <fieldset className='space-y-5' disabled={loading}>
+        <fieldset className="space-y-5" disabled={loading}>
           <FormField
             control={form.control}
-            name='fullName'
+            name="fullName"
             render={({ field }) => (
-              <FormItem className='items-start -space-y-1'>
+              <FormItem className="items-start -space-y-1">
                 <FormLabel>Full Name</FormLabel>
                 <FormControl>
                   <Input
-                    type='string'
-                    placeholder='John Doe'
+                    type="string"
+                    placeholder="John Doe"
                     maxLength={128}
                     {...field}
                   />
                 </FormControl>
-                <FormMessage className='text-xs' />
+                <FormMessage className="text-xs" />
               </FormItem>
             )}
           />
 
           <FormField
             control={form.control}
-            name='email'
+            name="email"
             render={({ field }) => (
-              <FormItem className='items-start -space-y-1'>
+              <FormItem className="items-start -space-y-1">
                 <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input
-                    type='email'
-                    placeholder='john_doe@example.com'
+                    type="email"
+                    placeholder="john_doe@example.com"
                     {...field}
                   />
                 </FormControl>
-                <FormMessage className='text-xs' />
+                <FormMessage className="text-xs" />
               </FormItem>
             )}
           />
 
           <FormField
             control={form.control}
-            name='password'
+            name="password"
             render={({ field }) => (
-              <FormItem className='-space-y-1'>
+              <FormItem className="-space-y-1">
                 <FormLabel>Password</FormLabel>
                 <FormControl>
                   <PasswordInput
                     maxLength={128}
-                    placeholder='••••••••'
-                    autoComplete='new-password'
+                    placeholder="••••••••"
+                    autoComplete="new-password"
                     {...field}
                   />
                 </FormControl>
@@ -124,29 +124,29 @@ const SignupForm = () => {
 
           <FormField
             control={form.control}
-            name='confirmPassword'
+            name="confirmPassword"
             render={({ field }) => (
-              <FormItem className='-space-y-1'>
+              <FormItem className="-space-y-1">
                 <FormLabel>Password</FormLabel>
                 <FormControl>
                   <PasswordInput
                     maxLength={128}
-                    placeholder='••••••••'
-                    autoComplete='new-password'
+                    placeholder="••••••••"
+                    autoComplete="new-password"
                     {...field}
                   />
                 </FormControl>
-                <FormMessage className='text-xs' />
+                <FormMessage className="text-xs" />
               </FormItem>
             )}
           />
 
           <LoadingButton
-            className='w-full'
-            label='Create Account'
+            className="w-full"
+            label="Create Account"
             loading={loading}
-            loadingLabel='Creating account...'
-            size='lg'
+            loadingLabel="Creating account..."
+            size="lg"
           />
         </fieldset>
       </form>

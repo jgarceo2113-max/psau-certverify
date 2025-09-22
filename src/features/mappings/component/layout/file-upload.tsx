@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { Dropzone } from '@/components/shared/dropzone';
-import { useCallback, useState } from 'react';
-import { toast } from 'sonner';
-import { useAppActions } from '../../hooks';
-import { parseFile } from '../../utils';
+import { Dropzone } from "@/components/shared/dropzone";
+import { useCallback, useState } from "react";
+import { toast } from "sonner";
+import { useAppActions } from "../../hooks";
+import { parseFile } from "../../utils";
 
 const FileUpload = () => {
   const { setData, clearData } = useAppActions();
@@ -22,7 +22,7 @@ const FileUpload = () => {
         setData(parsedData);
       } catch (err) {
         toast.error(
-          err instanceof Error ? err.message : 'Failed to parse file',
+          err instanceof Error ? err.message : "Failed to parse file",
         );
       } finally {
         setIsLoading(false);
@@ -36,20 +36,20 @@ const FileUpload = () => {
       <Dropzone
         accept={
           {
-            'text/csv': ['.csv'],
-            'application/vnd.ms-excel': ['.xls'],
-            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':
-              ['.xlsx'],
+            "text/csv": [".csv"],
+            "application/vnd.ms-excel": [".xls"],
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+              [".xlsx"],
           } as const
         }
-        className='py-15 mb-1'
+        className="py-15 mb-1"
         maxSize={10 * 1024 ** 2}
         maxFiles={1}
         processing={isLoading}
         onFilesRemove={clearData}
         onFilesUpload={handleFileDrop}
       />
-      <p className='text-xs text-muted-foreground'>
+      <p className="text-xs text-muted-foreground">
         The first row of your uploaded file will be automatically used as column
         headers for mapping. Data in this row will not be included in the
         import.

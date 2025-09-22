@@ -3,45 +3,45 @@ import {
   type DataRow,
   type InputMode,
   type PlaceholderMapping,
-} from '../contexts';
+} from "../contexts";
 
 export function useAppActions() {
   const { dispatch } = useData();
 
   const setMode = (mode: InputMode) => {
-    dispatch({ type: 'SET_MODE', payload: mode });
+    dispatch({ type: "SET_MODE", payload: mode });
   };
 
   const setData = (data: DataRow[]) => {
-    dispatch({ type: 'SET_DATA', payload: data });
+    dispatch({ type: "SET_DATA", payload: data });
   };
 
   const addRow = (row: DataRow) => {
-    dispatch({ type: 'ADD_ROW', payload: row });
+    dispatch({ type: "ADD_ROW", payload: row });
   };
 
   const deleteRow = (id: string) => {
-    dispatch({ type: 'DELETE_ROW', payload: id });
+    dispatch({ type: "DELETE_ROW", payload: id });
   };
 
   const clearData = () => {
-    dispatch({ type: 'CLEAR_DATA' });
+    dispatch({ type: "CLEAR_DATA" });
   };
 
   const setActiveRow = (id: string | null) => {
-    dispatch({ type: 'SET_ACTIVE_ROW', payload: id });
+    dispatch({ type: "SET_ACTIVE_ROW", payload: id });
   };
 
   const setPlaceholderMappings = (mappings: PlaceholderMapping[]) => {
-    dispatch({ type: 'SET_PLACEHOLDER_MAPPINGS', payload: mappings });
+    dispatch({ type: "SET_PLACEHOLDER_MAPPINGS", payload: mappings });
   };
 
   const updatePlaceholderMapping = (mapping: PlaceholderMapping) => {
-    dispatch({ type: 'UPDATE_PLACEHOLDER_MAPPING', payload: mapping });
+    dispatch({ type: "UPDATE_PLACEHOLDER_MAPPING", payload: mapping });
   };
 
   const resetMappings = () => {
-    dispatch({ type: 'RESET_MAPPINGS' });
+    dispatch({ type: "RESET_MAPPINGS" });
   };
 
   return {

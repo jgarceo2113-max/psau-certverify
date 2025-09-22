@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { PlusIcon } from 'lucide-react';
-import { memo, useCallback, useMemo, useState } from 'react';
-import { DataRow, useData } from '../../contexts';
-import { useAppActions } from '../../hooks';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { PlusIcon } from "lucide-react";
+import { memo, useCallback, useMemo, useState } from "react";
+import { DataRow, useData } from "../../contexts";
+import { useAppActions } from "../../hooks";
 
 // Move FormField outside component to maintain stable identity
 const FormField = memo(
@@ -19,23 +19,23 @@ const FormField = memo(
     value: string;
     onChange: (key: string, value: string) => void;
   }) => (
-    <div className='space-y-2'>
-      <Label htmlFor={placeholder.key} className='text-sm font-medium'>
+    <div className="space-y-2">
+      <Label htmlFor={placeholder.key} className="text-sm font-medium">
         {placeholder.label}
       </Label>
       <Input
         id={placeholder.key}
-        type={placeholder.key === 'email' ? 'email' : 'text'}
+        type={placeholder.key === "email" ? "email" : "text"}
         value={value}
         onChange={(e) => onChange(placeholder.key, e.target.value)}
         placeholder={`Enter ${placeholder.label.toLowerCase()}`}
-        className='w-full'
+        className="w-full"
       />
     </div>
   ),
 );
 
-FormField.displayName = 'FormField';
+FormField.displayName = "FormField";
 
 const ManualInput = memo(() => {
   const { placeholders } = useData();
@@ -46,7 +46,7 @@ const ManualInput = memo(() => {
     const data: Record<string, string> = {};
     placeholders.forEach((placeholder) => {
       if (placeholder.mappable) {
-        data[placeholder.key] = '';
+        data[placeholder.key] = "";
       }
     });
     return data;
@@ -67,7 +67,7 @@ const ManualInput = memo(() => {
       e.preventDefault();
 
       const hasData = Object.values(formData).some(
-        (value) => value.trim() !== '',
+        (value) => value.trim() !== "",
       );
       if (!hasData) return;
 
@@ -83,13 +83,13 @@ const ManualInput = memo(() => {
   );
 
   const isFormEmpty = useMemo(
-    () => Object.values(formData).every((value) => value.trim() === ''),
+    () => Object.values(formData).every((value) => value.trim() === ""),
     [formData],
   );
 
   return (
-    <form onSubmit={handleSubmit} className='space-y-4'>
-      <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {placeholders.map((placeholder) => {
           if (!placeholder.mappable) return null;
 
@@ -97,16 +97,16 @@ const ManualInput = memo(() => {
             <FormField
               key={placeholder.key}
               placeholder={placeholder}
-              value={formData[placeholder.key] || ''}
+              value={formData[placeholder.key] || ""}
               onChange={handleInputChange}
             />
           );
         })}
       </div>
 
-      <div className='flex justify-end pt-4'>
-        <Button type='submit' disabled={isFormEmpty} className='min-w-[120px]'>
-          <PlusIcon className='size-4 mr-2' />
+      <div className="flex justify-end pt-4">
+        <Button type="submit" disabled={isFormEmpty} className="min-w-[120px]">
+          <PlusIcon className="size-4 mr-2" />
           Add Entry
         </Button>
       </div>
@@ -114,6 +114,6 @@ const ManualInput = memo(() => {
   );
 });
 
-ManualInput.displayName = 'ManualInput';
+ManualInput.displayName = "ManualInput";
 
 export { ManualInput };

@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+} from "@/components/ui/dropdown-menu";
 import {
   SidebarFooter,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useUser } from '@/contexts';
-import { getInitials } from '@/lib/utils';
-import { ChevronsUpDownIcon } from 'lucide-react';
-import { LogoutButton } from './logout-button';
-import { UnverifiedAlert } from './unverified-alert';
+} from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useUser } from "@/contexts";
+import { getInitials } from "@/lib/utils";
+import { ChevronsUpDownIcon } from "lucide-react";
+import { LogoutButton } from "./logout-button";
+import { UnverifiedAlert } from "./unverified-alert";
 
 const SidebarUser = () => {
   const { user } = useUser();
@@ -29,15 +29,15 @@ const SidebarUser = () => {
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton
-              size='lg'
-              className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+              size="lg"
+              className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
             >
-              <Avatar className='size-8 rounded-lg' asChild>
+              <Avatar className="size-8 rounded-lg" asChild>
                 <Skeleton />
               </Avatar>
-              <div className='grid flex-1 grid-cols-1 gap-2'>
-                <Skeleton className='h-3' />
-                <Skeleton className='h-2' />
+              <div className="grid flex-1 grid-cols-1 gap-2">
+                <Skeleton className="h-3" />
+                <Skeleton className="h-2" />
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
@@ -56,10 +56,10 @@ const SidebarUser = () => {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <SidebarMenuButton
-                size='lg'
-                className='data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground'
+                size="lg"
+                className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
               >
-                <Avatar className='size-8 rounded-lg'>
+                <Avatar className="size-8 rounded-lg">
                   <AvatarImage
                     src={((userPrefs) =>
                       userPrefs?.avatarFileId
@@ -67,15 +67,15 @@ const SidebarUser = () => {
                         : undefined)(user.prefs as { avatarFileId?: string })}
                     alt={user.name}
                   />
-                  <AvatarFallback className='bg-foreground text-background rounded-lg'>
+                  <AvatarFallback className="bg-foreground text-background rounded-lg">
                     {getInitials(user.name)}
                   </AvatarFallback>
                 </Avatar>
-                <div className='grid flex-1 text-left text-sm leading-tight'>
-                  <span className='truncate font-medium'>
-                    {user.name || 'Anonymous'}
+                <div className="grid flex-1 text-left text-sm leading-tight">
+                  <span className="truncate font-medium">
+                    {user.name || "Anonymous"}
                   </span>
-                  <span className='text-muted-foreground truncate text-xs'>
+                  <span className="text-muted-foreground truncate text-xs">
                     {user.email}
                   </span>
                 </div>
@@ -83,9 +83,9 @@ const SidebarUser = () => {
               </SidebarMenuButton>
             </DropdownMenuTrigger>
             <DropdownMenuContent
-              className='w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg'
-              side='top'
-              align='end'
+              className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+              side="top"
+              align="end"
               sideOffset={4}
             >
               <DropdownMenuItem asChild>
