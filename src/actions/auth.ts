@@ -49,7 +49,7 @@ export async function loginWithEmail(data: LoginFormData) {
 
     return { ok: true };
   } catch (error: any) {
-    throw error;
+    return { ok: false, error: error.message ?? 'Login failed' };
   }
 }
 

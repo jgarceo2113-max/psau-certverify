@@ -59,27 +59,21 @@ const LoginForm = () => {
   const handleLogin = useCallback(
     async (data: LoginFormData) => {
       setLoading(true);
-      try {
-        start('Logging in...');
+      start('Logging in...');
 
-        const res = await loginWithEmail(data);
+      const res = await loginWithEmail(data);
 
-        if (res.ok) {
-          const user = await getLoggedInUser();
-          setUser(user);
-          stop('Login successfully');
-          router.push('/app/dashboard');
-        }
-      } catch (err) {
-        console.error(err);
-        error(
-          (err as Error).message ||
-            'Something went wrong. See console for more info.',
-        );
-      } finally {
-        setLoading(false);
-        form.reset();
+      if (res.ok) {
+        const user = await getLoggedInUser();
+        setUser(user);
+        stop('Login successfully');
+        router.push('/app/dashboard');
+      } else {
+        error(res.error || 'Login failed');
       }
+
+      setLoading(false);
+      form.reset();
     },
     [form, router, setUser, start, stop, error],
   );
