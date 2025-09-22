@@ -1,10 +1,10 @@
 "use client";
 
+import { Loader2Icon, SearchIcon } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2Icon, SearchIcon } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
 import { useVerify } from "../hooks/use-verify";
 import { useVerifyStore } from "../store/verifyStore";
 

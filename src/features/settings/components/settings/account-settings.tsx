@@ -1,5 +1,10 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CameraIcon, KeyIcon, MailIcon } from "lucide-react";
+import { useCallback, useRef, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
 import { PasswordInput } from "@/components/shared/password-input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -18,20 +23,15 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useUser } from "@/contexts";
 import { getInitials } from "@/lib/utils";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { CameraIcon, KeyIcon, MailIcon } from "lucide-react";
-import { useCallback, useRef, useState } from "react";
-import { useForm } from "react-hook-form";
-import { useShallow } from "zustand/react/shallow";
 import { SettingsMeta } from "../../constants";
 import { useUpdateSettings } from "../../hooks";
 import {
+  type EmailSettings,
   emailSchema,
-  EmailSettings,
+  type PasswordSettings,
+  type Profile,
+  type ProfilePhoto,
   passwordSchema,
-  PasswordSettings,
-  Profile,
-  ProfilePhoto,
   profilePhotoSchema,
   profileSchema,
 } from "../../schema";
@@ -40,9 +40,9 @@ import { CardWrapper } from "../ui/card-wrapper";
 import { FormField } from "../ui/form-field";
 import { SaveButton } from "../ui/save-button";
 
-const PROFILE_PHOTO_DIALOG_META = SettingsMeta["photo"];
-const PASSWORD_DIALOG_META = SettingsMeta["password"];
-const EMAIL_DIALOG_META = SettingsMeta["email"];
+const PROFILE_PHOTO_DIALOG_META = SettingsMeta.photo;
+const PASSWORD_DIALOG_META = SettingsMeta.password;
+const EMAIL_DIALOG_META = SettingsMeta.email;
 
 const ProfilePhotoForm = () => {
   const [showProfile, setShowProfile] = useState(false);
@@ -58,7 +58,6 @@ const ProfilePhotoForm = () => {
   const form = useForm<ProfilePhoto>({
     resolver: zodResolver(profilePhotoSchema),
   });
-  if (!user) return null;
 
   const resetForm = () => {
     form.reset();
@@ -73,11 +72,13 @@ const ProfilePhotoForm = () => {
         if (!open) resetForm();
       }
     },
-    [isLoading, form, preview],
+    [isLoading, resetForm],
   );
 
   const handleSubmit = useCallback(
     async (data: ProfilePhoto) => {
+      if (!user) return;
+
       try {
         await updateAccount({ profilePhoto: data.file }, user, "profilePhoto");
         refreshUser();
@@ -97,6 +98,8 @@ const ProfilePhotoForm = () => {
     onChange(file);
     setPreview(file ? URL.createObjectURL(file) : null);
   };
+
+  if (!user) return null;
 
   return (
     <>
@@ -205,7 +208,6 @@ const PasswordChangeForm = () => {
     resolver: zodResolver(passwordSchema),
     defaultValues: { oldPassword: "", newPassword: "", confirmPassword: "" },
   });
-  if (!user) return null;
 
   const handleDialogClose = useCallback(
     (open: boolean) => {
@@ -219,6 +221,8 @@ const PasswordChangeForm = () => {
 
   const handleSubmit = useCallback(
     async (data: PasswordSettings) => {
+      if (!user) return;
+
       try {
         await updateAccount({ password: { ...data } }, user, "password");
         handleDialogClose(false);
@@ -228,6 +232,8 @@ const PasswordChangeForm = () => {
     },
     [updateAccount, user, handleDialogClose],
   );
+
+  if (!user) return null;
 
   return (
     <>

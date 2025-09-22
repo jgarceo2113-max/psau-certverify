@@ -1,4 +1,4 @@
-import { clsx, type ClassValue } from "clsx";
+import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -68,7 +68,7 @@ export function formatFileSize(bytes: number, decimals: number = 2): string {
   const sizes = ["Bytes", "KB", "MB", "GB", "TB", "PB"];
   const i = Math.floor(Math.log(bytes) / Math.log(k));
 
-  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]}`;
+  return `${parseFloat((bytes / k ** i).toFixed(decimals))} ${sizes[i]}`;
 }
 
 export const toKebabCase = (str: string): string => {
@@ -80,7 +80,7 @@ export const toKebabCase = (str: string): string => {
     .replace(/^-+|-+$/g, ""); // Remove leading/trailing dashes
 };
 
-export const throttle = <T extends (...args: any[]) => void>(
+export const throttle = <T extends (...args: never[]) => void>(
   func: T,
   limit: number,
 ): T & { cancel: () => void } => {
@@ -111,7 +111,7 @@ export const throttle = <T extends (...args: any[]) => void>(
   return throttledFunction;
 };
 
-export const debounce = <T extends (...args: any[]) => void>(
+export const debounce = <T extends (...args: never[]) => void>(
   func: T,
   delay: number,
 ): T & { cancel: () => void } => {

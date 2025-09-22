@@ -18,7 +18,7 @@
 "use client";
 
 import { create } from "zustand";
-import { TemplateState } from "../types/canvas";
+import type { TemplateState } from "../types/canvas";
 
 export const useTemplateStore = create<TemplateState>((set) => ({
   name: "Test Template Store",

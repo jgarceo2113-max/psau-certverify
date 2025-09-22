@@ -1,7 +1,7 @@
 "use client";
 
-import { Dropzone } from "@/components/shared/dropzone";
 import { useCallback, useRef } from "react";
+import { Dropzone } from "@/components/shared/dropzone";
 import { useVerify } from "../hooks/use-verify";
 import { useVerifyStore } from "../store/verifyStore";
 

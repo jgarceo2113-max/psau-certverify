@@ -1,11 +1,11 @@
+import { redirect } from "next/navigation";
+import { Toaster } from "sonner";
 import { getLoggedInUser } from "@/actions";
 import { getUserSettings } from "@/actions/settings";
 import { SettingsProvider, ThemeProvider, UserProvider } from "@/contexts";
 import { FontLoader } from "@/features/settings/components";
 import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
-import { Settings } from "@/features/settings/types";
-import { redirect } from "next/navigation";
-import { Toaster } from "sonner";
+import type { Settings } from "@/features/settings/types";
 import "../fonts.css";
 
 const PrivateRouteLayout = async ({
@@ -14,7 +14,7 @@ const PrivateRouteLayout = async ({
   const user = await getLoggedInUser();
   if (!user) redirect("/login");
 
-  let settings: Settings | undefined = undefined;
+  let settings: Settings | undefined;
   const res = await getUserSettings(user);
   if (res.ok) settings = res.settings;
 
@@ -34,7 +34,7 @@ const PrivateRouteLayout = async ({
             richColors
             style={{ fontFamily: "inherit" }}
           />
-          <>{children}</>
+          {children}
         </SettingsProvider>
       </ThemeProvider>
     </UserProvider>

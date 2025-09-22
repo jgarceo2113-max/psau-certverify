@@ -1,14 +1,14 @@
 "use client";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import {
   ChartNoAxesCombinedIcon,
   RefreshCcwIcon,
   XCircleIcon,
 } from "lucide-react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { WidgetCardProps, WidgetState } from "../../types";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
+import type { WidgetCardProps, WidgetState } from "../../types";
 
 const WidgetCard = memo<WidgetCardProps>((props) => {
   const {
@@ -95,6 +95,7 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
       <div className="space-y-2">
         <p className="line-clamp-1 text-sm">{error}</p>
         <button
+          type="button"
           className="flex items-center gap-1 text-xs hover:underline"
           onClick={handleManualRefresh}
         >
@@ -104,7 +105,7 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
         <XCircleIcon className="absolute right-5.5 bottom-0 z-0 size-25 translate-1/5 opacity-20" />
       </div>
     ),
-    [error],
+    [error, handleManualRefresh],
   );
 
   const mainContent = useCallback(

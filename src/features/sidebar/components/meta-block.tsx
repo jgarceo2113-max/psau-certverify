@@ -12,7 +12,7 @@ const MetaBlock = () => {
   // If no exact match, try to find closest parent
   if (!page) {
     const entry = Object.entries(PageMeta).find(([key]) =>
-      pathname.startsWith(key + "/"),
+      pathname.startsWith(`${key}/`),
     );
     if (entry) {
       page = entry[1];

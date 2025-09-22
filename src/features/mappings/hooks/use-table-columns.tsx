@@ -2,7 +2,7 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
-import { DataRow } from "../contexts";
+import type { DataRow } from "../contexts";
 
 type ColumnHeaderMap = Record<string, string>;
 

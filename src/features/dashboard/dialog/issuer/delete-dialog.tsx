@@ -1,3 +1,4 @@
+import { memo } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -8,9 +9,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-
-import { memo } from "react";
-import { TemplateData } from "../../types";
+import type { TemplateData } from "../../types";
 
 const DeleteDialog = memo<
   React.ComponentProps<typeof AlertDialog> & {

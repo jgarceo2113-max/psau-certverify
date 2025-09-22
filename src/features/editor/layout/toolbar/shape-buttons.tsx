@@ -1,6 +1,6 @@
 import { ToolButton } from "../../components";
 import { ShapeItems } from "../../constants/shapes";
-import { ShapeType } from "../../types";
+import type { ShapeType } from "../../types";
 
 const ShapeButtons = ({
   onAddShape,

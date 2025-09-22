@@ -4,7 +4,7 @@ import {
   SettingsIcon,
   WholeWordIcon,
 } from "lucide-react";
-import { PageMetaMap, SidebarItem } from "../types/types";
+import type { PageMetaMap, SidebarItem } from "../types/types";
 
 export const issuerConfig: SidebarItem[] = [
   {

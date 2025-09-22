@@ -1,15 +1,10 @@
 "use client";
 
-import type {
-  Artboard,
-  Placeholder as PlaceholderObject,
-} from "@/features/editor/types";
-import { applyDefaults } from "@/features/editor/utils";
-import { useToastStore } from "@/stores/toast-store";
-import { Canvas, Rect } from "fabric";
+import { Canvas, type Rect } from "fabric";
 import type React from "react";
 import {
   createContext,
+  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -17,8 +12,13 @@ import {
   useReducer,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
+import type {
+  Artboard,
+  Placeholder as PlaceholderObject,
+} from "@/features/editor/types";
+import { applyDefaults } from "@/features/editor/utils";
+import { useToastStore } from "@/stores/toast-store";
 
 // Types
 export type InputMode = "file" | "manual";
@@ -102,7 +102,7 @@ const createAppReducer = (placeholders: Placeholder[]) => {
           activeRowId: action.payload.id,
         };
 
-      case "DELETE_ROW":
+      case "DELETE_ROW": {
         const filteredData = state.data.filter(
           (row) => row.id !== action.payload,
         );
@@ -116,6 +116,7 @@ const createAppReducer = (placeholders: Placeholder[]) => {
                 : state.activeRowId
               : null,
         };
+      }
 
       case "CLEAR_DATA":
         return {

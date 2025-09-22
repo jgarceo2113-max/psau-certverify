@@ -1,4 +1,6 @@
-import { Brand, BRAND_CONFIG } from "@/components/shared/branding";
+import { LogInIcon, MenuIcon, UserPlusIcon } from "lucide-react";
+import Link from "next/link";
+import { BRAND_CONFIG, Brand } from "@/components/shared/branding";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -10,8 +12,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { LogInIcon, MenuIcon, UserPlusIcon } from "lucide-react";
-import Link from "next/link";
 import { NavLinks } from "../constants";
 
 const MobileNavigation = () => {

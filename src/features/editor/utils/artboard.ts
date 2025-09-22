@@ -1,7 +1,7 @@
+import { type Canvas, type FabricObject, Rect } from "fabric";
 import { useSettingsStore } from "@/features/settings/stores";
-import { Canvas, FabricObject, Rect } from "fabric";
 import { useCanvasStore } from "../stores/canvas-store";
-import { Artboard, TemplateState } from "../types";
+import type { Artboard, TemplateState } from "../types";
 
 export const createArtboard = (
   canvas: Canvas,
@@ -163,14 +163,16 @@ export const toArtboardCoord = (coords: "left" | "top", value: number) => {
   if (!artboard) return value;
 
   switch (coords) {
-    case "left":
+    case "left": {
       const artboardLeft =
         artboard.left - (artboard.width * artboard.scaleX) / 2;
       return Math.round(value - artboardLeft);
-    case "top":
+    }
+    case "top": {
       const artboardTop =
         artboard.top - (artboard.height * artboard.scaleY) / 2;
       return Math.round(value - artboardTop);
+    }
     default:
       return Math.round(value);
   }
@@ -181,14 +183,16 @@ export const toCanvasCoord = (coords: "left" | "top", value: number) => {
   if (!artboard) return value;
 
   switch (coords) {
-    case "left":
+    case "left": {
       const artboardLeft =
         artboard.left - (artboard.width * artboard.scaleX) / 2;
       return Math.round(value + artboardLeft);
-    case "top":
+    }
+    case "top": {
       const artboardTop =
         artboard.top - (artboard.height * artboard.scaleY) / 2;
       return Math.round(value + artboardTop);
+    }
     default:
       return Math.round(value);
   }

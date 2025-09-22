@@ -1,8 +1,8 @@
-import { useToastStore } from "@/stores/toast-store";
 import { useShallow } from "zustand/react/shallow";
+import { useToastStore } from "@/stores/toast-store";
 import { useVerifyStore } from "../store/verifyStore";
-import { CertificateData } from "../types/types";
-import { UseValidate, useValidate } from "./use-validate";
+import type { CertificateData } from "../types/types";
+import { type UseValidate, useValidate } from "./use-validate";
 
 /**
  * Custom React hook for certificate verification with integrated UI state management

@@ -1,5 +1,5 @@
-import { Brand } from "@/components/shared/branding";
 import Link from "next/link";
+import { Brand } from "@/components/shared/branding";
 
 const AuthHeader = (props: { title: string; subtitle: string }) => {
   const { title, subtitle } = props;

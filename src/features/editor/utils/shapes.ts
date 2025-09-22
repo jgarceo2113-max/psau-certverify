@@ -9,7 +9,7 @@ import {
 } from "../constants/placeholder";
 import { OBJECT_SIZE, SHAPE_CONFIG } from "../constants/shapes";
 import { useCanvasStore } from "../stores/canvas-store";
-import {
+import type {
   CanvasState,
   CustomPolygon,
   Placeholder,
@@ -29,7 +29,7 @@ import {
  * @see {@link https://stackoverflow.com/a/72691027} — Credits to Carsten Massmann for the original implementation idea.
  */
 const generateRandomHexColor = (): string => {
-  let col = [1, 2, 3].map((v) =>
+  const col = [1, 2, 3].map((v) =>
     Math.floor(Math.random() * 256)
       .toString(16)
       .padStart(2, "0"),
@@ -79,7 +79,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
         strokeWidth: cfg.strokeWidth,
       });
 
-    case "line":
+    case "line": {
       const line = new Line(cfg.points! as [number, number, number, number], {
         stroke,
         strokeWidth: cfg.strokeWidth! * 3,
@@ -95,7 +95,8 @@ export const createShape = (type: ShapeType): ShapeObject => {
       });
 
       return line;
-    case "polygon":
+    }
+    case "polygon": {
       const polygon = new Polygon(
         generateRegularPolygonPoints(5, OBJECT_SIZE / 2),
         {
@@ -110,6 +111,7 @@ export const createShape = (type: ShapeType): ShapeObject => {
       polygon.isPolygon = true;
 
       return polygon;
+    }
 
     default:
       throw new Error(`Unsupported shape type: ${type}`);

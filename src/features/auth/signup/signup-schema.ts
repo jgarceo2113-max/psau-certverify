@@ -33,7 +33,7 @@ export const PasswordRules: PasswordRules = {
   },
   number: { regex: /\d/, message: "Must contain at least one number" },
   special: {
-    regex: /[!@#$%^&*(),.?\":{}|<>]/,
+    regex: /[!@#$%^&*(),.?":{}|<>]/,
     message: "Must contain at least one special character",
   },
 };

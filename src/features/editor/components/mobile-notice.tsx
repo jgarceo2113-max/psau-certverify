@@ -1,4 +1,5 @@
-import { Brand, BRAND_CONFIG } from "@/components/shared/branding";
+import Link from "next/link";
+import { BRAND_CONFIG, Brand } from "@/components/shared/branding";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -7,7 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import Link from "next/link";
 
 const MobileNotice = () => {
   return (

@@ -6,7 +6,7 @@ import {
   SquareIcon,
   TriangleIcon,
 } from "lucide-react";
-import { ShapeConfig, ShapeType } from "../types/objects";
+import type { ShapeConfig, ShapeType } from "../types/objects";
 
 export const OBJECT_SIZE = 80;
 export const OBJECT_STROKE = 3;

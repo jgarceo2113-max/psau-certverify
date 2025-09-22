@@ -1,11 +1,11 @@
 "use client";
 
-import { logOut } from "@/actions";
-import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
-import { useToastStore } from "@/stores/toast-store";
 import { LogOutIcon } from "lucide-react";
 import { useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { logOut } from "@/actions";
+import { DropdownMenuItem } from "@/components/ui/dropdown-menu";
+import { useToastStore } from "@/stores/toast-store";
 
 const LogoutButton = () => {
   const { start, stop, error } = useToastStore(
@@ -26,8 +26,10 @@ const LogoutButton = () => {
       } else {
         stop("Logged out successfully");
       }
-    } catch (err) {
-      error("Unexpected error occurred");
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error ? err.message : "Unexpected error occurred";
+      error(message);
     }
   }, [start, stop, error]);
 

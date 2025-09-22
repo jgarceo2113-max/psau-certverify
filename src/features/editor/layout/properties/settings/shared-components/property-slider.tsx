@@ -1,7 +1,7 @@
+import { memo, useCallback } from "react";
 import { Slider } from "@/components/ui/slider";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import { useUpdateProperty } from "@/features/editor/utils";
-import { memo, useCallback } from "react";
 
 interface PropertySliderProps {
   id: string;

@@ -1,11 +1,11 @@
 "use server";
 
-import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
-import { Settings } from "@/features/settings/types";
-import { createSessionClient } from "@/lib/server/appwrite";
-import { ID, Models, Permission, Role } from "node-appwrite";
+import { ID, type Models, Permission, Role } from "node-appwrite";
 import { InputFile } from "node-appwrite/file";
 import sharp from "sharp";
+import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
+import type { Settings } from "@/features/settings/types";
+import { createSessionClient } from "@/lib/server/appwrite";
 
 type User = Models.User<Models.Preferences>;
 
@@ -45,6 +45,8 @@ function generateSecureFilename(file: File): string {
 export async function getUserSettings(user: User) {
   try {
     const { account } = await createSessionClient();
+
+    // biome-ignore lint/suspicious/noExplicitAny: user.prefs can contain mixed types from external API
     const userPrefs = user.prefs as Record<string, any>;
     const sessionRes = await account.listSessions();
     const { sessions } = sessionRes;
@@ -79,6 +81,7 @@ export async function getUserSettings(user: User) {
   }
 }
 
+// biome-ignore lint/suspicious/noExplicitAny: function accepts mixed types for user preferences
 export async function updatePrefs(data: Record<string, any>) {
   try {
     const { account } = await createSessionClient();
@@ -86,8 +89,13 @@ export async function updatePrefs(data: Record<string, any>) {
 
     await account.updatePrefs({ ...prefs, ...data });
     return { ok: true };
-  } catch (err) {
-    throw err;
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error
+        ? err.message
+        : "Failed to update preference settings. Please try again";
+
+    return { ok: false, error: message };
   }
 }
 export async function updateProfilePhoto(file: File, user: User) {

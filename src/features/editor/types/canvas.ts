@@ -1,4 +1,4 @@
-import {
+import type {
   BasicTransformEvent,
   Canvas,
   FabricObject,

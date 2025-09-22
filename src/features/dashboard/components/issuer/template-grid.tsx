@@ -1,8 +1,8 @@
-import { Button } from "@/components/ui/button";
 import { BugIcon, Loader2Icon, PackageOpenIcon } from "lucide-react";
 import { memo, useCallback, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { PropertiesDialog } from "../../dialog";
-import { TemplateActions, TemplateData, TemplateId } from "../../types";
+import type { TemplateActions, TemplateData, TemplateId } from "../../types";
 import { TemplateCard } from "./template-card";
 
 const TemplateLoadError = memo<{
@@ -50,7 +50,6 @@ const TemplateGrid = (
     null,
   );
   const [showProperties, setShowProperties] = useState(false);
-  const [showDelete, setShowDelete] = useState(false);
 
   const getSelectedTemplate = useCallback(
     (id: TemplateId) => {

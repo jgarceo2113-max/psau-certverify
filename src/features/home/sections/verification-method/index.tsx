@@ -1,8 +1,8 @@
 import { ShieldCheckIcon } from "lucide-react";
+import { SectionContainer } from "../../components";
 import { UploadMethod } from "./document-upload";
 import { SearchMethod } from "./manual-search";
 import { ScanMethod } from "./qr-scanner";
-import { SectionContainer } from "../../components";
 
 const Verification = () => {
   return (

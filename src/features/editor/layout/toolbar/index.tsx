@@ -1,5 +1,5 @@
-import { Separator } from "@/components/ui/separator";
 import { TypeIcon } from "lucide-react";
+import { Separator } from "@/components/ui/separator";
 import { Panel, ToolButton } from "../../components";
 import { useTools } from "../../hooks/use-tools";
 import { PlaceholderDropdown } from "./dropdown-placeholders";

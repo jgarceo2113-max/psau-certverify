@@ -1,10 +1,10 @@
+import type { ActiveSelection } from "fabric";
+import { GroupIcon, UngroupIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import { isActiveSelection } from "@/features/editor/types";
 import { groupObjects, ungroupObjects } from "@/features/editor/utils";
-import { ActiveSelection } from "fabric";
-import { GroupIcon, UngroupIcon } from "lucide-react";
 
 const GroupSettings = () => {
   const showGroupSettings = useCanvasStore((s) => {

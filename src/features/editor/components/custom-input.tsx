@@ -1,7 +1,7 @@
 "use client";
 
-import { Input } from "@/components/ui/input";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { Input } from "@/components/ui/input";
 
 interface InputProps
   extends Omit<React.ComponentProps<typeof Input>, "onChange" | "type"> {
@@ -36,7 +36,7 @@ const CustomInput = memo<InputProps>((props) => {
         onValueChange?.(v);
       } else {
         let num = parseFloat(v);
-        if (isNaN(num)) {
+        if (Number.isNaN(num)) {
           setDisplayValue(value ?? "");
         } else {
           if (!allowNegative && num < 0) num = 0;

@@ -1,5 +1,15 @@
 "use client";
 
+import {
+  flexRender,
+  getCoreRowModel,
+  getPaginationRowModel,
+  type Row,
+  useReactTable,
+} from "@tanstack/react-table";
+import { ChevronLeftIcon, ChevronRightIcon, Trash2Icon } from "lucide-react";
+import type React from "react";
+import { memo, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -9,16 +19,7 @@ import {
   TableHeader,
   TableRow as TTableRow,
 } from "@/components/ui/table";
-import {
-  flexRender,
-  getCoreRowModel,
-  getPaginationRowModel,
-  Row,
-  useReactTable,
-} from "@tanstack/react-table";
-import { ChevronLeftIcon, ChevronRightIcon, Trash2Icon } from "lucide-react";
-import React, { memo, useCallback, useMemo } from "react";
-import { DataRow, useData } from "../../contexts";
+import { type DataRow, useData } from "../../contexts";
 import { useAppActions, useTableColumns } from "../../hooks";
 import { CardWrapper } from "../layout/card-wrapper";
 

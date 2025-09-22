@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+import type React from "react";
 import {
   Card,
   CardContent,
@@ -5,8 +7,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import type { LucideIcon } from "lucide-react";
-import React from "react";
 
 interface VerificationCardProps {
   icon: LucideIcon;

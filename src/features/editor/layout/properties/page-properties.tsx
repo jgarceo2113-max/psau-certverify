@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/tooltip";
 import { STANDARD_DPI } from "@/features/dashboard/constans";
 import { debounce } from "@/lib/utils";
-import { Canvas } from "fabric";
+import type { Canvas } from "fabric";
 import { InfoIcon } from "lucide-react";
 import { memo, useCallback } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -55,26 +55,24 @@ const TemplateMeta = memo(() => {
               <InfoIcon className="text-muted-foreground size-3" />
             </TooltipTrigger>
             <TooltipContent side="left">
-              <>
-                <p>
-                  Width:{" "}
-                  <span>
-                    {Math.round(
-                      (size?.w ?? 0 / STANDARD_DPI + Number.EPSILON) * 100,
-                    ) / 100}
-                    "
-                  </span>
-                </p>
-                <p>
-                  Height:{" "}
-                  <span>
-                    {Math.round(
-                      (size?.h ?? 0 / STANDARD_DPI + Number.EPSILON) * 100,
-                    ) / 100}
-                    "
-                  </span>
-                </p>
-              </>
+              <p>
+                Width:{" "}
+                <span>
+                  {Math.round(
+                    (size?.w ?? 0 / STANDARD_DPI + Number.EPSILON) * 100,
+                  ) / 100}
+                  "
+                </span>
+              </p>
+              <p>
+                Height:{" "}
+                <span>
+                  {Math.round(
+                    (size?.h ?? 0 / STANDARD_DPI + Number.EPSILON) * 100,
+                  ) / 100}
+                  "
+                </span>
+              </p>
             </TooltipContent>
           </Tooltip>
           <Input

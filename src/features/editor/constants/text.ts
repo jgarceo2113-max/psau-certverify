@@ -8,7 +8,7 @@ import {
   StrikethroughIcon,
   UnderlineIcon,
 } from "lucide-react";
-import { AlignmentOption, StyleOption } from "../types/objects";
+import type { AlignmentOption, StyleOption } from "../types/objects";
 
 export const DEFAULT_FONT_SIZE = 12;
 export const DEFAULT_FONT_COLOR = "#0f0f0f";

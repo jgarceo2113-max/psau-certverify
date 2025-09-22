@@ -1,4 +1,4 @@
-import { FabricObject, Line, type Canvas } from "fabric";
+import { type Canvas, type FabricObject, Line } from "fabric";
 import {
   SNAP_DISTANCE,
   SNAP_LINE_COLOR,
@@ -6,7 +6,7 @@ import {
   SNAP_LINE_OFFSET,
   SNAP_LINE_WIDTH,
 } from "../constants/snapping";
-import { FabricTransformEvent, SnapContext, SnapLine } from "../types";
+import type { FabricTransformEvent, SnapContext, SnapLine } from "../types";
 
 /**
  * Creates a snap line for visual alignment assistance in the editor.

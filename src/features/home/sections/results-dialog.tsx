@@ -1,5 +1,7 @@
 "use client";
 
+import { CircleCheckIcon, CircleXIcon } from "lucide-react";
+import { useShallow } from "zustand/react/shallow";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -10,10 +12,8 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { formatToReadableTimestamp } from "@/lib/utils";
-import { CircleCheckIcon, CircleXIcon } from "lucide-react";
-import { useShallow } from "zustand/react/shallow";
 import { useVerifyStore } from "./verification-method/store/verifyStore";
-import { CertificateData } from "./verification-method/types/types";
+import type { CertificateData } from "./verification-method/types/types";
 
 const ValidDialog = ({
   data,

@@ -17,7 +17,6 @@ const SaveStatusBadge = () => {
           Saving
         </Badge>
       );
-    case "unsaved":
     default:
       return (
         <Badge className="max-w-15 min-w-15" variant="outline">

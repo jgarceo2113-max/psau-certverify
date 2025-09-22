@@ -1,7 +1,7 @@
-import { verifyCertificateId } from "@/actions";
 import jsQR from "jsqr";
 import { useCallback } from "react";
-import { CertificateData } from "../types/types";
+import { verifyCertificateId } from "@/actions";
+import type { CertificateData } from "../types/types";
 
 /** Maximum dimension for image processing to maintain performance */
 const MAX_IMAGE_DIMENSION = 2048;
@@ -233,9 +233,16 @@ export const useValidate = (props: FunctionProperties): UseValidate => {
           throw new Error("Invalid Certificate ID: ID too short");
         }
 
-        const result = await verifyCertificateId(id);
+        const result = await verifyCertificateId(trimmedId);
 
-        onDataChange(result);
+        if (!result.ok) {
+          // This now properly handles server action errors
+          throw new Error(result.error);
+        }
+
+        if (result.data) {
+          onDataChange(result.data);
+        }
         stopProcessing("Validation Complete");
       } catch (error) {
         const errorMessage =

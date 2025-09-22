@@ -1,5 +1,11 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
+import { useCallback, useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { useShallow } from "zustand/react/shallow";
 import { getLoggedInUser, loginWithEmail } from "@/actions";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { PasswordInput } from "@/components/shared/password-input";
@@ -16,12 +22,6 @@ import { Input } from "@/components/ui/input";
 import { useUser } from "@/contexts";
 import { cn } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
-import { useCallback, useState } from "react";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-import { useShallow } from "zustand/react/shallow";
 
 export const loginSchema = z.object({
   email: z
@@ -35,11 +35,10 @@ export type LoginFormData = z.infer<typeof loginSchema>;
 
 const LoginForm = () => {
   const [loading, setLoading] = useState(false);
-  const { start, stop, info, error } = useToastStore(
+  const { start, stop, error } = useToastStore(
     useShallow((s) => ({
       start: s.start,
       stop: s.stopSuccess,
-      info: s.stopInfo,
       error: s.stopError,
     })),
   );
@@ -61,19 +60,25 @@ const LoginForm = () => {
       setLoading(true);
       start("Logging in...");
 
-      const res = await loginWithEmail(data);
+      try {
+        const res = await loginWithEmail(data);
 
-      if (res.ok) {
-        const user = await getLoggedInUser();
-        setUser(user);
-        stop("Login successfully");
-        router.push("/app/dashboard");
-      } else {
-        error(res.error || "Login failed");
+        if (res.ok) {
+          const user = await getLoggedInUser();
+          setUser(user);
+          stop("Login successfully");
+          router.push("/app/dashboard");
+        } else {
+          throw new Error(res.error || "Login failed");
+        }
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error ? err.message : "Unexpected error ocurred";
+        error(message);
+      } finally {
+        setLoading(false);
+        form.reset();
       }
-
-      setLoading(false);
-      form.reset();
     },
     [form, router, setUser, start, stop, error],
   );

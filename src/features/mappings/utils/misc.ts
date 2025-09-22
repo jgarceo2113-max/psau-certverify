@@ -1,6 +1,6 @@
-import { applyDefaults } from "@/features/editor/utils";
 import { Canvas } from "fabric";
-import { DataRow, InputMode, PlaceholderMapping } from "../contexts";
+import { applyDefaults } from "@/features/editor/utils";
+import type { DataRow, InputMode, PlaceholderMapping } from "../contexts";
 
 export const getPreviewValue = (
   inputMode: InputMode,

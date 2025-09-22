@@ -1,5 +1,5 @@
-import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { LockIcon, Settings2Icon, UserIcon } from "lucide-react";
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import {
   AccountSettings,
   AppPreferences,

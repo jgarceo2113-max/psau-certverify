@@ -1,4 +1,4 @@
-import { Canvas, Point, Rect } from "fabric";
+import { type Canvas, Point, type Rect } from "fabric";
 
 /**
  * Absolutely centers the artboard in the canvas and applies a given zoom level.

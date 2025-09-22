@@ -1,6 +1,6 @@
 import Papa from "papaparse";
 import * as XLSX from "xlsx";
-import { DataRow } from "../contexts";
+import type { DataRow } from "../contexts";
 
 export async function parseFile(file: File): Promise<DataRow[]> {
   const fileExtension = file.name.split(".").pop()?.toLowerCase();

@@ -1,8 +1,8 @@
 import {
-  useData,
   type DataRow,
   type InputMode,
   type PlaceholderMapping,
+  useData,
 } from "../contexts";
 
 export function useAppActions() {

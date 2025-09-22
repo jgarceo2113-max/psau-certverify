@@ -1,6 +1,6 @@
-import { createAdminClient } from "@/lib/server/appwrite";
 import { unstable_cache } from "next/cache";
 import { NextResponse } from "next/server";
+import { createAdminClient } from "@/lib/server/appwrite";
 
 const getCoverPreview = unstable_cache(
   async (bucketId: string, fileId: string) => {
@@ -23,7 +23,11 @@ export async function GET(req: Request) {
     return new NextResponse("Cover ID required", { status: 400 });
   }
 
-  const bucketId = process.env.APPWRITE_STORAGE_COVER!;
+  const bucketId = process.env.APPWRITE_STORAGE_COVER;
+  if (!bucketId) {
+    throw new Error("APPWRITE_STORAGE_COVER is not defined");
+  }
+
   try {
     const base64 = await getCoverPreview(bucketId, fileId);
     const buffer = Buffer.from(base64, "base64");

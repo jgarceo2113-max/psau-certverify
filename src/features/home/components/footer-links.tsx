@@ -1,4 +1,4 @@
-import { NavigationLinks } from "../constants";
+import type { NavigationLinks } from "../constants";
 
 interface FooterLinksProps {
   title: string;

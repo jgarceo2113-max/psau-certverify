@@ -1,7 +1,7 @@
+import type { ActiveSelection } from "fabric";
 import { Badge } from "@/components/ui/badge";
-import { ActiveSelection } from "fabric";
 import { useCanvasStore } from "../stores/canvas-store";
-import { isActiveSelection, Placeholder } from "../types";
+import { isActiveSelection, type Placeholder } from "../types";
 
 const ObjectTypeBadge = () => {
   const activeLabel = useCanvasStore((s) => {

@@ -1,5 +1,5 @@
+import { create } from "zustand";
 import {
-  getUserSettings,
   logoutSession,
   updateAccounInfo,
   updateAccountEmail,
@@ -7,10 +7,8 @@ import {
   updatePrefs,
   updateProfilePhoto,
 } from "@/actions/settings";
-import { useUser } from "@/contexts";
 import { useToastStore } from "@/stores/toast-store";
-import { create } from "zustand";
-import { Settings, SettingsState } from "../types";
+import type { Settings, SettingsState } from "../types";
 
 export const DefaultSettingsValue: Settings = {
   preferences: {
@@ -30,29 +28,13 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   ...DefaultSettingsValue,
   isLoading: false,
 
-  updateSettings: async (user) => {
-    set({ isLoading: true });
-    try {
-      const res = await getUserSettings(user);
-      if (res.ok) {
-        set({ ...res.settings });
-      }
-
-      throw new Error("Failed to fetch settings");
-    } catch (err) {
-      throw err;
-    } finally {
-      set({ isLoading: false });
-    }
-  },
-
   updatePreferences: async (data) => {
     set({ isLoading: true });
     const { start, stopError, stopSuccess } = useToastStore.getState();
     try {
       start("Updating Preferences");
       const res = await updatePrefs(data);
-      if (res.ok) {
+      if (res?.ok) {
         stopSuccess("Settings Updated");
         set((s) => ({
           preferences: {
@@ -61,12 +43,17 @@ export const useSettingsStore = create<SettingsState>((set) => ({
           },
         }));
         return;
+      } else {
+        throw new Error(
+          res.error ?? "Failed to update preference settings. Please try again",
+        );
       }
-
-      throw new Error("Failed to update preference settings. Please try again");
-    } catch (err: any) {
-      console.error(err);
-      stopError(err.message || "Something went wrong. Please try again.");
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
+      stopError(message);
     } finally {
       set({ isLoading: false });
     }
@@ -102,9 +89,13 @@ export const useSettingsStore = create<SettingsState>((set) => ({
         default:
           throw new Error(`Unsupported update type: ${type}`);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
       console.error(err);
-      stopError(err.message || "Something went wrong. Please try again.");
+      stopError(message);
     } finally {
       set({ isLoading: false });
     }
@@ -113,7 +104,6 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   updateAccount: async (data, user, type) => {
     set({ isLoading: true });
     const { start, stopError, stopSuccess } = useToastStore.getState();
-    const {} = useUser;
 
     try {
       switch (type) {
@@ -178,9 +168,13 @@ export const useSettingsStore = create<SettingsState>((set) => ({
         default:
           throw new Error(`Unsupported update type: ${type}`);
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message =
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again.";
       console.error(err);
-      stopError(err.message || "Something went wrong. Please try again.");
+      stopError(message);
     } finally {
       set({ isLoading: false });
     }

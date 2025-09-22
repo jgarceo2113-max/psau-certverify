@@ -1,6 +1,6 @@
 "use client";
 
-import { ExternalToast, toast } from "sonner";
+import { type ExternalToast, toast } from "sonner";
 import { create } from "zustand";
 import { subscribeWithSelector } from "zustand/middleware";
 

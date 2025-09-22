@@ -1,10 +1,10 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { SaveIcon } from "lucide-react";
 import { memo } from "react";
-import { Control, FieldValues, useFormState } from "react-hook-form";
+import { type Control, type FieldValues, useFormState } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface SaveButtonProps<T extends FieldValues>
   extends Omit<React.ComponentProps<typeof Button>, "children"> {

@@ -1,8 +1,5 @@
 "use client";
 
-import { getDashboardStats } from "@/actions";
-import { Skeleton } from "@/components/ui/skeleton";
-import { useUser } from "@/contexts";
 import {
   BadgeCheckIcon,
   ClockFadingIcon,
@@ -10,7 +7,10 @@ import {
   SquareActivityIcon,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { WidgetCardProps } from "../../types";
+import { getDashboardStats } from "@/actions";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useUser } from "@/contexts";
+import type { WidgetCardProps } from "../../types";
 import { WidgetCard } from "../shared";
 
 const SkeletonContent = () => (
@@ -107,7 +107,7 @@ const IssuerWidgets = () => {
           renderStatus({ ...data, description: "Last Update" }, loading),
       },
     ],
-    [initialData, renderData, renderStatus],
+    [initialData, renderData, renderStatus, user],
   );
 
   return (

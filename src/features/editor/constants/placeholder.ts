@@ -1,5 +1,5 @@
-import { RectProps, TextProps, TOptions } from "fabric";
-import { PlaceholderVariant } from "../types";
+import type { RectProps, TextProps, TOptions } from "fabric";
+import type { PlaceholderVariant } from "../types";
 import { OBJECT_SIZE } from "./shapes";
 import {
   DEFAULT_FONT_COLOR,

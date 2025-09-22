@@ -56,7 +56,7 @@ export const passwordSchema = z
       .min(8, { error: "Password must be at least 8 characters" })
       .max(128, { error: "Password must not exceed 128 characters" })
       .regex(
-        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?\":{}|<>]).{8,}$/,
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/,
         "Password must contain at least one lowercase letter, uppercase letter, number, and special character",
       ),
     confirmPassword: z

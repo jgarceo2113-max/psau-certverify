@@ -1,13 +1,13 @@
+import type { ActiveSelection } from "fabric";
+import {
+  AlignHorizontalDistributeCenterIcon,
+  AlignVerticalDistributeCenterIcon,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import { isActiveSelection } from "@/features/editor/types";
 import { onDistributeObjects } from "@/features/editor/utils";
-import { ActiveSelection } from "fabric";
-import {
-  AlignHorizontalDistributeCenterIcon,
-  AlignVerticalDistributeCenterIcon,
-} from "lucide-react";
 
 const DistributeSettings = () => {
   const showDistributeSettings = useCanvasStore((s) => {

@@ -1,3 +1,10 @@
+import { memo, useCallback } from "react";
+import type {
+  Control,
+  ControllerRenderProps,
+  FieldPath,
+  FieldValues,
+} from "react-hook-form";
 import {
   FormControl,
   FormDescription,
@@ -6,13 +13,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { memo, useCallback } from "react";
-import {
-  Control,
-  ControllerRenderProps,
-  FieldPath,
-  FieldValues,
-} from "react-hook-form";
 
 interface FormInputProps<T extends FieldValues> {
   control: Control<T>;

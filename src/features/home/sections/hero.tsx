@@ -1,5 +1,5 @@
-import { Button } from "@/components/ui/button";
 import { ArrowRightIcon, MouseIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const Hero = () => {
   return (

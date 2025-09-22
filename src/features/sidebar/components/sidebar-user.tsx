@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronsUpDownIcon } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -16,7 +17,6 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUser } from "@/contexts";
 import { getInitials } from "@/lib/utils";
-import { ChevronsUpDownIcon } from "lucide-react";
 import { LogoutButton } from "./logout-button";
 import { UnverifiedAlert } from "./unverified-alert";
 

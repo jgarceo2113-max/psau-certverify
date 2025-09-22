@@ -1,19 +1,22 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { MoonIcon, SunIcon, SunMoonIcon, TypeIcon } from "lucide-react";
+import { memo } from "react";
+import { useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
 import { Form, FormControl, FormItem, FormLabel } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { MoonIcon, SunIcon, SunMoonIcon, TypeIcon } from "lucide-react";
-import { memo } from "react";
-import { useForm } from "react-hook-form";
-import { useShallow } from "zustand/react/shallow";
 import { fontFamilies } from "../../constants";
 import { useUpdateSettings } from "../../hooks";
-import { DisplayPreferences, displayPreferencesSchema } from "../../schema";
+import {
+  type DisplayPreferences,
+  displayPreferencesSchema,
+} from "../../schema";
 import { useSettingsStore } from "../../stores/use-settings-store";
 import { CardWrapper } from "../ui/card-wrapper";
 import { FormField } from "../ui/form-field";

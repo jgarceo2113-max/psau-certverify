@@ -18,7 +18,7 @@ export default function RootLayout({
             crossOrigin="anonymous"
           />
         )}
-        <>{children}</>
+        {children}
       </body>
     </html>
   );

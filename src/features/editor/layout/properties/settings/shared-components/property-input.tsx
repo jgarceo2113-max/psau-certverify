@@ -1,7 +1,7 @@
+import { type JSX, memo, useCallback } from "react";
 import { Input } from "@/features/editor/components";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import { useUpdateProperty } from "@/features/editor/utils";
-import { JSX, memo, useCallback } from "react";
 
 interface PropertyInputProps<T = number> {
   id: string;

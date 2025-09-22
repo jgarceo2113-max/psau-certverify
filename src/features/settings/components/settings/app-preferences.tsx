@@ -1,15 +1,15 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { type FieldPath, useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
 import { Form } from "@/components/ui/form";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { FieldPath, useForm } from "react-hook-form";
-import { useShallow } from "zustand/react/shallow";
 import { useUpdateSettings } from "../../hooks";
-import { AppPreferences, appPreferencesSchema } from "../../schema";
+import { type AppPreferences, appPreferencesSchema } from "../../schema";
 import { useSettingsStore } from "../../stores/use-settings-store";
-import { Settings } from "../../types";
+import type { Settings } from "../../types";
 import { CardWrapper } from "../ui/card-wrapper";
 import { FormField } from "../ui/form-field";
 import { SaveButton } from "../ui/save-button";

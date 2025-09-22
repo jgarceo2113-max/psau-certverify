@@ -1,5 +1,7 @@
 "use client";
 
+import { FileSpreadsheet, PenLineIcon } from "lucide-react";
+import { useCallback, useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,9 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { FileSpreadsheet, PenLineIcon } from "lucide-react";
-import { useCallback, useState } from "react";
-import { InputMode, useData } from "../../contexts";
+import { type InputMode, useData } from "../../contexts";
 import { useAppActions } from "../../hooks";
 import { CardWrapper, FileUpload, ManualInput } from "../layout/";
 

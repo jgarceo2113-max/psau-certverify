@@ -1,6 +1,5 @@
 "use client";
 
-import { cn, formatFileSize } from "@/lib/utils";
 import {
   FileSpreadsheetIcon,
   Loader2Icon,
@@ -15,11 +14,12 @@ import React, {
   useState,
 } from "react";
 import {
-  FileRejection,
-  DropzoneOptions as ReactDropzoneProps,
+  type FileRejection,
+  type DropzoneOptions as ReactDropzoneProps,
   useDropzone,
 } from "react-dropzone";
 import { toast } from "sonner";
+import { cn, formatFileSize } from "@/lib/utils";
 
 type DropzoneOptions = Omit<
   ReactDropzoneProps,
@@ -59,7 +59,7 @@ const UploadedBlock = React.memo(
     );
 
     return (
-      <div className={uploadedClassName} onClick={onClick}>
+      <button type="button" className={uploadedClassName} onClick={onClick}>
         <div className="bg-muted/50 absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100">
           <div className="flex size-full items-center justify-center">
             <Trash2Icon className="text-destructive size-10" />
@@ -76,7 +76,7 @@ const UploadedBlock = React.memo(
             {files.length === 1 ? formatFileSize(files[0].size) : "-"}
           </p>
         </div>
-      </div>
+      </button>
     );
   },
 );

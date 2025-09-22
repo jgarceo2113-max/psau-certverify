@@ -1,3 +1,15 @@
+import { Dialog } from "@radix-ui/react-dialog";
+import {
+  Clock3Icon,
+  Clock8Icon,
+  FileIcon,
+  FileTextIcon,
+  IdCardIcon,
+  type LucideIcon,
+  RatioIcon,
+  TagIcon,
+} from "lucide-react";
+import { memo, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DialogClose,
@@ -13,20 +25,8 @@ import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
 } from "@/lib/utils";
-import { Dialog } from "@radix-ui/react-dialog";
-import {
-  Clock3Icon,
-  Clock8Icon,
-  FileIcon,
-  FileTextIcon,
-  IdCardIcon,
-  type LucideIcon,
-  RatioIcon,
-  TagIcon,
-} from "lucide-react";
-import { memo, useCallback, useMemo } from "react";
 import { Tags } from "../../components/shared";
-import { TemplateData, TemplateId } from "../../types";
+import type { TemplateData, TemplateId } from "../../types";
 
 const PropertyRow = memo<{
   icon: LucideIcon;
@@ -87,7 +87,7 @@ const PropertiesDialog = memo<
         relative: formatToRelativeTimestamp(template.meta.date_modified),
       },
     };
-  }, [template?.meta.date_created, template?.meta.date_modified]);
+  }, [template?.meta.date_created, template?.meta.date_modified, template]);
 
   if (!template) return null;
 

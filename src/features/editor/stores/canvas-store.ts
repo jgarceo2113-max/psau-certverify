@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import { CanvasState } from "../types";
+import type { CanvasState } from "../types";
 
 export const useCanvasStore = create<CanvasState>((set, get) => ({
   canvas: null,

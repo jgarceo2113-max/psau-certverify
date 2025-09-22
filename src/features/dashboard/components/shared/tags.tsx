@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from "uuid";
 import { Badge } from "@/components/ui/badge";
 
 const Tags = ({ tags, maxTag = 3 }: { tags: string[]; maxTag?: number }) => {
@@ -6,9 +7,9 @@ const Tags = ({ tags, maxTag = 3 }: { tags: string[]; maxTag?: number }) => {
 
   return (
     <div className="flex flex-wrap gap-2">
-      {visibleTags.map((tag, index) => (
+      {visibleTags.map((tag) => (
         <Badge
-          key={`${tag}-${index}`}
+          key={`${tag}-${uuidv4()}`}
           variant="secondary"
           className="block max-w-[100px] truncate"
         >

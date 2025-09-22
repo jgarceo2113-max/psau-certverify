@@ -1,11 +1,11 @@
 "use client";
 
+import { useCallback, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { sendVerificationEmail } from "@/actions";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useToastStore } from "@/stores/toast-store";
-import { useCallback, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 
 const UnverifiedAlert = ({ status }: { status: boolean }) => {
   const [sending, setSending] = useState(false);
@@ -22,9 +22,12 @@ const UnverifiedAlert = ({ status }: { status: boolean }) => {
     setSending(true);
     try {
       start("Sending email");
-
-      await sendVerificationEmail();
-      success("Resent email succesfully");
+      const result = await sendVerificationEmail();
+      if (result && !result.ok) {
+        error(result.error);
+      } else {
+        success("Resent email succesfully");
+      }
     } catch (err) {
       console.error(err);
       error("Failed to send verification email. Please try again.");

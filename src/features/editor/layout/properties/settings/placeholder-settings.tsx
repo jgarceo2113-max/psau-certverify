@@ -1,3 +1,5 @@
+import { InfoIcon } from "lucide-react";
+import { memo } from "react";
 import { Label } from "@/components/ui/label";
 import {
   Tooltip,
@@ -5,9 +7,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
-import { isCustomPlaceholder, Placeholder } from "@/features/editor/types";
-import { InfoIcon } from "lucide-react";
-import { memo } from "react";
+import { isCustomPlaceholder, type Placeholder } from "@/features/editor/types";
 import { PropertyInput } from "./shared-components";
 
 const NameInput = memo(() => {

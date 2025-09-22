@@ -1,14 +1,15 @@
 import { useUser } from "@/contexts";
 import { useSettingsStore } from "@/features/settings/stores";
 import { useToastStore } from "@/stores/toast-store";
-import { Canvas, Line, Rect } from "fabric";
+import { Canvas, type Line, type Rect } from "fabric";
 import { notFound } from "next/navigation";
-import React, { useEffect, useRef } from "react";
+import type React from "react";
+import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 import { useCanvasStore } from "../stores/canvas-store";
 import { useTemplateStore } from "../stores/template-store";
-import { Artboard, SnapContext } from "../types";
+import type { Artboard, SnapContext } from "../types";
 import {
   applyDefaults,
   attachCanvasEvents,
@@ -156,7 +157,7 @@ export const useCanvas = (): UseCanvas => {
       canvasInstanceRef.current?.dispose();
       canvasInstanceRef.current = null;
     };
-  }, [size, name, jsonId]);
+  }, [size, name, stopError, setupCanvas]);
 
   useEffect(() => {
     const canvas = canvasInstanceRef.current;

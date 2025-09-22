@@ -1,12 +1,12 @@
+import type { Models } from "appwrite";
+import { ActiveSelection, type Canvas, Group } from "fabric";
+import { toast } from "sonner";
 import { saveTemplate } from "@/actions";
 import { base64ToBlob } from "@/lib/utils";
-import { Models } from "appwrite";
-import { ActiveSelection, Canvas, Group } from "fabric";
-import { toast } from "sonner";
-import { ObjectPosition } from "../constants/object-alignment";
+import type { ObjectPosition } from "../constants/object-alignment";
 import { useCanvasStore } from "../stores/canvas-store";
 import { useTemplateStore } from "../stores/template-store";
-import { SnapContext } from "../types";
+import type { SnapContext } from "../types";
 import { getArtboardSnapshot } from "./artboard";
 import { relativePanToKeepCenter } from "./viewport";
 

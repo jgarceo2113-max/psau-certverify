@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { Brand } from "@/components/shared/branding";
 import { Button } from "@/components/ui/button";
-import Link from "next/link";
 import { NavLinks } from "../constants/navigation-data";
 import { MobileNavigation } from "./mobile-navigation";
 

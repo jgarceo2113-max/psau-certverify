@@ -1,3 +1,13 @@
+import {
+  ClockIcon,
+  EditIcon,
+  EyeIcon,
+  MoreHorizontalIcon,
+  PlayIcon,
+  Trash2Icon,
+} from "lucide-react";
+import Image from "next/image";
+import { memo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -14,17 +24,7 @@ import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
 } from "@/lib/utils";
-import {
-  ClockIcon,
-  EditIcon,
-  EyeIcon,
-  MoreHorizontalIcon,
-  PlayIcon,
-  Trash2Icon,
-} from "lucide-react";
-import Image from "next/image";
-import { memo, useCallback } from "react";
-import { TemplateActions, TemplateData } from "../../types";
+import type { TemplateActions, TemplateData } from "../../types";
 import { Tags as TemplateTags } from "../shared";
 
 const TemplateImage = memo<{ src: string; alt: string }>(({ src, alt }) => (
@@ -72,10 +72,7 @@ const TemplateDropdownMenu = memo<{
 }>(({ onUseTemplate, onEditTemplate, onViewProperties, onDeleteTemplate }) => (
   <DropdownMenu>
     <DropdownMenuTrigger asChild>
-      {/* <Button variant='ghost' size='sm' className='!size-8'>
-        <MoreHorizontalIcon className='size-4' />
-      </Button> */}
-      <button>
+      <button type="button">
         <MoreHorizontalIcon className="size-4" />
       </button>
     </DropdownMenuTrigger>

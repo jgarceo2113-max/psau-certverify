@@ -12,7 +12,11 @@ export async function getHealth() {
       timestamp: new Date(),
       ping: result.ping,
     };
-  } catch (err) {
-    throw err;
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error
+        ? err.message
+        : "Failed to fetch system health and status";
+    throw new Error(message);
   }
 }

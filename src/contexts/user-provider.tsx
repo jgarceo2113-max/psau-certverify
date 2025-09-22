@@ -1,8 +1,8 @@
 "use client";
 
-import { getLoggedInUser } from "@/actions";
 import type { Models } from "appwrite";
 import { createContext, useContext, useState } from "react";
+import { getLoggedInUser } from "@/actions";
 
 type User = Models.User<Models.Preferences> | null;
 

@@ -1,3 +1,6 @@
+import type { FabricText } from "fabric";
+import { memo, useCallback } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -7,6 +10,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { ColorInput } from "@/features/editor/components";
 import { fontFamilies } from "@/features/editor/constants/fonts";
 import {
   ALIGNMENT_OPTIONS,
@@ -16,13 +20,8 @@ import {
   STYLE_OPTIONS,
 } from "@/features/editor/constants/text";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
-import { useUpdateProperty } from "@/features/editor/utils";
-
-import { ColorInput } from "@/features/editor/components";
 import { isPlaceholder, isText } from "@/features/editor/types";
-import { FabricText } from "fabric";
-import { memo, useCallback } from "react";
-import { useShallow } from "zustand/react/shallow";
+import { useUpdateProperty } from "@/features/editor/utils";
 import { PropertySlider } from "./shared-components";
 
 /* ---------------------------- Reusable Toggle Component --------------------------- */

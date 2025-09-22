@@ -1,5 +1,8 @@
 "use client";
 
+import { DialogDescription, DialogTitle } from "@radix-ui/react-dialog";
+import { AlertCircleIcon, Loader2Icon, RotateCcwIcon } from "lucide-react";
+import React from "react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,9 +11,6 @@ import {
   DialogFooter,
   DialogHeader,
 } from "@/components/ui/dialog";
-import { DialogDescription, DialogTitle } from "@radix-ui/react-dialog";
-import { AlertCircleIcon, Loader2Icon, RotateCcwIcon } from "lucide-react";
-import React from "react";
 import { useScanner } from "../hooks/use-scanner";
 import { useVerify } from "../hooks/use-verify";
 import { useVerifyStore } from "../store/verifyStore";

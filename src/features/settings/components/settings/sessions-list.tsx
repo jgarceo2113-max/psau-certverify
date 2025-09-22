@@ -1,12 +1,12 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
-import { Models } from "appwrite";
+import type { Models } from "appwrite";
 import { CircleOffIcon } from "lucide-react";
 import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
 import { useSettingsStore } from "../../stores";
 import { CardWrapper } from "../ui/card-wrapper";
 

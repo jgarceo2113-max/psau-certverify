@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
 import { QrCodeIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const BRAND_CONFIG = {
   name: "PSAU CertVerify",

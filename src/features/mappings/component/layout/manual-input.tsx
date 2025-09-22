@@ -1,11 +1,11 @@
 "use client";
 
+import { PlusIcon } from "lucide-react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PlusIcon } from "lucide-react";
-import { memo, useCallback, useMemo, useState } from "react";
-import { DataRow, useData } from "../../contexts";
+import { type DataRow, useData } from "../../contexts";
 import { useAppActions } from "../../hooks";
 
 // Move FormField outside component to maintain stable identity

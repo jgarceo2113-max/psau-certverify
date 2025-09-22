@@ -1,6 +1,6 @@
-import { Button } from "@/components/ui/button";
 import { ZoomInIcon, ZoomOutIcon } from "lucide-react";
 import { memo } from "react";
+import { Button } from "@/components/ui/button";
 import { Panel } from "../components";
 import { useZoomPan } from "../hooks/use-zoom-pan";
 

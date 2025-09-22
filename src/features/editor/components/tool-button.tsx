@@ -1,10 +1,10 @@
+import { memo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { memo } from "react";
 
 interface ToolButtonProps extends React.ComponentProps<typeof Button> {
   delay?: number;

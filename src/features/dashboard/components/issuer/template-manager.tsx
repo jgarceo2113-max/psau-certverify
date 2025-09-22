@@ -1,20 +1,20 @@
 "use client";
 
-import { deleteTemplateById, getAllTemplates } from "@/actions";
-import { Button } from "@/components/ui/button";
-import { useTemplateStore } from "@/features/editor/stores";
-import { useToastStore } from "@/stores/toast-store";
 import { PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
+import { deleteTemplateById, getAllTemplates } from "@/actions";
+import { Button } from "@/components/ui/button";
+import { useTemplateStore } from "@/features/editor/stores";
+import { useToastStore } from "@/stores/toast-store";
 import { PaperSizeMap } from "../../constans";
 import {
   CreateTemplateDialog,
   DeleteDialog,
-  TemplateFormType,
+  type TemplateFormType,
 } from "../../dialog";
-import { TemplateData, TemplateId } from "../../types";
+import type { TemplateData, TemplateId } from "../../types";
 import { TemplateGrid } from "./template-grid";
 
 export const Header = ({
@@ -71,13 +71,13 @@ const TemplateManager = () => {
       });
   }, []);
 
-  useEffect(() => fetchAllTemplates, []);
+  useEffect(() => fetchAllTemplates, [fetchAllTemplates]);
 
   const handleCreateTemplate = useCallback(
     (template: TemplateFormType) => {
       const { setName, setSize, setMeta, setId, setJsonId } =
         useTemplateStore.getState();
-      const { labelSize, ...size } = PaperSizeMap[template.paperSize];
+      const size = PaperSizeMap[template.paperSize];
 
       const isPortrait = template.isPortrait;
       const w = isPortrait ? size.width : size.height;
@@ -130,7 +130,7 @@ const TemplateManager = () => {
         start("Loading Template");
       }
     },
-    [data.templates],
+    [data.templates, router, start],
   );
   const handleDeleteTemplate = useCallback(
     (id: TemplateId) => {
@@ -162,7 +162,7 @@ const TemplateManager = () => {
       console.error(err);
       error("Delete failed!", "Something went wrong");
     }
-  }, [selectedTemplate, start, stop, error, setData]);
+  }, [selectedTemplate, start, stop, error]);
 
   return (
     <div className="space-y-4">

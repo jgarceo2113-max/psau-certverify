@@ -1,12 +1,12 @@
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { onLayerChange } from "@/features/editor/utils";
 import {
   ChevronDownIcon,
   ChevronsDownIcon,
   ChevronsUpIcon,
   ChevronUpIcon,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { onLayerChange } from "@/features/editor/utils";
 
 const LayerControls = () => {
   return (

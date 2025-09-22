@@ -1,4 +1,4 @@
-import { Models } from "appwrite";
+import type { Models } from "appwrite";
 
 type User = Models.User<Models.Preferences>;
 
@@ -38,7 +38,6 @@ interface PartialAccount {
 
 export interface SettingsAction {
   isLoading: boolean;
-  updateSettings: (u: User) => Promise<void>;
   updatePreferences: (data: Partial<Settings["preferences"]>) => Promise<void>;
   updateSecurity: (
     data: Partial<PartialSecurity>,

@@ -9,7 +9,7 @@ import {
   DEFAULT_TEXT_ALIGNMENT,
 } from "../constants/text";
 import { useCanvasStore } from "../stores/canvas-store";
-import { PlaceholderVariant, ShapeType } from "../types";
+import type { PlaceholderVariant, ShapeType } from "../types";
 import {
   addToArtboard,
   createPlaceholder,

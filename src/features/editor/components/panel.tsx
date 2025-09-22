@@ -3,8 +3,9 @@
 import { useSettingsStore } from "@/features/settings/stores";
 import { cn } from "@/lib/utils";
 import { GripHorizontalIcon } from "lucide-react";
-import { HTMLMotionProps, motion, useDragControls } from "motion/react";
-import React, { memo } from "react";
+import { type HTMLMotionProps, motion, useDragControls } from "motion/react";
+import type React from "react";
+import { memo } from "react";
 import { useDragConstraints } from "../context/drag-context";
 
 const Panel = memo<HTMLMotionProps<"div">>((props) => {
@@ -48,13 +49,12 @@ const Panel = memo<HTMLMotionProps<"div">>((props) => {
     >
       <div
         className={cn(
-          "drag-handle text-muted-foreground flex items-center justify-center rounded-t-lg",
+          "drag-handle text-muted-foreground flex items-center justify-center rounded-t-lg cursor-pointer",
           canDrag
             ? "bg-secondary/30 cursor-grab active:cursor-grabbing"
             : "bg-secondary/10 cursor-default",
         )}
         onPointerDown={handlePointerDown}
-        role="button"
         aria-label="Drag panel"
       >
         {canDrag && <GripHorizontalIcon className="size-3" />}

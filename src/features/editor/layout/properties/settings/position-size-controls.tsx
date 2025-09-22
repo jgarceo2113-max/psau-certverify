@@ -1,10 +1,10 @@
 "use client";
 
+import { memo } from "react";
 import { Label } from "@/components/ui/label";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import { isLine } from "@/features/editor/types";
 import { toArtboardCoord, toCanvasCoord } from "@/features/editor/utils";
-import { memo } from "react";
 import { PropertyInput, PropertySlider } from "./shared-components";
 
 /* ---------------------------- Specialized Components --------------------------- */

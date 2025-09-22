@@ -1,7 +1,7 @@
 import {
-  CameraDevice,
+  type CameraDevice,
   Html5Qrcode,
-  Html5QrcodeCameraScanConfig,
+  type Html5QrcodeCameraScanConfig,
   Html5QrcodeScannerState,
 } from "html5-qrcode";
 import { useCallback, useEffect, useRef, useState } from "react";

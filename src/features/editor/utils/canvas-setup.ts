@@ -1,7 +1,7 @@
+import { BaseFabricObject, type Canvas, InteractiveFabricObject } from "fabric";
 import { throttle } from "@/lib/utils";
-import { BaseFabricObject, Canvas, InteractiveFabricObject } from "fabric";
 import { useCanvasStore } from "../stores/canvas-store";
-import { FabricTransformEvent, SnapContext } from "../types";
+import type { FabricTransformEvent, SnapContext } from "../types";
 import { makeSnapshotHandler } from "./artboard";
 import { makeResizeHandler } from "./canvas";
 import { clearSnapLines, handleObjectMoving, snapToPosition } from "./snapping";

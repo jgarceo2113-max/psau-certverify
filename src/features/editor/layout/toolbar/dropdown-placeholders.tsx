@@ -1,19 +1,19 @@
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
   IdCardIcon,
   PencilLineIcon,
   QrCodeIcon,
   TypeOutline,
   User2Icon,
 } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { ToolButton } from "../../components";
-import { PlaceholderVariant } from "../../types";
+import type { PlaceholderVariant } from "../../types";
 
 const PlaceholderDropdown = ({
   onClick,

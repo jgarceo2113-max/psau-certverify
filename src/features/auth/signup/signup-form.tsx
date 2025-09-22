@@ -1,5 +1,9 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
 import { signupWithEmail } from "@/actions";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { PasswordInput } from "@/components/shared/password-input";
@@ -13,12 +17,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToastStore } from "@/stores/toast-store";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useState } from "react";
-import { useForm } from "react-hook-form";
-import { useShallow } from "zustand/react/shallow";
 import { PasswordRuleDisplay } from "./password-rules";
-import { SignupFormData, signupSchema } from "./signup-schema";
+import { type SignupFormData, signupSchema } from "./signup-schema";
 
 const SignupForm = () => {
   const [loading, setLoading] = useState(false);
@@ -48,12 +48,14 @@ const SignupForm = () => {
         const result = await signupWithEmail(data);
 
         if (result && !result.ok) {
-          error(result.error);
+          throw new Error(result.error);
         } else {
           stop("Account created successfully");
         }
-      } catch (err) {
-        error("Unexpected error occurred");
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error ? err.message : "Unexpected error occured";
+        error(message);
       } finally {
         setLoading(false);
         form.reset();

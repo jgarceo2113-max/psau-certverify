@@ -1,4 +1,4 @@
-import {
+import type {
   ActiveSelection,
   Ellipse,
   FabricObject,
@@ -9,7 +9,7 @@ import {
   Triangle,
 } from "fabric";
 import type { LucideIcon } from "lucide-react";
-import { ShapeItems } from "../constants/shapes";
+import type { ShapeItems } from "../constants/shapes";
 
 /* ------------------------------- Type Guards ------------------------------ */
 export const isActiveSelection = (

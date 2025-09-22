@@ -1,5 +1,5 @@
-import { cn } from "@/lib/utils";
 import { Loader2Icon, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { Button } from "../ui/button";
 
 const LoadingButton = (

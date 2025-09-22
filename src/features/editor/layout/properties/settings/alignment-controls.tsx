@@ -1,8 +1,9 @@
+import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import {
   OBJECT_ALIGNMENTS,
-  ObjectPosition,
+  type ObjectPosition,
 } from "@/features/editor/constants/object-alignment";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import { isActiveSelection } from "@/features/editor/types";
@@ -10,7 +11,6 @@ import {
   onAlignMultipleObject,
   onAlignSingleObject,
 } from "@/features/editor/utils";
-import { useMemo } from "react";
 
 const AlignmentControls = () => {
   const handleAlign = (position: ObjectPosition) => {

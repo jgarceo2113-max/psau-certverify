@@ -1,7 +1,8 @@
-import { cn } from "@/lib/utils";
 import { CheckIcon, XIcon } from "lucide-react";
-import { Control, useWatch } from "react-hook-form";
-import { PasswordRules, SignupFormData } from "./signup-schema";
+import { type Control, useWatch } from "react-hook-form";
+import { v4 as uuidv4 } from "uuid";
+import { cn } from "@/lib/utils";
+import { PasswordRules, type SignupFormData } from "./signup-schema";
 
 interface PasswordRuleDisplayProps {
   control: Control<SignupFormData>;
@@ -19,17 +20,16 @@ const PasswordRuleDisplay = ({ control }: PasswordRuleDisplayProps) => {
   }));
 
   return (
-    <div className="mt-2 space-y-1 text-xs" aria-label="Password requirements">
-      {rules.map((rule, index) => (
+    <div className="mt-2 space-y-1 text-xs">
+      {rules.map((rule) => (
         <div
-          key={index}
+          key={uuidv4()}
           className={cn(
             "flex items-center gap-2",
             rule.valid
               ? "text-green-800 dark:text-green-400"
               : "text-muted-foreground",
           )}
-          role="listitem"
         >
           <span aria-hidden="true">
             {rule.valid ? <CheckIcon size={16} /> : <XIcon size={16} />}

@@ -1,9 +1,10 @@
+import { memo, useCallback } from "react";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { ColorInput } from "@/features/editor/components";
 import { useCanvasStore } from "@/features/editor/stores/canvas-store";
 import {
-  CustomPolygon,
+  type CustomPolygon,
   isLine,
   isPolygon,
   isShape,
@@ -12,7 +13,6 @@ import {
   updatePolygonPoints,
   useUpdateProperty,
 } from "@/features/editor/utils/shapes";
-import { memo, useCallback } from "react";
 import { PropertySlider } from "./shared-components";
 
 /* ----------------------------- Color Controls ----------------------------- */

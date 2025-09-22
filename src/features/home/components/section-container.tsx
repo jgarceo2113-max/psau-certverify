@@ -1,6 +1,6 @@
-import { toKebabCase } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
-import React from "react";
+import type React from "react";
+import { toKebabCase } from "@/lib/utils";
 
 interface SectionContainerProps {
   badgeIcon: LucideIcon;
