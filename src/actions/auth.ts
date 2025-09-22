@@ -76,7 +76,7 @@ export async function signupWithEmail(data: SignupFormData) {
     ) {
       return;
     }
-    throw error;
+    return { ok: false, error: error.message ?? 'Sign up failed' };
   }
 }
 
@@ -95,6 +95,6 @@ export async function logOut() {
     ) {
       return;
     }
-    throw error;
+    return { ok: false, error: error.message ?? 'Logout failed' };
   }
 }

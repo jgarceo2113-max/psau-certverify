@@ -45,13 +45,15 @@ const SignupForm = () => {
       setLoading(true);
       try {
         start('Creating account...');
-        await signupWithEmail(data);
-        stop('Account created successfully');
-      } catch (err: any) {
-        console.error(err);
-        error(
-          err.message || 'Something went wrong. See console for more info.',
-        );
+        const result = await signupWithEmail(data);
+
+        if (result && !result.ok) {
+          error(result.error);
+        } else {
+          stop('Account created successfully');
+        }
+      } catch (err) {
+        error('Unexpected error occurred');
       } finally {
         setLoading(false);
         form.reset();

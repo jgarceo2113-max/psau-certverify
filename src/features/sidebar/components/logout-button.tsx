@@ -19,14 +19,15 @@ const LogoutButton = () => {
   const handleLogOut = useCallback(async () => {
     try {
       start('Logging out');
-      await logOut();
-      stop('Logged out successfully');
+      const result = await logOut();
+
+      if (result && !result.ok) {
+        error(result.error);
+      } else {
+        stop('Logged out successfully');
+      }
     } catch (err) {
-      console.error(err);
-      error(
-        (err as Error).message ||
-          'Something went wrong. See console for more info.',
-      );
+      error('Unexpected error occurred');
     }
   }, [start, stop, error]);
 

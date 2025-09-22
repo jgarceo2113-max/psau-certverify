@@ -1,7 +1,7 @@
 'use client';
 
-import { DefaultSettingsValue } from '@/features/settings/stores';
 import { useEffect } from 'react';
+import { Toaster } from 'sonner';
 import { ThemeProvider } from './theme-provider';
 
 const PublicRouteProvider = ({
@@ -12,10 +12,14 @@ const PublicRouteProvider = ({
   }, []);
 
   return (
-    <ThemeProvider
-      defaultTheme={DefaultSettingsValue.preferences.theme}
-      attribute='class'
-    >
+    <ThemeProvider defaultTheme='light' attribute='class' enableSystem={false}>
+      <Toaster
+        duration={8000}
+        expand={false}
+        position='top-center'
+        style={{ fontFamily: 'inherit' }}
+        richColors
+      />
       {children}
     </ThemeProvider>
   );
