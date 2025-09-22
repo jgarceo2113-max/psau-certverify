@@ -1,5 +1,6 @@
 "use client";
 
+import { cn, formatFileSize } from "@/lib/utils";
 import {
   FileSpreadsheetIcon,
   Loader2Icon,
@@ -19,7 +20,6 @@ import {
   useDropzone,
 } from "react-dropzone";
 import { toast } from "sonner";
-import { cn, formatFileSize } from "@/lib/utils";
 
 type DropzoneOptions = Omit<
   ReactDropzoneProps,
@@ -54,7 +54,7 @@ const UploadedBlock = React.memo(
     const uploadedClassName = cn(
       baseClassName,
       processing && "bg-muted cursor-not-allowed",
-      "group relative",
+      "group relative w-full",
       className,
     );
 
