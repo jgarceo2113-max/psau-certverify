@@ -1,6 +1,7 @@
 import type {
   ActiveSelection,
   Ellipse,
+  FabricImage,
   FabricObject,
   FabricText,
   Line,
@@ -40,6 +41,9 @@ export const isText = (obj: FabricObject | null): obj is FabricText =>
   !!obj &&
   (isPlaceholder(obj) ||
     ["text", "textbox", "i-text"].includes(obj.type?.toLowerCase()));
+
+export const isImage = (obj: FabricObject | null): obj is FabricImage =>
+  !!obj && (isPlaceholder(obj) || obj.type?.toLowerCase() === "image");
 
 export const isCustomPlaceholder = (
   obj: FabricObject | null,
@@ -96,7 +100,7 @@ export type PlaceholderVariant =
   | "certificate-id"
   | "custom";
 
-export type Placeholder = (FabricText | Rect) & {
+export type Placeholder = (FabricText | FabricImage) & {
   isPlaceholder?: boolean;
   placeholderName?: string;
   variant: PlaceholderVariant;

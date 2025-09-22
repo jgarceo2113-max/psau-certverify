@@ -435,6 +435,7 @@ export const saveCanvas = async (user: Models.User<Models.Preferences>) => {
       (error as Error).message ||
         "Unknown error occured. See console for more info",
     );
+    
     console.error(error);
     setSaveStatus("unsaved");
   }

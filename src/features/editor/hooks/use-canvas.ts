@@ -157,7 +157,7 @@ export const useCanvas = (): UseCanvas => {
       canvasInstanceRef.current?.dispose();
       canvasInstanceRef.current = null;
     };
-  }, [size, name, stopError, setupCanvas]);
+  }, [size, name, stopError]);
 
   useEffect(() => {
     const canvas = canvasInstanceRef.current;

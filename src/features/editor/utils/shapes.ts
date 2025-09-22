@@ -1,9 +1,16 @@
-import { Ellipse, FabricText, Line, Polygon, Rect, Triangle } from "fabric";
+import {
+  Ellipse,
+  FabricImage,
+  FabricText,
+  Line,
+  Polygon,
+  Rect,
+  Triangle,
+} from "fabric";
 import { useCallback } from "react";
 import { v4 as uuidv4 } from "uuid";
 import {
   PLACEHOLDER_CONFIG,
-  QR_CODE_CONTROLS,
   QR_CODE_STYLE,
   VARIANT_CONFIG,
 } from "../constants/placeholder";
@@ -199,18 +206,32 @@ export const updatePolygonPoints = (
   };
 };
 
-export const createPlaceholder = (variant: PlaceholderVariant): Placeholder => {
+export const createPlaceholder = async (
+  variant: PlaceholderVariant,
+): Promise<Placeholder> => {
   const isQrCode = variant === "qr-code";
   const config = isQrCode
     ? QR_CODE_STYLE
     : VARIANT_CONFIG[variant] || VARIANT_CONFIG.custom;
 
-  const placeholder = isQrCode
-    ? new Rect(config)
-    : new FabricText(config.text, { ...PLACEHOLDER_CONFIG });
+  let placeholder;
 
   if (isQrCode) {
-    placeholder.setControlsVisibility(QR_CODE_CONTROLS);
+    placeholder = await FabricImage.fromURL(
+      "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+    );
+
+    // placeholder.scaleToHeight(OBJECT_SIZE);
+    // placeholder.scaleToWidth(OBJECT_SIZE);
+
+    // Force the image to show fully within the object bounds
+    Object.assign(placeholder, {
+      ...QR_CODE_STYLE,
+      width: OBJECT_SIZE,
+      height: OBJECT_SIZE,
+    });
+  } else {
+    placeholder = new FabricText(config.text, { ...PLACEHOLDER_CONFIG });
   }
 
   return Object.assign(placeholder, {
@@ -220,7 +241,6 @@ export const createPlaceholder = (variant: PlaceholderVariant): Placeholder => {
     placeholderName: isQrCode ? "QR Code" : config.name,
   }) as Placeholder;
 };
-
 export const useUpdateProperty = (prop?: string) =>
   useCallback(
     (value: any) => {

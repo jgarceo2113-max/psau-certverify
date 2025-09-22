@@ -155,7 +155,7 @@ export const useTools = (): UseTools => {
    * @param {PlaceholderVariant} variant - Type of placeholder to create (e.g., 'recipient', 'qr-code', 'certificate-id', 'custom)
    */
   const handleAddPlaceholder = useCallback(
-    (variant: PlaceholderVariant) => {
+    async (variant: PlaceholderVariant) => {
       const { ok, canvas, artboard } = ensureRefs();
       if (!ok) return;
 
@@ -163,7 +163,7 @@ export const useTools = (): UseTools => {
       const { x, y } = getArtboardCenterPoint(artboard);
 
       // Create placeholder using factory function
-      const placeholder = createPlaceholder(variant);
+      const placeholder = await createPlaceholder(variant);
       addToArtboard(placeholder, artboard, canvas, x, y);
     },
     [ensureRefs],

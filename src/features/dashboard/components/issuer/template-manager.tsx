@@ -1,13 +1,13 @@
 "use client";
 
-import { PlusIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 import { deleteTemplateById, getAllTemplates } from "@/actions";
 import { Button } from "@/components/ui/button";
 import { useTemplateStore } from "@/features/editor/stores";
 import { useToastStore } from "@/stores/toast-store";
+import { PlusIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 import { PaperSizeMap } from "../../constans";
 import {
   CreateTemplateDialog,
@@ -71,7 +71,9 @@ const TemplateManager = () => {
       });
   }, []);
 
-  useEffect(() => fetchAllTemplates, [fetchAllTemplates]);
+  useEffect(() => {
+    fetchAllTemplates();
+  }, [fetchAllTemplates]);
 
   const handleCreateTemplate = useCallback(
     (template: TemplateFormType) => {

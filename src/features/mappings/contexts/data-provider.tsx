@@ -1,10 +1,19 @@
 "use client";
 
-import { Canvas, type Rect } from "fabric";
+import {
+  isImage,
+  isText,
+  type Artboard,
+  type Placeholder as PlaceholderObject,
+} from "@/features/editor/types";
+import { applyDefaults } from "@/features/editor/utils";
+import { useToastStore } from "@/stores/toast-store";
+import { ID } from "appwrite";
+import { Canvas, FabricText, type Rect } from "fabric";
+import QRCode from "qrcode";
 import type React from "react";
 import {
   createContext,
-  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -12,13 +21,8 @@ import {
   useReducer,
   useRef,
   useState,
+  type ReactNode,
 } from "react";
-import type {
-  Artboard,
-  Placeholder as PlaceholderObject,
-} from "@/features/editor/types";
-import { applyDefaults } from "@/features/editor/utils";
-import { useToastStore } from "@/stores/toast-store";
 
 // Types
 export type InputMode = "file" | "manual";
@@ -188,6 +192,7 @@ export function DataProvider({
   const canvasRef = useRef<Canvas | null>(null);
   const artboardRef = useRef<Rect | null>(null);
   const loadingRef = useRef<boolean>(false);
+  const defaultPlaceholderTextRef = useRef<Record<string, string>>({});
   const [templateLoaded, setTemplateLoaded] = useState(false);
 
   const stopError = useToastStore((s) => s.stopError);
@@ -242,38 +247,71 @@ export function DataProvider({
       const objects = canvas.getObjects();
       canvas.discardActiveObject();
 
-      objects.forEach((obj: any, index: number) => {
-        if ((obj as PlaceholderObject).isPlaceholder) {
-          const ph = obj as PlaceholderObject;
-          const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
-          const mapping = mappingsMap.get(key);
+      const certificateId = ID.unique();
 
-          let newText = "";
+      for (const [index, obj] of objects.entries()) {
+        if (!(obj as PlaceholderObject).isPlaceholder) continue;
+        const ph = obj as PlaceholderObject;
 
-          if (state.mode === "manual") {
-            // In manual mode, use the direct field value
-            newText = row[key] || "";
-          } else {
-            // In file mode, concatenate mapped columns
-            if (mapping?.columns.length) {
-              const values = mapping.columns
-                .map((col) => row[col] || "")
-                .filter((val) => val !== "");
+        if (ph.variant === "certificate-id") {
+          if (isText(ph)) ph.set({ text: certificateId });
+          continue;
+        }
 
-              if (values.length > 0) {
-                newText = values.join(mapping.separator);
-              }
-            }
-          }
+        if (ph.variant === "qr-code") {
+          if (isImage(ph)) {
+            const qrDataURL = await QRCode.toDataURL(
+              certificateId || "unknown",
+              {
+                margin: 2,
+                scale: 3,
+              },
+            );
 
-          if (newText && (obj.type === "textbox" || obj.type === "text")) {
-            obj.set({ text: newText });
+            const originalW = ph.width;
+            const originalH = ph.height;
+
+            await ph
+              .setSrc(qrDataURL, { crossOrigin: "anonymous" })
+              .then(() => {
+                ph.scaleToHeight(originalH);
+                ph.scaleToWidth(originalW);
+              });
+
+            continue;
           }
         }
-      });
+
+        const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
+        const mapping = mappingsMap.get(key);
+        const defaultText = defaultPlaceholderTextRef.current[key] ?? "";
+
+        // Handle text placeholders
+        let newText = "";
+        if (state.mode === "manual") {
+          newText = row[key] || "";
+        } else if (mapping?.columns.length) {
+          const values = mapping.columns
+            .map((col) => row[col] || "")
+            .filter(Boolean);
+          if (values.length > 0) newText = values.join(mapping.separator);
+        }
+
+        newText = newText || defaultText;
+        if (isText(obj)) obj.set({ text: newText });
+      }
 
       // Single render call after all updates
       canvas.requestRenderAll();
+      const jsn = canvas.toJSON();
+      const jsonB = new Blob([JSON.stringify(jsn)], {
+        type: "application/json",
+      });
+
+      const url = URL.createObjectURL(jsonB);
+
+      // window.open(url, "_target");
+      URL.revokeObjectURL(url);
 
       const artboardLeft = artboard.left! - artboard.width! / 2;
       const artboardTop = artboard.top! - artboard.height! / 2;
@@ -335,8 +373,6 @@ export function DataProvider({
 
     try {
       const fetchURL = `/api/templates?fileId=${id}`;
-      console.log(fetchURL);
-
       const res = await fetch(fetchURL);
       if (!res.ok) {
         throw new Error(
@@ -363,14 +399,24 @@ export function DataProvider({
 
         if ((obj as PlaceholderObject).isPlaceholder) {
           const ph = obj as PlaceholderObject;
+          const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
+
           const placeholderName =
             ph.placeholderName || `Placeholder ${index + 1}`;
+
           const isMappable = !["qr-code", "certificate-id"].includes(
             ph.variant,
           );
 
+          if (isMappable) {
+            if (!(key in defaultPlaceholderTextRef.current)) {
+              defaultPlaceholderTextRef.current[key] =
+                (ph as FabricText).text || "";
+            }
+          }
+
           placeholdersList.push({
-            key: ph.placeholderId ?? `${ph.variant || "default"}_${index}`,
+            key,
             label: placeholderName,
             mappable: isMappable,
           });
