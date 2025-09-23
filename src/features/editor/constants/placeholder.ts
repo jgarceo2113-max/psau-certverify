@@ -1,5 +1,7 @@
-import type { ImageProps, TextProps, TOptions } from "fabric";
+import type { TextProps, TOptions } from "fabric";
 import type { PlaceholderVariant } from "../types";
+import { QRProps } from "../utils/extensions";
+import { OBJECT_SIZE } from "./shapes";
 import {
   DEFAULT_FONT_COLOR,
   DEFAULT_FONT_FAMILY,
@@ -13,10 +15,12 @@ export const PLACEHOLDER_CONFIG: TOptions<TextProps> = {
   fontFamily: DEFAULT_FONT_FAMILY,
 };
 
-export const QR_CODE_STYLE: TOptions<ImageProps> = {
-  hasBorders: true,
-  hasControls: true,
-  backgroundColor: "#7F7F7F",
+export const QR_CODE_STYLE: TOptions<QRProps> = {
+  backgroundColor: "#FFFFFF",
+  fill: DEFAULT_FONT_COLOR,
+  width: OBJECT_SIZE,
+  height: OBJECT_SIZE,
+  margin: 0,
 };
 
 export const QR_CODE_CONTROLS: Record<string, boolean> = {

@@ -5,5 +5,8 @@ export * from "./layer-controls";
 export * from "./placeholder-settings";
 export * from "./position-size-controls";
 export * from "./property-header";
+export * from "./qrcode-settings";
 export * from "./shape-settings";
+export * from "./shared-components/property-input";
+export * from "./shared-components/property-slider";
 export * from "./text-settings";

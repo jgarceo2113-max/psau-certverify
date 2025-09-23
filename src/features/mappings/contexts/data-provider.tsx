@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  isImage,
+  isQR,
   isText,
   type Artboard,
   type Placeholder as PlaceholderObject,
@@ -10,7 +10,6 @@ import { applyDefaults } from "@/features/editor/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { ID } from "appwrite";
 import { Canvas, FabricText, type Rect } from "fabric";
-import QRCode from "qrcode";
 import type React from "react";
 import {
   createContext,
@@ -259,27 +258,8 @@ export function DataProvider({
         }
 
         if (ph.variant === "qr-code") {
-          if (isImage(ph)) {
-            const qrDataURL = await QRCode.toDataURL(
-              certificateId || "unknown",
-              {
-                margin: 2,
-                scale: 3,
-              },
-            );
-
-            const originalW = ph.width;
-            const originalH = ph.height;
-
-            await ph
-              .setSrc(qrDataURL, { crossOrigin: "anonymous" })
-              .then(() => {
-                ph.scaleToHeight(originalH);
-                ph.scaleToWidth(originalW);
-              });
-
-            continue;
-          }
+          if (isQR(ph)) ph.set({ text: certificateId });
+          continue;
         }
 
         const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;

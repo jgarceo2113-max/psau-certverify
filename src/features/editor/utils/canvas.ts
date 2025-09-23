@@ -1,8 +1,8 @@
+import { saveTemplate } from "@/actions";
+import { base64ToBlob } from "@/lib/utils";
 import type { Models } from "appwrite";
 import { ActiveSelection, type Canvas, Group } from "fabric";
 import { toast } from "sonner";
-import { saveTemplate } from "@/actions";
-import { base64ToBlob } from "@/lib/utils";
 import type { ObjectPosition } from "../constants/object-alignment";
 import { useCanvasStore } from "../stores/canvas-store";
 import { useTemplateStore } from "../stores/template-store";
@@ -435,7 +435,7 @@ export const saveCanvas = async (user: Models.User<Models.Preferences>) => {
       (error as Error).message ||
         "Unknown error occured. See console for more info",
     );
-    
+
     console.error(error);
     setSaveStatus("unsaved");
   }

@@ -6,6 +6,7 @@ import {
   PlaceholderSettings,
   PositionSizeControls,
   PropertyHeader,
+  QRCodeSettings,
   ShapeSettings,
   TextSettings,
 } from "./settings";
@@ -22,6 +23,7 @@ const ObjectProperties = () => {
       <ShapeSettings />
       <TextSettings />
       <PlaceholderSettings />
+      <QRCodeSettings />
     </div>
   );
 };

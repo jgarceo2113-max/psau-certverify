@@ -1,16 +1,9 @@
-import {
-  Ellipse,
-  FabricImage,
-  FabricText,
-  Line,
-  Polygon,
-  Rect,
-  Triangle,
-} from "fabric";
+import { Ellipse, FabricText, Line, Polygon, Rect, Triangle } from "fabric";
 import { useCallback } from "react";
 import { v4 as uuidv4 } from "uuid";
 import {
   PLACEHOLDER_CONFIG,
+  QR_CODE_CONTROLS,
   QR_CODE_STYLE,
   VARIANT_CONFIG,
 } from "../constants/placeholder";
@@ -24,6 +17,7 @@ import type {
   ShapeObject,
   ShapeType,
 } from "../types";
+import { QRCode } from "./extensions";
 
 /**
  * Generates a random hexadecimal color string in the format `#RRGGBB`.
@@ -217,19 +211,7 @@ export const createPlaceholder = async (
   let placeholder;
 
   if (isQrCode) {
-    placeholder = await FabricImage.fromURL(
-      "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-    );
-
-    // placeholder.scaleToHeight(OBJECT_SIZE);
-    // placeholder.scaleToWidth(OBJECT_SIZE);
-
-    // Force the image to show fully within the object bounds
-    Object.assign(placeholder, {
-      ...QR_CODE_STYLE,
-      width: OBJECT_SIZE,
-      height: OBJECT_SIZE,
-    });
+    placeholder = new QRCode("0", { ...QR_CODE_STYLE, ...QR_CODE_CONTROLS });
   } else {
     placeholder = new FabricText(config.text, { ...PLACEHOLDER_CONFIG });
   }

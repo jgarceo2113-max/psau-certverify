@@ -11,6 +11,7 @@ import type {
 } from "fabric";
 import type { LucideIcon } from "lucide-react";
 import type { ShapeItems } from "../constants/shapes";
+import { QRCode } from "../utils/extensions";
 
 /* ------------------------------- Type Guards ------------------------------ */
 export const isActiveSelection = (
@@ -41,6 +42,9 @@ export const isText = (obj: FabricObject | null): obj is FabricText =>
   !!obj &&
   (isPlaceholder(obj) ||
     ["text", "textbox", "i-text"].includes(obj.type?.toLowerCase()));
+
+export const isQR = (obj: FabricObject | null): obj is QRCode =>
+  !!obj && (isPlaceholder(obj) || obj.type?.toLowerCase() === "qrcode");
 
 export const isImage = (obj: FabricObject | null): obj is FabricImage =>
   !!obj && (isPlaceholder(obj) || obj.type?.toLowerCase() === "image");
@@ -100,7 +104,7 @@ export type PlaceholderVariant =
   | "certificate-id"
   | "custom";
 
-export type Placeholder = (FabricText | FabricImage) & {
+export type Placeholder = (FabricText | QRCode) & {
   isPlaceholder?: boolean;
   placeholderName?: string;
   variant: PlaceholderVariant;
