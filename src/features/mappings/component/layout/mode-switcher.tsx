@@ -1,7 +1,5 @@
 "use client";
 
-import { PenLineIcon, UploadIcon } from "lucide-react";
-import { useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,6 +12,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PenLineIcon, UploadIcon } from "lucide-react";
+import { useState } from "react";
 import { type InputMode, useData } from "../../contexts";
 import { useAppActions } from "../../hooks/use-app-actions";
 
@@ -82,24 +82,17 @@ export function ModeSwitcher({ children }: ModeSwitcherProps) {
           <AlertDialogHeader>
             <AlertDialogTitle>Switch Input Mode?</AlertDialogTitle>
             <AlertDialogDescription>
-              You have existing data in{" "}
-              {state.mode === "file" ? "file upload" : "manual input"} mode.
-              Switching to{" "}
+              You have existing data. Switching to{" "}
               {pendingMode === "file" ? "file upload" : "manual input"} mode
-              will clear all current data.
-              <br />
-              <br />
-              Are you sure you want to continue?
+              will clear all current data. Are you sure you want to continue?
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={handleCancelSwitch}>
               Cancel
             </AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Button variant="destructive" onClick={handleConfirmSwitch}>
-                Clear Data & Switch
-              </Button>
+            <AlertDialogAction>
+              <Button onClick={handleConfirmSwitch}>Clear Data & Switch</Button>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

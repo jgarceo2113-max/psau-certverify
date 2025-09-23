@@ -1,6 +1,18 @@
 "use client";
 
 import { LoadingButton } from "@/components/shared/loading-button";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
 import { ImageZoom } from "@/components/ui/shadcn-io/image-zoom";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
@@ -120,6 +132,34 @@ const Preview = () => {
         loadingLabel="Generating"
         label={error ? "Retry Generate" : "Generate Preview"}
       />
+
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <Button
+            className="w-full"
+            variant="secondary"
+            disabled={!state.data.length}
+          >
+            Generate Certificates
+          </Button>
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Ready to generate certificates?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A unique certificate will be created for each entry you've added.
+              They will be saved and ready for you to manually issue from the
+              Certificates page.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction asChild>
+              <Button>Generate</Button>
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </CardWrapper>
   );
 };
