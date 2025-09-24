@@ -1,7 +1,15 @@
 "use client";
 
 import { memo } from "react";
-import { DataInput, DataTable, FieldMapping, Preview } from "./component";
+import {
+  Columns,
+  DataInput,
+  DataTable,
+  MetaMappings,
+  PlaceholderMappings,
+  Preview,
+  ResetMappings,
+} from "./component";
 import { DataProvider, useData } from "./contexts";
 
 const Mappings = memo(() => {
@@ -15,7 +23,10 @@ const Mappings = memo(() => {
       <div className="lg:col-span-4 space-y-6">
         <DataInput />
         <DataTable />
-        <FieldMapping />
+        <Columns />
+        <PlaceholderMappings />
+        <MetaMappings />
+        <ResetMappings />
       </div>
       <div className="lg:col-span-2 order-first lg:order-last">
         <div className="lg:sticky lg:top-8">

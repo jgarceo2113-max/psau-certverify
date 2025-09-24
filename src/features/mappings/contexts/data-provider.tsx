@@ -1,16 +1,15 @@
 "use client";
 
 import {
+  Artboard,
   isQR,
   isText,
-  type Artboard,
-  type Placeholder as PlaceholderObject,
+  Placeholder as PlaceholderObject,
 } from "@/features/editor/types";
 import { applyDefaults } from "@/features/editor/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { ID } from "appwrite";
-import { Canvas, FabricText, type Rect } from "fabric";
-import type React from "react";
+import { Canvas, FabricObject, FabricText, Rect } from "fabric";
 import {
   createContext,
   useCallback,
@@ -20,54 +19,22 @@ import {
   useReducer,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
+import { useShallow } from "zustand/react/shallow";
+import { META_PLACEHOLDERS, NON_MAPPABLE_VARIANTS } from "../constants";
+import {
+  AppAction,
+  AppContextState,
+  AppState,
+  DataRow,
+  MetaMappings,
+  Placeholder,
+  PlaceholderMapping,
+} from "../type";
 
-// Types
-export type InputMode = "file" | "manual";
-
-export interface DataRow {
-  id: string;
-  [key: string]: any;
-}
-
-export interface PlaceholderMapping {
-  placeholderKey: string;
-  columns: string[];
-  separator: string;
-}
-
-export interface Placeholder {
-  key: string;
-  label: string;
-  mappable: boolean;
-}
-
-export interface AppState {
-  mode: InputMode;
-  data: DataRow[];
-  activeRowId: string | null;
-  placeholderMappings: PlaceholderMapping[];
-  loading: boolean;
-  error: string | null;
-}
-
-export type AppAction =
-  | { type: "SET_MODE"; payload: InputMode }
-  | { type: "SET_DATA"; payload: DataRow[] }
-  | { type: "ADD_ROW"; payload: DataRow }
-  | { type: "DELETE_ROW"; payload: string }
-  | { type: "CLEAR_DATA" }
-  | { type: "SET_ACTIVE_ROW"; payload: string | null }
-  | { type: "SET_PLACEHOLDER_MAPPINGS"; payload: PlaceholderMapping[] }
-  | { type: "UPDATE_PLACEHOLDER_MAPPING"; payload: PlaceholderMapping }
-  | { type: "RESET_MAPPINGS" }
-  | { type: "SET_LOADING"; payload: boolean }
-  | { type: "SET_ERROR"; payload: string | null }
-  | { type: "SET_PLACEHOLDERS"; payload: Placeholder[] };
-
+/** Helpers */
 const createInitialMappings = (
-  placeholders: Placeholder[],
+  placeholders: readonly Placeholder[],
 ): PlaceholderMapping[] =>
   placeholders.map((p) => ({
     placeholderKey: p.key,
@@ -82,21 +49,27 @@ const createInitialState = (): AppState => ({
   placeholderMappings: [],
   loading: true,
   error: null,
+  metaPlaceholders: [...META_PLACEHOLDERS],
 });
 
-// Memoized reducer creator to prevent recreation
-const createAppReducer = (placeholders: Placeholder[]) => {
+/** Memoized reducer */
+const createAppReducer = (placeholders: readonly Placeholder[]) => {
   return function appReducer(state: AppState, action: AppAction): AppState {
     switch (action.type) {
       case "SET_MODE":
-        return { ...state, mode: action.payload };
+        return state.mode === action.payload
+          ? state
+          : { ...state, mode: action.payload };
 
-      case "SET_DATA":
+      case "SET_DATA": {
+        const newActiveRowId =
+          action.payload.length > 0 ? action.payload[0].id : null;
         return {
           ...state,
           data: action.payload,
-          activeRowId: action.payload.length > 0 ? action.payload[0].id : null,
+          activeRowId: newActiveRowId,
         };
+      }
 
       case "ADD_ROW":
         return {
@@ -109,15 +82,17 @@ const createAppReducer = (placeholders: Placeholder[]) => {
         const filteredData = state.data.filter(
           (row) => row.id !== action.payload,
         );
+        const newActiveRowId =
+          filteredData.length > 0
+            ? state.activeRowId === action.payload
+              ? filteredData[0].id
+              : state.activeRowId
+            : null;
+
         return {
           ...state,
           data: filteredData,
-          activeRowId:
-            filteredData.length > 0
-              ? state.activeRowId === action.payload
-                ? filteredData[0].id
-                : state.activeRowId
-              : null,
+          activeRowId: newActiveRowId,
         };
       }
 
@@ -130,38 +105,47 @@ const createAppReducer = (placeholders: Placeholder[]) => {
         };
 
       case "SET_ACTIVE_ROW":
-        return { ...state, activeRowId: action.payload };
+        return state.activeRowId === action.payload
+          ? state
+          : { ...state, activeRowId: action.payload };
 
       case "SET_PLACEHOLDER_MAPPINGS":
         return { ...state, placeholderMappings: action.payload };
 
-      case "UPDATE_PLACEHOLDER_MAPPING":
-        return {
-          ...state,
-          placeholderMappings: state.placeholderMappings.map((mapping) =>
-            mapping.placeholderKey === action.payload.placeholderKey
-              ? action.payload
-              : mapping,
-          ),
-        };
+      case "UPDATE_PLACEHOLDER_MAPPING": {
+        const newMappings = state.placeholderMappings.map((mapping) =>
+          mapping.placeholderKey === action.payload.placeholderKey
+            ? action.payload
+            : mapping,
+        );
+        return { ...state, placeholderMappings: newMappings };
+      }
 
       case "RESET_MAPPINGS":
         return {
           ...state,
           placeholderMappings: createInitialMappings(placeholders),
+          metaPlaceholders: [...META_PLACEHOLDERS],
         };
 
       case "SET_LOADING":
-        return { ...state, loading: action.payload };
+        return state.loading === action.payload
+          ? state
+          : { ...state, loading: action.payload };
 
       case "SET_ERROR":
-        return { ...state, error: action.payload };
+        return state.error === action.payload
+          ? state
+          : { ...state, error: action.payload };
 
-      case "SET_PLACEHOLDERS":
+      case "SET_PLACEHOLDERS": {
+        const allPlaceholders = [...action.payload, ...META_PLACEHOLDERS];
         return {
           ...state,
-          placeholderMappings: createInitialMappings(action.payload),
+          placeholderMappings: createInitialMappings(allPlaceholders),
+          metaPlaceholders: [...META_PLACEHOLDERS],
         };
+      }
 
       default:
         return state;
@@ -169,180 +153,208 @@ const createAppReducer = (placeholders: Placeholder[]) => {
   };
 };
 
-interface AppContextValue {
-  state: AppState;
-  dispatch: React.Dispatch<AppAction>;
-  placeholders: Placeholder[];
-  generatePreview: (rowId: string | null) => Promise<string>;
-}
+/** Main context */
+const AppContext = createContext<AppContextState | null>(null);
 
-const AppContext = createContext<AppContextValue | null>(null);
-
-export function DataProvider({
+export const DataProvider = ({
   children,
   id,
   initialData = {},
 }: {
-  children: ReactNode;
+  children: React.ReactNode;
   id: string;
   initialData?: Partial<AppState>;
-}) {
-  const [placeholders, setPlaceholders] = useState<Placeholder[]>([]);
+}) => {
+  const [placeholders, setPlaceholders] = useState<readonly Placeholder[]>([]);
   const canvasRef = useRef<Canvas | null>(null);
   const artboardRef = useRef<Rect | null>(null);
-  const loadingRef = useRef<boolean>(false);
+  const loadingRef = useRef(false);
   const defaultPlaceholderTextRef = useRef<Record<string, string>>({});
   const [templateLoaded, setTemplateLoaded] = useState(false);
 
-  const stopError = useToastStore((s) => s.stopError);
-  const stopSuccess = useToastStore((s) => s.stopSuccess);
+  const { stopError, stopSuccess } = useToastStore(
+    useShallow((s) => ({
+      stopError: s.stopError,
+      stopSuccess: s.stopSuccess,
+    })),
+  );
 
-  // Memoize reducer to prevent recreation
+  // Memoized reducer with stable reference
   const reducer = useMemo(() => createAppReducer(placeholders), [placeholders]);
-
   const [state, dispatch] = useReducer(reducer, {
     ...createInitialState(),
     ...initialData,
   });
 
-  // Memoize placeholder mappings lookup
+  // Optimized lookups with shallow equality check
   const mappingsMap = useMemo(() => {
-    return new Map(
-      state.placeholderMappings.map((mapping) => [
-        mapping.placeholderKey,
-        mapping,
-      ]),
-    );
+    const map = new Map<string, PlaceholderMapping>();
+    state.placeholderMappings.forEach((mapping) => {
+      map.set(mapping.placeholderKey, mapping);
+    });
+    return map;
   }, [state.placeholderMappings]);
 
-  // Memoize data lookup
   const dataMap = useMemo(() => {
-    return new Map(state.data.map((row) => [row.id, row]));
+    const map = new Map<string, DataRow>();
+    state.data.forEach((row) => {
+      map.set(row.id, row);
+    });
+    return map;
   }, [state.data]);
 
-  const generatePreview = useCallback(
-    async (rowId: string | null): Promise<string> => {
-      if (!loadTemplate) {
-        throw new Error("Template not loaded");
+  /** Helper function for text processing */
+  const processPlaceholderText = useCallback(
+    (
+      ph: PlaceholderObject,
+      phKey: string,
+      row: DataRow,
+      certificateId: string,
+      mapping?: PlaceholderMapping,
+    ): string => {
+      const defaultText = defaultPlaceholderTextRef.current[phKey] ?? "";
+
+      if (ph.variant === "certificate-id" || ph.variant === "qr-code") {
+        return certificateId;
       }
 
-      if (!rowId) {
-        throw new Error("No active row id");
+      if (state.mode === "manual") {
+        return row[phKey] || defaultText;
       }
 
-      const canvas = canvasRef.current;
-      const artboard = artboardRef.current;
-
-      if (!canvas || !artboard) {
-        throw new Error("Canvas or artboard not initialized");
+      if (mapping?.columns.length) {
+        const joinedText = mapping.columns
+          .map((col) => row[col] || "")
+          .filter(Boolean)
+          .join(mapping.separator);
+        return joinedText || defaultText;
       }
 
-      const row = dataMap.get(rowId);
-      if (!row) {
-        throw new Error("Row not found");
-      }
-
-      // Batch object updates for better performance
-      const objects = canvas.getObjects();
-      canvas.discardActiveObject();
-
-      const certificateId = ID.unique();
-
-      for (const [index, obj] of objects.entries()) {
-        if (!(obj as PlaceholderObject).isPlaceholder) continue;
-        const ph = obj as PlaceholderObject;
-
-        if (ph.variant === "certificate-id") {
-          if (isText(ph)) ph.set({ text: certificateId });
-          continue;
-        }
-
-        if (ph.variant === "qr-code") {
-          if (isQR(ph)) ph.set({ text: certificateId });
-          continue;
-        }
-
-        const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
-        const mapping = mappingsMap.get(key);
-        const defaultText = defaultPlaceholderTextRef.current[key] ?? "";
-
-        // Handle text placeholders
-        let newText = "";
-        if (state.mode === "manual") {
-          newText = row[key] || "";
-        } else if (mapping?.columns.length) {
-          const values = mapping.columns
-            .map((col) => row[col] || "")
-            .filter(Boolean);
-          if (values.length > 0) newText = values.join(mapping.separator);
-        }
-
-        newText = newText || defaultText;
-        if (isText(obj)) obj.set({ text: newText });
-      }
-
-      // Single render call after all updates
-      canvas.requestRenderAll();
-      const jsn = canvas.toJSON();
-      const jsonB = new Blob([JSON.stringify(jsn)], {
-        type: "application/json",
-      });
-
-      const url = URL.createObjectURL(jsonB);
-
-      // window.open(url, "_target");
-      URL.revokeObjectURL(url);
-
-      const artboardLeft = artboard.left! - artboard.width! / 2;
-      const artboardTop = artboard.top! - artboard.height! / 2;
-
-      // Optimize viewport transformation
-      const originalVpt = canvas.viewportTransform!;
-      canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
-
-      try {
-        const snapshot = canvas.toDataURL({
-          format: "png", // PNG for better quality
-          left: artboardLeft,
-          top: artboardTop,
-          width: artboard.width,
-          height: artboard.height,
-          multiplier: 2,
-          quality: 1,
-          enableRetinaScaling: false,
-        });
-
-        // Convert directly without extra fetch
-        return new Promise((resolve, reject) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            canvas.width = img.width;
-            canvas.height = img.height;
-            const ctx = canvas.getContext("2d")!;
-            ctx.drawImage(img, 0, 0);
-
-            canvas.toBlob(
-              (blob) => {
-                if (blob) {
-                  resolve(URL.createObjectURL(blob));
-                } else {
-                  reject(new Error("Failed to create blob"));
-                }
-              },
-              "image/png",
-              1,
-            );
-          };
-          img.onerror = () => reject(new Error("Failed to load image"));
-          img.src = snapshot;
-        });
-      } finally {
-        canvas.setViewportTransform(originalVpt);
-      }
+      return defaultText;
     },
-    [templateLoaded, mappingsMap, dataMap, state.mode],
+    [state.mode],
   );
+
+  const generateCertificate: AppContextState["generateCertificate"] =
+    useCallback(
+      async (props) => {
+        const { rowId, id, multiplier = 1 } = props;
+
+        if (!templateLoaded) throw new Error("Template not loaded");
+        if (!rowId) throw new Error("No active row ID");
+
+        const canvas = canvasRef.current;
+        const artboard = artboardRef.current;
+        if (!canvas || !artboard) {
+          throw new Error("Canvas or artboard not initialized");
+        }
+
+        const row = dataMap.get(rowId);
+        if (!row) throw new Error("Row not found");
+
+        const certificateId = id || ID.unique();
+        const objects = canvas.getObjects();
+        canvas.discardActiveObject();
+
+        objects.forEach((obj, index) => {
+          if (!(obj as PlaceholderObject).isPlaceholder) return;
+
+          const ph = obj as PlaceholderObject;
+          const phKey =
+            ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
+          const mapping = mappingsMap.get(phKey);
+
+          const newText = processPlaceholderText(
+            ph,
+            phKey,
+            row,
+            certificateId,
+            mapping,
+          );
+
+          if (isText(ph) || isQR(ph)) {
+            ph.set({ text: newText });
+          }
+        });
+
+        const meta: MetaMappings = {
+          recipientName: "",
+          recipientEmail: "",
+        };
+
+        state.metaPlaceholders.forEach((metaPh) => {
+          const mapping = mappingsMap.get(metaPh.key);
+          let value = "";
+
+          if (state.mode === "manual") {
+            value = row[metaPh.key] || "";
+          } else if (mapping?.columns.length) {
+            value = mapping.columns
+              .map((col) => row[col] || "")
+              .filter(Boolean)
+              .join(mapping.separator);
+          }
+
+          if (metaPh.key === "recipientName") meta.recipientName = value;
+          else if (metaPh.key === "recipientEmail") meta.recipientEmail = value;
+        });
+
+        canvas.requestRenderAll();
+
+        // Canvas rendering
+        const artboardLeft = artboard.left! - artboard.width! / 2;
+        const artboardTop = artboard.top! - artboard.height! / 2;
+        const originalVpt = canvas.viewportTransform!;
+
+        canvas.setViewportTransform([1, 0, 0, 1, 0, 0]);
+
+        try {
+          const snapshot = canvas.toDataURL({
+            format: "png",
+            left: artboardLeft,
+            top: artboardTop,
+            width: artboard.width,
+            height: artboard.height,
+            multiplier,
+            quality: 1,
+            enableRetinaScaling: false,
+          });
+
+          const url = await new Promise<string>((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => {
+              const tempCanvas = document.createElement("canvas");
+              tempCanvas.width = img.width;
+              tempCanvas.height = img.height;
+              const ctx = tempCanvas.getContext("2d")!;
+              ctx.drawImage(img, 0, 0);
+              tempCanvas.toBlob(
+                (blob) => {
+                  if (blob) resolve(URL.createObjectURL(blob));
+                  else reject(new Error("Failed to create blob"));
+                },
+                "image/png",
+                1,
+              );
+            };
+            img.onerror = () => reject(new Error("Failed to load image"));
+            img.src = snapshot;
+          });
+
+          return { url, meta };
+        } finally {
+          canvas.setViewportTransform(originalVpt);
+        }
+      },
+      [
+        templateLoaded,
+        mappingsMap,
+        dataMap,
+        state.mode,
+        state.metaPlaceholders,
+        processPlaceholderText,
+      ],
+    );
 
   const loadTemplate = useCallback(async () => {
     if (loadingRef.current) return;
@@ -352,8 +364,7 @@ export function DataProvider({
     dispatch({ type: "SET_ERROR", payload: null });
 
     try {
-      const fetchURL = `/api/templates?fileId=${id}`;
-      const res = await fetch(fetchURL);
+      const res = await fetch(`/api/templates?fileId=${id}`);
       if (!res.ok) {
         throw new Error(
           `Template fetch failed: ${res.status} ${res.statusText}`,
@@ -369,48 +380,46 @@ export function DataProvider({
 
       const objects = fabricCanvas.getObjects();
       let artboard: Rect | null = null;
-      const placeholdersList: Placeholder[] = [];
+      const canvasPlaceholders: Placeholder[] = [];
 
-      // Single loop for better performance
-      objects.forEach((obj: any, index: number) => {
+      objects.forEach((obj: FabricObject, index: number) => {
         if (obj.type.toLowerCase() === "rect" && (obj as Artboard).isArtboard) {
           artboard = obj as Rect;
+          return;
         }
 
         if ((obj as PlaceholderObject).isPlaceholder) {
           const ph = obj as PlaceholderObject;
           const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
-
           const placeholderName =
             ph.placeholderName || `Placeholder ${index + 1}`;
+          const isMappable = !NON_MAPPABLE_VARIANTS.has(ph.variant);
 
-          const isMappable = !["qr-code", "certificate-id"].includes(
-            ph.variant,
-          );
-
-          if (isMappable) {
-            if (!(key in defaultPlaceholderTextRef.current)) {
-              defaultPlaceholderTextRef.current[key] =
-                (ph as FabricText).text || "";
-            }
+          if (isMappable && !(key in defaultPlaceholderTextRef.current)) {
+            defaultPlaceholderTextRef.current[key] =
+              (ph as FabricText).text || "";
           }
 
-          placeholdersList.push({
+          canvasPlaceholders.push({
             key,
             label: placeholderName,
             mappable: isMappable,
+            isMeta: false,
           });
         }
       });
 
-      // Batch state updates
+      // Batch updates
       canvasRef.current = fabricCanvas;
       artboardRef.current = artboard;
-      setPlaceholders(placeholdersList);
+      setPlaceholders(
+        Object.freeze([...canvasPlaceholders, ...META_PLACEHOLDERS]),
+      );
       setTemplateLoaded(true);
-      dispatch({ type: "SET_PLACEHOLDERS", payload: placeholdersList });
+
+      dispatch({ type: "SET_PLACEHOLDERS", payload: canvasPlaceholders });
       stopSuccess("Template loaded");
-    } catch (err) {
+    } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : "Failed to load template";
       dispatch({ type: "SET_ERROR", payload: message });
@@ -435,26 +444,25 @@ export function DataProvider({
     };
   }, [loadTemplate]);
 
-  // Memoize context value to prevent unnecessary re-renders
-  const contextValue = useMemo(
-    (): AppContextValue => ({
+  // Stable context values
+  const contextValues = useMemo(
+    (): AppContextState => ({
       state,
       dispatch,
       placeholders,
-      generatePreview,
+      generateCertificate,
     }),
-    [state, placeholders, generatePreview],
+    [state, placeholders, generateCertificate],
   );
 
   return (
-    <AppContext.Provider value={contextValue}>{children}</AppContext.Provider>
+    <AppContext.Provider value={contextValues}>{children}</AppContext.Provider>
   );
-}
-
-export function useData() {
+};
+export const useData = () => {
   const context = useContext(AppContext);
   if (!context) {
     throw new Error("useData must be used within a DataProvider");
   }
   return context;
-}
+};
