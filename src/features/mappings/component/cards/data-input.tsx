@@ -1,7 +1,5 @@
 "use client";
 
-import { FileSpreadsheet, PenLineIcon } from "lucide-react";
-import { useCallback, useState } from "react";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -14,6 +12,8 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { FileSpreadsheet, PenLineIcon } from "lucide-react";
+import { useCallback, useState } from "react";
 import { type InputMode, useData } from "../../contexts";
 import { useAppActions } from "../../hooks";
 import { CardWrapper, FileUpload, ManualInput } from "../layout/";
@@ -83,9 +83,7 @@ const DataInput = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Switch Input Mode?</AlertDialogTitle>
             <AlertDialogDescription>
-              You have existing data in{" "}
-              {state.mode === "file" ? "file upload" : "manual input"} mode.
-              Switching to{" "}
+              You have existing data. Switching to{" "}
               {pendingMode === "file" ? "file upload" : "manual input"} mode
               will clear all current data. Are you sure you want to continue?
             </AlertDialogDescription>
@@ -95,12 +93,7 @@ const DataInput = () => {
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction asChild>
-              <Button
-                className="bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60"
-                onClick={handleConfirmSwitch}
-              >
-                Clear Data & Switch
-              </Button>
+              <Button onClick={handleConfirmSwitch}>Clear Data & Switch</Button>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

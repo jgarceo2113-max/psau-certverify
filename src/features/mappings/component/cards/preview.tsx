@@ -10,20 +10,23 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { ImageZoom } from "@/components/ui/shadcn-io/image-zoom";
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useData } from "../../contexts";
+import { ProgressDialog, ProgresssDialogRef } from "../layout";
 import { CardWrapper } from "../layout/card-wrapper";
 
 const Preview = () => {
-  const { state, generatePreview } = useData();
+  const { state, generateCertificate } = useData();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showAlert, setShowAlert] = useState(false);
+
+  const batchGenerationRef = useRef<ProgresssDialogRef | null>(null);
 
   // Memoized cleanup function
   const cleanupUrl = useCallback((url: string) => {
@@ -41,13 +44,16 @@ const Preview = () => {
     setError(null);
 
     try {
-      // Clean up previous URL
       if (previewUrl) {
         cleanupUrl(previewUrl);
         setPreviewUrl(null);
       }
 
-      const url = await generatePreview(state.activeRowId);
+      const { url } = await generateCertificate({
+        rowId: state.activeRowId,
+        multiplier: 2,
+      });
+
       setPreviewUrl(url);
     } catch (error) {
       const message =
@@ -59,13 +65,12 @@ const Preview = () => {
     }
   }, [
     state.activeRowId,
-    generatePreview,
+    generateCertificate,
     previewUrl,
     cleanupUrl,
     isGenerating,
   ]);
 
-  // Auto-generate when conditions are met
   useEffect(() => {
     if (
       !state.loading &&
@@ -85,7 +90,6 @@ const Preview = () => {
     handleGeneratePreview,
   ]);
 
-  // Clear preview when active row changes
   useEffect(() => {
     if (previewUrl) {
       cleanupUrl(previewUrl);
@@ -94,7 +98,6 @@ const Preview = () => {
     }
   }, [state.activeRowId, cleanupUrl]);
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (previewUrl) {
@@ -104,45 +107,47 @@ const Preview = () => {
   }, [previewUrl, cleanupUrl]);
 
   return (
-    <CardWrapper group="livePreview" className="space-y-2">
-      {previewUrl ? (
-        <ImageZoom>
-          <div className="aspect-video overflow-hidden rounded-sm border bg-secondary">
-            <Image
-              width={200}
-              height={150}
-              className="h-full w-full object-contain shadow"
-              src={previewUrl}
-              alt="Template preview"
-              draggable={false}
-            />
-          </div>
-        </ImageZoom>
-      ) : (
-        <div className="aspect-video overflow-hidden rounded-sm border bg-secondary" />
-      )}
+    <>
+      <CardWrapper group="livePreview" className="space-y-2">
+        {previewUrl ? (
+          <ImageZoom>
+            <div className="aspect-video overflow-hidden rounded-sm border bg-secondary">
+              <Image
+                width={200}
+                height={150}
+                className="h-full w-full object-contain shadow"
+                src={previewUrl}
+                alt="Template preview"
+                draggable={false}
+              />
+            </div>
+          </ImageZoom>
+        ) : (
+          <div className="aspect-video overflow-hidden rounded-sm border bg-secondary" />
+        )}
 
-      <LoadingButton
-        onClick={handleGeneratePreview}
-        disabled={!state.activeRowId}
-        className="w-full"
-        variant={error ? "destructive" : "default"}
-        showLoader
-        loading={isGenerating || state.loading}
-        loadingLabel="Generating"
-        label={error ? "Retry Generate" : "Generate Preview"}
-      />
+        <LoadingButton
+          onClick={handleGeneratePreview}
+          disabled={!state.activeRowId}
+          className="w-full"
+          variant={error ? "destructive" : "default"}
+          showLoader
+          loading={isGenerating || state.loading}
+          loadingLabel="Generating"
+          label={error ? "Retry Generate" : "Generate Preview"}
+        />
 
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button
-            className="w-full"
-            variant="secondary"
-            disabled={!state.data.length}
-          >
-            Generate Certificates
-          </Button>
-        </AlertDialogTrigger>
+        <Button
+          className="w-full"
+          variant="secondary"
+          disabled={!state.data.length}
+          onClick={() => setShowAlert(true)}
+        >
+          Generate Certificates
+        </Button>
+      </CardWrapper>
+
+      <AlertDialog open={showAlert} onOpenChange={(o) => !o && setShowAlert(o)}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Ready to generate certificates?</AlertDialogTitle>
@@ -155,12 +160,16 @@ const Preview = () => {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction asChild>
-              <Button>Generate</Button>
+              <Button onClick={() => batchGenerationRef.current?.startUpload()}>
+                Generate
+              </Button>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </CardWrapper>
+
+      <ProgressDialog ref={batchGenerationRef} />
+    </>
   );
 };
 

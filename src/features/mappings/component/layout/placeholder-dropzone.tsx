@@ -1,18 +1,12 @@
-"use client";
-
-import { GripVerticalIcon, XIcon } from "lucide-react";
-import { memo, useCallback, useId, useMemo, useRef } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { useData } from "../../contexts";
+import { XIcon } from "lucide-react";
+import { memo, useCallback, useId, useMemo, useRef } from "react";
 import { useAppActions } from "../../hooks";
 import { getPreviewValue } from "../../utils/misc";
-import { CardWrapper } from "../layout/card-wrapper";
 
-// Memoized separator input to prevent unnecessary rerenders
 const SeparatorInput = memo<{ value: string; onChange: (s: string) => void }>(
   ({ value, onChange }) => {
     const id = useId();
@@ -53,29 +47,6 @@ const SeparatorInput = memo<{ value: string; onChange: (s: string) => void }>(
   },
 );
 
-// Memoized draggable column to prevent rerenders on unrelated changes
-const DraggableColumn = memo<{ column: string }>(({ column }) => {
-  const handleDragStart = useCallback(
-    (e: React.DragEvent) => {
-      e.dataTransfer.setData("text/plain", column);
-      e.dataTransfer.effectAllowed = "copy";
-    },
-    [column],
-  );
-
-  return (
-    <Badge
-      className="cursor-grab active:cursor-grabbing rounded-sm"
-      draggable
-      onDragStart={handleDragStart}
-    >
-      <GripVerticalIcon className="size-3" />
-      {column}
-    </Badge>
-  );
-});
-
-// Memoized drop zone with stable callbacks
 const PlaceholderDropZone = memo<{
   placeholderKey: string;
   label: string;
@@ -190,88 +161,4 @@ const PlaceholderDropZone = memo<{
   },
 );
 
-const ColumnPicker = ({ columns }: { columns: string[] }) => (
-  <div>
-    <p className="text-sm leading-none font-medium">Available column</p>
-    <div className="rounded-md border p-3 gap-2 flex flex-wrap">
-      {columns.map((column, index) => (
-        <DraggableColumn key={`${column}-${index}`} column={column} />
-      ))}
-    </div>
-  </div>
-);
-
-// Main component with selective state subscription
-export const FieldMapping = memo(() => {
-  const { state, placeholders } = useData();
-  const { resetMappings } = useAppActions();
-
-  const availableColumns = useMemo(
-    () =>
-      state.data.length > 0
-        ? Object.keys(state.data[0]).filter((key) => key !== "id")
-        : [],
-    [state.data],
-  );
-
-  const mappingLookup = useMemo(
-    () =>
-      state.placeholderMappings.reduce(
-        (acc, mapping) => {
-          acc[mapping.placeholderKey] = mapping;
-          return acc;
-        },
-        {} as Record<string, any>,
-      ),
-    [state.placeholderMappings],
-  );
-
-  if (state.mode === "manual") return null;
-
-  if (availableColumns.length === 0) {
-    return (
-      <CardWrapper group="fieldMapping">
-        <div className="rounded-md border">
-          <div className="p-10 block">
-            <p className="text-sm text-muted-foreground text-center">
-              No column available for mapping. To get started, please upload a
-              file or add your first row.
-            </p>
-          </div>
-        </div>
-      </CardWrapper>
-    );
-  }
-
-  return (
-    <CardWrapper group="fieldMapping" className="space-y-4">
-      <ColumnPicker columns={availableColumns} />
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {placeholders.map((placeholder) => {
-          if (!placeholder.mappable) return;
-
-          const mapping = mappingLookup[placeholder.key];
-          return (
-            <PlaceholderDropZone
-              key={placeholder.key}
-              placeholderKey={placeholder.key}
-              label={placeholder.label}
-              mappedColumns={mapping?.columns || []}
-              separator={mapping?.separator}
-              mapping={mapping}
-              data={state.data}
-              mode={state.mode}
-            />
-          );
-        })}
-      </div>
-
-      <Button size="sm" className="w-full mt-4" onClick={resetMappings}>
-        Reset Mappings
-      </Button>
-    </CardWrapper>
-  );
-});
-
-FieldMapping.displayName = "FieldMapping";
+export { PlaceholderDropZone };

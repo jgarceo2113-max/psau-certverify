@@ -5,17 +5,17 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { GroupMeta } from "../../constants";
+import { GROUP_META } from "../../constants";
 
 interface CardWrapperProps {
-  group: keyof typeof GroupMeta;
+  group: keyof typeof GROUP_META;
   children: React.ReactNode;
   className?: string;
 }
 
 const CardWrapper = (props: CardWrapperProps) => {
   const { group, children, className } = props;
-  const meta = GroupMeta[group];
+  const meta = GROUP_META[group];
 
   return (
     <Card>
