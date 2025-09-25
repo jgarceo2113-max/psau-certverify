@@ -7,7 +7,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-export const SidebarHeaderComponent = () => {
+const SidebarHeaderComponent = () => {
   const { toggleSidebar } = useSidebar();
 
   return (

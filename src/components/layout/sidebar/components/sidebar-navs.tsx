@@ -1,9 +1,5 @@
 "use client";
 
-import type { Models } from "appwrite";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import React from "react";
 import {
   SidebarContent,
   SidebarGroup,
@@ -14,6 +10,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useUser } from "@/contexts";
+import type { Models } from "appwrite";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import React from "react";
 import { SidebarNavigation } from "../config";
 
 const getUserNavigation = (user: Models.User<Models.Preferences> | null) => {

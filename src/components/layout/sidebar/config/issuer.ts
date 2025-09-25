@@ -1,12 +1,13 @@
+import { RouteLink } from "@/types";
 import {
   FileTextIcon,
   LayoutDashboardIcon,
   SettingsIcon,
   WholeWordIcon,
 } from "lucide-react";
-import type { PageMetaMap, SidebarItem } from "../types/types";
+import type { PageMetaMap } from "../types/types";
 
-export const issuerConfig: SidebarItem[] = [
+export const issuerConfig: RouteLink[] = [
   {
     href: "/app/dashboard",
     label: "Dashboard",
