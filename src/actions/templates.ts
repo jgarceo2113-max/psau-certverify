@@ -1,41 +1,12 @@
 "use server";
 
-import { revalidateTag, unstable_cache } from "next/cache";
-import {
-  type Databases,
-  ID,
-  type Models,
-  Permission,
-  Query,
-  Role,
-} from "node-appwrite";
-import { InputFile } from "node-appwrite/file";
 import { createSessionClient } from "@/lib/server/appwrite";
+import { revalidateTag } from "next/cache";
+import { type Databases, ID, Permission, Query, Role } from "node-appwrite";
+import { InputFile } from "node-appwrite/file";
 import { getLoggedInUser } from ".";
-
-type User = Models.User<Models.Preferences> | null;
-type Document = Models.Document;
-
-function withCache<T>(fn: () => Promise<T>, key: string, revalidate: number) {
-  const cached = unstable_cache(fn, [key], { revalidate, tags: [key] });
-  return async (refresh = false) => (refresh ? fn() : cached());
-}
-
-function validateEnvVars() {
-  const databaseId = process.env.APPWRITE_DATABASE_ID;
-  const templates = process.env.APPWRITE_TEMPLATE;
-  const certificates = process.env.APPWRITE_CERTIFICATES;
-  const templateBucket = process.env.APPWRITE_STORAGE_JSON;
-  const coverBucket = process.env.APPWRITE_STORAGE_COVER;
-
-  if (!databaseId) throw new Error("APPWRITE_DATABASE_ID is not defined");
-  if (!templates) throw new Error("APPWRITE_TEMPLATE is not defined");
-  if (!certificates) throw new Error("APPWRITE_CERTIFICATES is not defined");
-  if (!templateBucket) throw new Error("APPWRITE_STORAGE_JSON is not defined");
-  if (!coverBucket) throw new Error("APPWRITE_STORAGE_COVER is not defined");
-
-  return { databaseId, templates, certificates, templateBucket, coverBucket };
-}
+import { Document, User } from "./types";
+import { validateEnvVars, withCache } from "./utils";
 
 // --- Core implementations (keep your original signatures) ---
 async function fetchTemplateCount(userId: string, databases: Databases) {
@@ -45,39 +16,6 @@ async function fetchTemplateCount(userId: string, databases: Databases) {
     databaseId: databaseId,
     collectionId: templates,
     queries: [Query.equal("author", userId), Query.equal("isDeleted", false)],
-  });
-
-  return result;
-}
-
-async function fetchIssuedCertificates(userId: string, databases: Databases) {
-  const { databaseId, certificates } = validateEnvVars();
-
-  const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const endOfMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0);
-
-  const result = await databases.listDocuments({
-    databaseId: databaseId,
-    collectionId: certificates,
-    queries: [
-      Query.equal("issuer", userId),
-      Query.equal("status", "valid"),
-      Query.greaterThanEqual("$createdAt", startOfMonth.toISOString()),
-      Query.lessThanEqual("$createdAt", endOfMonth.toISOString()),
-    ],
-  });
-
-  return result;
-}
-
-async function fetchPendingCertificates(userId: string, databases: Databases) {
-  const { databaseId, certificates } = validateEnvVars();
-
-  const result = await databases.listDocuments({
-    databaseId: databaseId,
-    collectionId: certificates,
-    queries: [Query.equal("issuer", userId), Query.equal("status", "pending")],
   });
 
   return result;
@@ -132,46 +70,6 @@ export async function getTemplateCount(user?: User, refresh = false) {
   const cachedFn = withCache(
     wrappedFetch,
     `templateCount-${currentUser.$id}`,
-    60,
-  );
-
-  return cachedFn(refresh);
-}
-
-export async function getIssuedCertificates(user?: User, refresh = false) {
-  const currentUser = user || (await getLoggedInUser());
-  const { databases } = await createSessionClient();
-
-  if (!currentUser) {
-    throw new Error("Not authenticated");
-  }
-
-  const wrappedFetch = () =>
-    fetchIssuedCertificates(currentUser.$id, databases);
-
-  const cachedFn = withCache(
-    wrappedFetch,
-    `issuedCertificates-${currentUser.$id}`,
-    60,
-  );
-
-  return cachedFn(refresh);
-}
-
-export async function getPendingCertificates(user?: User, refresh = false) {
-  const currentUser = user || (await getLoggedInUser());
-  const { databases } = await createSessionClient();
-
-  if (!currentUser) {
-    throw new Error("Not authenticated");
-  }
-
-  const wrappedFetch = () =>
-    fetchPendingCertificates(currentUser.$id, databases);
-
-  const cachedFn = withCache(
-    wrappedFetch,
-    `pendingCertificates-${currentUser.$id}`,
     60,
   );
 

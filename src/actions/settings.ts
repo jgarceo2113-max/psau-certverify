@@ -1,11 +1,11 @@
 "use server";
 
-import { ID, type Models, Permission, Role } from "node-appwrite";
-import { InputFile } from "node-appwrite/file";
-import sharp from "sharp";
 import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
 import type { Settings } from "@/features/settings/types";
 import { createSessionClient } from "@/lib/server/appwrite";
+import { ID, type Models, Permission, Role } from "node-appwrite";
+import { InputFile } from "node-appwrite/file";
+import sharp from "sharp";
 
 type User = Models.User<Models.Preferences>;
 

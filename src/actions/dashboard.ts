@@ -1,10 +1,10 @@
-import { getLoggedInUser } from ".";
-import { getHealth } from "./health";
 import {
   getIssuedCertificates,
+  getLoggedInUser,
   getPendingCertificates,
   getTemplateCount,
-} from "./templates";
+} from ".";
+import { getHealth } from "./health";
 
 export async function getDashboardStats() {
   const user = await getLoggedInUser();
