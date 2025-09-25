@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { VerifyState } from "../types/types";
+import type { VerifyState } from "../types/verification.types";
 
 export const useVerifyStore = create<VerifyState>((set) => ({
   results: null,

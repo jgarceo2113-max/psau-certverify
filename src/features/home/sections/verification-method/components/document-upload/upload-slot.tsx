@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useRef } from "react";
 import { Dropzone } from "@/components/shared/dropzone";
-import { useVerify } from "../hooks/use-verify";
-import { useVerifyStore } from "../store/verifyStore";
+import { useCallback, useRef } from "react";
+import { useVerify } from "../../hooks/use-verify";
+import { useVerifyStore } from "../../store/verifyStore";
 
 const UploadSlot = () => {
   const dropzoneRef = useRef<React.ComponentRef<typeof Dropzone> | null>(null);

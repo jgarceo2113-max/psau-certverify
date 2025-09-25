@@ -1,5 +1,5 @@
 import { CreditCardIcon } from "lucide-react";
-import { Card } from "../shared-component";
+import { Card } from "../shared/card";
 import { SearchSlot } from "./search-slot";
 
 const SearchMethod = () => {

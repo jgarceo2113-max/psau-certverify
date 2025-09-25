@@ -1,6 +1,6 @@
-import { ScanQrCodeIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Card } from "../shared-component";
+import { ScanQrCodeIcon } from "lucide-react";
+import { Card } from "../shared/card";
 import { ScannerStatus } from "./scanner-icon-status";
 import { ScannerSlot } from "./scanner-slot";
 

@@ -1,6 +1,6 @@
 import { WrenchIcon } from "lucide-react";
 import { SectionContainer, StepCard } from "../components";
-import { ProcessItems } from "../constants";
+import { ProcessItems } from "../constants/process-data";
 
 const HowItWorks = () => {
   return (

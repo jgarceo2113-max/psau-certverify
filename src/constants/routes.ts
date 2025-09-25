@@ -1,8 +1,8 @@
+import { RouteLink } from "@/types/ui/component.types";
 import {
   CircleQuestionMarkIcon,
   GlobeIcon,
   HouseIcon,
-  type LucideIcon,
   MailIcon,
   MapPinIcon,
   PhoneIcon,
@@ -11,13 +11,9 @@ import {
   WrenchIcon,
 } from "lucide-react";
 
-export interface NavigationLinks {
-  href: string;
-  label: string;
-  icon: LucideIcon;
-}
+/* ----------------------------- Landing Routes ----------------------------- */
 
-export const NavLinks: Array<NavigationLinks> = [
+export const AnchorLinks: RouteLink[] = [
   { href: "#home", label: "Home", icon: HouseIcon },
   { href: "#verification", label: "Verification", icon: ShieldCheckIcon },
   { href: "#how-it-works", label: "How It Works", icon: WrenchIcon },
@@ -25,7 +21,7 @@ export const NavLinks: Array<NavigationLinks> = [
   { href: "#faq", label: "FAQ", icon: CircleQuestionMarkIcon },
 ];
 
-export const ResourceLinks: Array<NavigationLinks> = [
+export const ResourceLinks: RouteLink[] = [
   {
     href: "https://psau.edu.ph/",
     label: "PSAU Official Website",
@@ -33,7 +29,7 @@ export const ResourceLinks: Array<NavigationLinks> = [
   },
 ];
 
-export const ContactLinks: Array<NavigationLinks> = [
+export const ContactLinks: RouteLink[] = [
   {
     href: "mailto:registrar@psau.edu.ph",
     label: "registrar@psau.edu.ph",

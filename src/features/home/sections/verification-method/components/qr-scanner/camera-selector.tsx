@@ -1,4 +1,3 @@
-import { memo } from "react";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -7,7 +6,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { useScanner } from "../hooks/use-scanner";
+import { memo } from "react";
+import type { useScanner } from "../../hooks/use-scanner";
 
 interface CameraSelectorProps
   extends Pick<

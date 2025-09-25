@@ -1,12 +1,12 @@
-import { CircleQuestionMarkIcon } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { CircleQuestionMarkIcon } from "lucide-react";
 import { SectionContainer } from "../components";
-import { FAQItems } from "../constants";
+import { FAQItems } from "../constants/faq-data";
 
 const FAQ = () => {
   return (

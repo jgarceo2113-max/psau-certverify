@@ -1,7 +1,7 @@
-import { useShallow } from "zustand/react/shallow";
 import { useToastStore } from "@/stores/toast-store";
+import { useShallow } from "zustand/react/shallow";
 import { useVerifyStore } from "../store/verifyStore";
-import type { CertificateData } from "../types/types";
+import type { CertificateData } from "../types/verification.types";
 import { type UseValidate, useValidate } from "./use-validate";
 
 /**

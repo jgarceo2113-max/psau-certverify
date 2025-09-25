@@ -1,6 +1,6 @@
 import { StarIcon } from "lucide-react";
 import { FeatureCard, SectionContainer } from "../components";
-import { FeatureItems } from "../constants";
+import { FeatureItems } from "../constants/features-data";
 
 const Features = () => {
   return (

@@ -1,5 +1,3 @@
-import { LogInIcon, MenuIcon, UserPlusIcon } from "lucide-react";
-import Link from "next/link";
 import { BRAND_CONFIG, Brand } from "@/components/shared/branding";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +10,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { NavLinks } from "../constants";
+import { AnchorLinks } from "@/constants";
+import { LogInIcon, MenuIcon, UserPlusIcon } from "lucide-react";
+import Link from "next/link";
 
 const MobileNavigation = () => {
   return (
@@ -40,7 +40,7 @@ const MobileNavigation = () => {
           </div>
         </SheetHeader>
         <nav className="flex flex-col space-y-1 px-4">
-          {NavLinks.map(({ href, label, icon: Icon }) => (
+          {AnchorLinks.map(({ href, label, icon: Icon }) => (
             <SheetClose key={href} asChild>
               <Button variant="ghost" className="justify-start" asChild>
                 <a href={href}>

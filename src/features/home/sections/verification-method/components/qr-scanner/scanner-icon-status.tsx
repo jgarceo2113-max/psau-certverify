@@ -1,7 +1,7 @@
 "use client";
 
 import { CameraIcon, Loader2Icon } from "lucide-react";
-import { useVerifyStore } from "../store/verifyStore";
+import { useVerifyStore } from "../../store/verifyStore";
 
 const ScannerStatus = () => {
   const processing = useVerifyStore((s) => s.processing);

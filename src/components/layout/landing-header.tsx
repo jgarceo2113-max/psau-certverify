@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Brand } from "@/components/shared/branding";
 import { Button } from "@/components/ui/button";
-import { NavLinks } from "../constants/navigation-data";
-import { MobileNavigation } from "./mobile-navigation";
+import { AnchorLinks } from "@/constants";
+import Link from "next/link";
+import { MobileNavigation } from "./landing-mobile-nav";
 
 const Header = () => {
   return (
@@ -16,7 +16,7 @@ const Header = () => {
           </div>
 
           <nav className="hidden items-center space-x-8 xl:flex">
-            {NavLinks.map(({ href, label }) => (
+            {AnchorLinks.map(({ href, label }) => (
               <a href={href} key={href} className="group relative">
                 <span>{label}</span>
                 <span className="bg-primary absolute -bottom-1 left-1/2 h-0.5 w-0 transition-all group-hover:w-3/6"></span>

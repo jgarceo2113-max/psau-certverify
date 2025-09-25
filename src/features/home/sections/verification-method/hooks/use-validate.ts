@@ -1,7 +1,7 @@
+import { verifyCertificateId } from "@/actions";
 import jsQR from "jsqr";
 import { useCallback } from "react";
-import { verifyCertificateId } from "@/actions";
-import type { CertificateData } from "../types/types";
+import type { CertificateData } from "../types/verification.types";
 
 /** Maximum dimension for image processing to maintain performance */
 const MAX_IMAGE_DIMENSION = 2048;

@@ -1,5 +1,5 @@
 import { UploadIcon } from "lucide-react";
-import { Card } from "../shared-component";
+import { Card } from "../shared/card";
 import { UploadSlot } from "./upload-slot";
 
 const UploadMethod = () => {
