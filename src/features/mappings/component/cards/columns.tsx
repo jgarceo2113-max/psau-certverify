@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { GripVerticalIcon } from "lucide-react";
 import { memo, useCallback, useMemo } from "react";
 import { useData } from "../../contexts";
-import { CardWrapper } from "../layout";
+import { CardWrapper, NoColumn } from "../layout";
 
 const DraggableColumn = memo<{ column: string }>(({ column }) => {
   const handleDragStart = useCallback(
@@ -37,6 +37,16 @@ const Columns = () => {
         : [],
     [state.data],
   );
+
+  if (state.mode === "manual") return null;
+
+  if (availableColumns.length === 0) {
+    return (
+      <CardWrapper group="column">
+        <NoColumn />
+      </CardWrapper>
+    );
+  }
 
   return (
     <CardWrapper group="column">

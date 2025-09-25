@@ -16,95 +16,139 @@ import { ImageZoom } from "@/components/ui/shadcn-io/image-zoom";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useData } from "../../contexts";
-import { ProgressDialog, ProgresssDialogRef } from "../layout";
-import { CardWrapper } from "../layout/card-wrapper";
+import { usePreviewUrl } from "../../hooks";
+import { CardWrapper, ProgressDialog, ProgresssDialogRef } from "../layout";
 
 const Preview = () => {
   const { state, generateCertificate } = useData();
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = usePreviewUrl();
+  const [generationState, setGenerationState] = useState({
+    isGenerating: false,
+    error: null as string | null,
+    lastRowId: null as string | null,
+  });
   const [showAlert, setShowAlert] = useState(false);
 
   const batchGenerationRef = useRef<ProgresssDialogRef | null>(null);
 
-  // Memoized cleanup function
-  const cleanupUrl = useCallback((url: string) => {
-    try {
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      console.warn("Failed to revoke URL:", err);
-    }
-  }, []);
+  const shouldAutoGenerate =
+    state.activeRowId &&
+    !state.loading &&
+    !previewUrl &&
+    !generationState.isGenerating &&
+    !generationState.error &&
+    state.activeRowId !== generationState.lastRowId;
 
-  const handleGeneratePreview = useCallback(async () => {
-    if (!state.activeRowId || isGenerating) return;
+  const canGenerate = Boolean(
+    state.activeRowId && !generationState.isGenerating,
+  );
+  const canBatchGenerate = Boolean(
+    state.data.length && !generationState.isGenerating,
+  );
 
-    setIsGenerating(true);
-    setError(null);
+  const handleGeneratePreview = useCallback(
+    async (isAutoGeneration = false) => {
+      if (!state.activeRowId || generationState.isGenerating) return;
 
-    try {
-      if (previewUrl) {
-        cleanupUrl(previewUrl);
+      const currentRowId = state.activeRowId;
+
+      setGenerationState((prev) => ({
+        ...prev,
+        isGenerating: true,
+        error: null,
+        lastRowId: currentRowId,
+      }));
+
+      // Clear existing preview when switching rows or manually regenerating
+      if (!isAutoGeneration || generationState.lastRowId !== currentRowId) {
         setPreviewUrl(null);
       }
 
-      const { url } = await generateCertificate({
-        rowId: state.activeRowId,
-        multiplier: 2,
-      });
+      try {
+        const { url } = await generateCertificate({
+          rowId: currentRowId,
+          multiplier: 2,
+        });
 
-      setPreviewUrl(url);
-    } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Failed to generate preview";
-      setError(message);
-      console.error("Preview generation error:", error);
-    } finally {
-      setIsGenerating(false);
-    }
-  }, [
-    state.activeRowId,
-    generateCertificate,
-    previewUrl,
-    cleanupUrl,
-    isGenerating,
-  ]);
+        // Check if row changed during generation (race condition protection)
+        if (currentRowId !== state.activeRowId) {
+          // Row changed during generation, cleanup the URL
+          try {
+            URL.revokeObjectURL(url);
+          } catch (err) {
+            console.warn("Failed to revoke stale URL:", err);
+          }
+          return;
+        }
 
-  useEffect(() => {
-    if (
-      !state.loading &&
-      state.activeRowId &&
-      !previewUrl &&
-      !isGenerating &&
-      !error
-    ) {
-      handleGeneratePreview();
-    }
-  }, [
-    state.loading,
-    state.activeRowId,
-    previewUrl,
-    isGenerating,
-    error,
-    handleGeneratePreview,
-  ]);
-
-  useEffect(() => {
-    if (previewUrl) {
-      cleanupUrl(previewUrl);
-      setPreviewUrl(null);
-      setError(null);
-    }
-  }, [state.activeRowId, cleanupUrl]);
-
-  useEffect(() => {
-    return () => {
-      if (previewUrl) {
-        cleanupUrl(previewUrl);
+        setPreviewUrl(url);
+        setGenerationState((prev) => ({
+          ...prev,
+          isGenerating: false,
+          error: null,
+        }));
+      } catch (error) {
+        // Only update error if we're still on the same row
+        if (currentRowId === state.activeRowId) {
+          const message =
+            error instanceof Error
+              ? error.message
+              : "Failed to generate preview";
+          setGenerationState((prev) => ({
+            ...prev,
+            isGenerating: false,
+            error: message,
+          }));
+          console.error("Preview generation error:", error);
+        }
       }
-    };
-  }, [previewUrl, cleanupUrl]);
+    },
+    [
+      state.activeRowId,
+      generateCertificate,
+      generationState.isGenerating,
+      generationState.lastRowId,
+      setPreviewUrl,
+    ],
+  );
+
+  useEffect(() => {
+    // Handle row changes - reset error state and clear preview
+    if (state.activeRowId !== generationState.lastRowId && state.activeRowId) {
+      setGenerationState((prev) => ({
+        ...prev,
+        error: null,
+      }));
+
+      // Clear preview when row changes
+      setPreviewUrl(null);
+
+      // Auto-generate for new row if not loading and not currently generating
+      if (!state.loading && !generationState.isGenerating) {
+        handleGeneratePreview(true);
+      }
+    }
+  }, [
+    state.activeRowId,
+    state.loading,
+    generationState.lastRowId,
+    generationState.isGenerating,
+    handleGeneratePreview,
+    setPreviewUrl,
+  ]);
+
+  const handleManualGenerate = useCallback(() => {
+    handleGeneratePreview(false);
+  }, [handleGeneratePreview]);
+
+  const handleBatchGenerate = useCallback(() => {
+    setShowAlert(true);
+  }, []);
+
+  const handleAlertConfirm = useCallback(() => {
+    setShowAlert(false);
+    batchGenerationRef.current?.startUpload();
+  }, []);
 
   return (
     <>
@@ -127,27 +171,27 @@ const Preview = () => {
         )}
 
         <LoadingButton
-          onClick={handleGeneratePreview}
-          disabled={!state.activeRowId}
+          onClick={handleManualGenerate}
+          disabled={!canGenerate}
           className="w-full"
-          variant={error ? "destructive" : "default"}
+          variant={generationState.error ? "destructive" : "default"}
           showLoader
-          loading={isGenerating || state.loading}
+          loading={generationState.isGenerating || state.loading}
           loadingLabel="Generating"
-          label={error ? "Retry Generate" : "Generate Preview"}
+          label={generationState.error ? "Retry Generate" : "Generate Preview"}
         />
 
         <Button
           className="w-full"
           variant="secondary"
-          disabled={!state.data.length}
-          onClick={() => setShowAlert(true)}
+          disabled={!canBatchGenerate}
+          onClick={handleBatchGenerate}
         >
           Generate Certificates
         </Button>
       </CardWrapper>
 
-      <AlertDialog open={showAlert} onOpenChange={(o) => !o && setShowAlert(o)}>
+      <AlertDialog open={showAlert} onOpenChange={setShowAlert}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Ready to generate certificates?</AlertDialogTitle>
@@ -160,9 +204,7 @@ const Preview = () => {
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction asChild>
-              <Button onClick={() => batchGenerationRef.current?.startUpload()}>
-                Generate
-              </Button>
+              <Button onClick={handleAlertConfirm}>Generate</Button>
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

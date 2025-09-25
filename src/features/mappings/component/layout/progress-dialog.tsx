@@ -1,3 +1,4 @@
+// ProgressDialog.tsx
 "use client";
 
 import {
@@ -10,114 +11,91 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Progress } from "@/components/ui/progress";
-import { ID } from "appwrite";
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useImperativeHandle,
-  useState,
-} from "react";
-import { useData } from "../../contexts";
+import { forwardRef, useImperativeHandle } from "react";
+import { useBatchGeneration } from "../../hooks/use-batch-generation";
+import { ProgressDialogRef } from "../../type";
 
-export interface ProgresssDialogRef {
-  startUpload: () => void;
-}
-const ProgressDialog = forwardRef<ProgresssDialogRef>((_, ref) => {
-  const { state, generatePreview } = useData();
+const ProgressDialog = forwardRef<ProgressDialogRef>((_, ref) => {
+  const { batchState, startBatchGeneration, handleClose } =
+    useBatchGeneration();
 
-  const [isOpen, setIsOpen] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [completed, setCompleted] = useState(0);
-  const [failedRows, setFailedRows] = useState<string[]>([]);
-
-  const handleClose = useCallback(
-    (open: boolean) => {
-      if (!isUploading) setIsOpen(open);
-    },
-    [isUploading],
+  useImperativeHandle(
+    ref,
+    () => ({
+      startUpload: startBatchGeneration,
+    }),
+    [startBatchGeneration],
   );
 
-  const resetFlagsToDefault = () => {
-    setIsOpen(true);
-    setIsUploading(true);
-    setProgress(0);
-    setCompleted(0);
-    setFailedRows([]);
-  };
-
-  useEffect(() => {
-    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (isUploading) {
-        e.preventDefault();
-        e.returnValue =
-          "Certificate generation in progress. Are you sure you want to leave?";
-      }
-    };
-
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
-  }, [isUploading]);
-
-  useImperativeHandle(ref, () => ({
-    startUpload: async () => {
-      resetFlagsToDefault();
-
-      const rows = state.data;
-      const chunkSize = 50;
-      let localCompleted = 0;
-
-      for (let i = 0; i < rows.length; i += chunkSize) {
-        const chunk = rows.slice(i, i + chunkSize);
-
-        // Await all in the chunk
-        await Promise.all(
-          chunk.map(async (row) => {
-            const Id = ID.unique();
-            const { url } = await generatePreview(row.id, Id);
-
-            try {
-              // Increment local counter
-              localCompleted++;
-              setCompleted(localCompleted);
-              setProgress(Math.round((localCompleted / rows.length) * 100));
-            } catch (err: unknown) {
-              console.error("Upload failed for row:", row.id, err);
-              setFailedRows((prev) => [...prev, row.id]);
-            } finally {
-              URL.revokeObjectURL(url);
-            }
-          }),
-        );
-      }
-
-      setIsUploading(false);
-    },
-  }));
+  // Find the last failed certificate
+  const lastFailedCertificate = batchState.completedCertificates
+    .slice()
+    .reverse()
+    .find((cert) => !cert.success);
 
   return (
-    <AlertDialog open={isOpen} onOpenChange={handleClose}>
-      <AlertDialogContent>
+    <AlertDialog open={batchState.isOpen} onOpenChange={handleClose}>
+      <AlertDialogContent className="sm:max-w-md">
         <AlertDialogHeader>
-          <AlertDialogTitle>Generating Certificates</AlertDialogTitle>
+          <AlertDialogTitle>
+            {batchState.isGenerating
+              ? "Generating Certificates"
+              : "Generation Complete"}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            {isUploading
-              ? `Generating ${completed} of ${state.data.length} certificates (${progress}%)`
-              : failedRows.length
-                ? `Failed rows: ${failedRows.join(", ")}`
-                : "Batch generation complete."}
+            {batchState.isGenerating ? (
+              `Processing ${batchState.completed} of ${batchState.total} certificates (${batchState.progress}%)`
+            ) : (
+              <>
+                <p className="mb-2">
+                  Generated {batchState.completedCertificates.length} of{" "}
+                  {batchState.total} certificates.
+                </p>
+                {batchState.failedRows.length > 0 ? (
+                  <>
+                    <p className="text-destructive">
+                      Failed: {batchState.failedRows.length} certificates
+                    </p>
+                    {lastFailedCertificate && (
+                      <p className="text-destructive text-sm mt-1">
+                        Last error:{" "}
+                        {lastFailedCertificate.error || "Unknown error"}
+                      </p>
+                    )}
+                  </>
+                ) : (
+                  <p>
+                    Successfully generated all {batchState.total} certificates.
+                  </p>
+                )}
+              </>
+            )}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
-        {isUploading && <Progress value={progress} className="my-4" />}
+        {batchState.isGenerating && (
+          <div className="space-y-2">
+            <Progress value={batchState.progress} className="w-full" />
+            <div className="flex justify-between text-sm text-muted-foreground">
+              <span>{batchState.completed} completed</span>
+              <span>{batchState.total - batchState.completed} remaining</span>
+            </div>
+          </div>
+        )}
 
         <AlertDialogFooter>
-          <AlertDialogAction disabled={isUploading}>Close</AlertDialogAction>
+          <AlertDialogAction
+            disabled={batchState.isGenerating}
+            className="w-full"
+          >
+            {batchState.isGenerating ? "Generating..." : "Close"}
+          </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
   );
 });
+
+ProgressDialog.displayName = "ProgressDialog";
 
 export { ProgressDialog };
