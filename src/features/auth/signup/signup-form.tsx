@@ -1,9 +1,5 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useState } from "react";
-import { useForm } from "react-hook-form";
-import { useShallow } from "zustand/react/shallow";
 import { signupWithEmail } from "@/actions";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { PasswordInput } from "@/components/shared/password-input";
@@ -17,6 +13,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useToastStore } from "@/stores/toast-store";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useCallback, useState } from "react";
+import { useForm } from "react-hook-form";
+import { useShallow } from "zustand/react/shallow";
 import { PasswordRuleDisplay } from "./password-rules";
 import { type SignupFormData, signupSchema } from "./signup-schema";
 
@@ -97,6 +97,7 @@ const SignupForm = () => {
                   <Input
                     type="email"
                     placeholder="john_doe@example.com"
+                    maxLength={100}
                     {...field}
                   />
                 </FormControl>
