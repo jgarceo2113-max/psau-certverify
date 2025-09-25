@@ -1,6 +1,7 @@
 "use client";
 
 import { Dropzone } from "@/components/shared/dropzone";
+import { CERTIFICATE_FILE } from "@/constants";
 import { useCallback, useRef } from "react";
 import { useVerify } from "../../hooks/use-verify";
 import { useVerifyStore } from "../../store/verifyStore";
@@ -28,15 +29,9 @@ const UploadSlot = () => {
 
   return (
     <Dropzone
-      accept={
-        {
-          "image/png": [".png"],
-          "image/jpeg": [".jpg", ".jpeg"],
-          "application/pdf": [".pdf"],
-        } as const
-      }
-      maxFiles={1}
-      maxSize={10 * 1024 ** 2}
+      accept={CERTIFICATE_FILE.ACCEPTED_TYPES}
+      maxFiles={CERTIFICATE_FILE.MAX_FILE}
+      maxSize={CERTIFICATE_FILE.MAX_FILE_SIZE}
       onFilesUpload={handleFileUpload}
       processing={processing}
       ref={dropzoneRef}
