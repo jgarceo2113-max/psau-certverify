@@ -1,8 +1,9 @@
+import { PASSWORD_RULES } from "@/constants";
+import { cn } from "@/lib/utils";
 import { CheckIcon, XIcon } from "lucide-react";
 import { type Control, useWatch } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
-import { cn } from "@/lib/utils";
-import { PasswordRules, type SignupFormData } from "./signup-schema";
+import { SignupFormData } from "../schema/signup-schema";
 
 interface PasswordRuleDisplayProps {
   control: Control<SignupFormData>;
@@ -11,7 +12,7 @@ interface PasswordRuleDisplayProps {
 const PasswordRuleDisplay = ({ control }: PasswordRuleDisplayProps) => {
   const password = useWatch({ control, name: "password" }) || "";
 
-  const rules = Object.entries(PasswordRules).map(([key, rule]) => ({
+  const rules = Object.entries(PASSWORD_RULES).map(([key, rule]) => ({
     label: rule.message,
     valid:
       key === "length"

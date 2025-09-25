@@ -1,16 +1,16 @@
 "use client";
 
-import { EyeIcon, EyeOffIcon } from "lucide-react";
-import React, { useCallback, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { EyeIcon, EyeOffIcon } from "lucide-react";
+import React, { useCallback, useState } from "react";
 
 interface PasswordInputProps
   extends Omit<React.ComponentProps<typeof Input>, "type"> {}
 
 const PasswordInput = React.memo(
   React.forwardRef<HTMLInputElement, PasswordInputProps>(
-    ({ className, disabled, ...props }, ref) => {
+    ({ className, disabled, maxLength = 128, ...props }, ref) => {
       const [isVisible, setIsVisible] = useState(false);
 
       const toggleVisibility = useCallback(() => {
@@ -24,6 +24,7 @@ const PasswordInput = React.memo(
             className={cn("pr-10", className)}
             type={isVisible ? "text" : "password"}
             disabled={disabled}
+            maxLength={maxLength}
             {...props}
           />
           <button

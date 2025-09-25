@@ -1,8 +1,9 @@
 "use client";
 
-import { signupWithEmail } from "@/actions";
+import { getLoggedInUser, loginWithEmail } from "@/actions";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { PasswordInput } from "@/components/shared/password-input";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   Form,
   FormControl,
@@ -12,15 +13,17 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { useUser } from "@/contexts";
+import { cn } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
-import { PasswordRuleDisplay } from "./password-rules";
-import { type SignupFormData, signupSchema } from "./signup-schema";
+import { type LoginFormData, loginSchema } from "../schema/login-schema";
 
-const SignupForm = () => {
+const LoginForm = () => {
   const [loading, setLoading] = useState(false);
   const { start, stop, error } = useToastStore(
     useShallow((s) => ({
@@ -30,74 +33,60 @@ const SignupForm = () => {
     })),
   );
 
-  const form = useForm<SignupFormData>({
-    resolver: zodResolver(signupSchema),
+  const router = useRouter();
+  const { setUser } = useUser();
+
+  const form = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
-      fullName: "",
       email: "",
       password: "",
-      confirmPassword: "",
+      rememberMe: false,
     },
   });
 
-  const handleSignup = useCallback(
-    async (data: SignupFormData) => {
+  const handleLogin = useCallback(
+    async (data: LoginFormData) => {
       setLoading(true);
-      try {
-        start("Creating account...");
-        const result = await signupWithEmail(data);
+      start("Logging in...");
 
-        if (result && !result.ok) {
-          throw new Error(result.error);
+      try {
+        const res = await loginWithEmail(data);
+
+        if (res.ok) {
+          const user = await getLoggedInUser();
+          setUser(user);
+          stop("Login successfully");
+          router.push("/app/dashboard");
         } else {
-          stop("Account created successfully");
+          throw new Error(res.error || "Login failed");
         }
       } catch (err: unknown) {
         const message =
-          err instanceof Error ? err.message : "Unexpected error occured";
+          err instanceof Error ? err.message : "Unexpected error ocurred";
         error(message);
       } finally {
         setLoading(false);
         form.reset();
       }
     },
-    [form, start, stop, error],
+    [form, router, setUser, start, stop, error],
   );
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleSignup)} noValidate>
+      <form onSubmit={form.handleSubmit(handleLogin)} noValidate>
         <fieldset className="space-y-5" disabled={loading}>
-          <FormField
-            control={form.control}
-            name="fullName"
-            render={({ field }) => (
-              <FormItem className="items-start -space-y-1">
-                <FormLabel>Full Name</FormLabel>
-                <FormControl>
-                  <Input
-                    type="string"
-                    placeholder="John Doe"
-                    maxLength={128}
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage className="text-xs" />
-              </FormItem>
-            )}
-          />
-
           <FormField
             control={form.control}
             name="email"
             render={({ field }) => (
-              <FormItem className="items-start -space-y-1">
+              <FormItem className="-space-y-1">
                 <FormLabel>Email</FormLabel>
                 <FormControl>
                   <Input
                     type="email"
                     placeholder="john_doe@example.com"
-                    maxLength={100}
                     {...field}
                   />
                 </FormControl>
@@ -114,28 +103,8 @@ const SignupForm = () => {
                 <FormLabel>Password</FormLabel>
                 <FormControl>
                   <PasswordInput
-                    maxLength={128}
                     placeholder="••••••••"
-                    autoComplete="new-password"
-                    {...field}
-                  />
-                </FormControl>
-                <PasswordRuleDisplay control={form.control} />
-              </FormItem>
-            )}
-          />
-
-          <FormField
-            control={form.control}
-            name="confirmPassword"
-            render={({ field }) => (
-              <FormItem className="-space-y-1">
-                <FormLabel>Password</FormLabel>
-                <FormControl>
-                  <PasswordInput
-                    maxLength={128}
-                    placeholder="••••••••"
-                    autoComplete="new-password"
+                    autoComplete="password"
                     {...field}
                   />
                 </FormControl>
@@ -144,11 +113,41 @@ const SignupForm = () => {
             )}
           />
 
+          <div className="flex items-center justify-between gap-4">
+            <FormField
+              control={form.control}
+              name="rememberMe"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-center gap-2">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <FormLabel className="text-sm font-normal">
+                    Remember Me?
+                  </FormLabel>
+                </FormItem>
+              )}
+            />
+
+            <a
+              href="#"
+              className={cn(
+                "text-muted-foreground text-sm hover:text-foreground hover:underline",
+                loading && "pointer-events-none opacity-50 cursor-not-allowed",
+              )}
+            >
+              Forgot your password
+            </a>
+          </div>
+
           <LoadingButton
             className="w-full"
-            label="Create Account"
+            label="Log In"
             loading={loading}
-            loadingLabel="Creating account..."
+            loadingLabel="Authenticating..."
             size="lg"
           />
         </fieldset>
@@ -157,4 +156,4 @@ const SignupForm = () => {
   );
 };
 
-export { SignupForm };
+export { LoginForm };
