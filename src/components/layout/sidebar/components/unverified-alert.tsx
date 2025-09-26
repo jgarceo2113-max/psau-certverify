@@ -1,14 +1,16 @@
 "use client";
 
-import { useCallback, useState } from "react";
-import { useShallow } from "zustand/react/shallow";
 import { sendVerificationEmail } from "@/actions";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { useSidebar } from "@/components/ui/sidebar";
 import { useToastStore } from "@/stores/toast-store";
+import { useCallback, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 const UnverifiedAlert = ({ status }: { status: boolean }) => {
   const [sending, setSending] = useState(false);
+  const { state } = useSidebar();
 
   const { start, error, success } = useToastStore(
     useShallow((s) => ({
@@ -35,6 +37,8 @@ const UnverifiedAlert = ({ status }: { status: boolean }) => {
       setSending(false);
     }
   }, [start, error, success]);
+
+  if (state === "collapsed") return null;
 
   if (!status) {
     return (
