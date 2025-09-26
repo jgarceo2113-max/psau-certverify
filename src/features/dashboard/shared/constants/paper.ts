@@ -1,6 +1,8 @@
+import { PaperMapping } from "../types";
+
 export const STANDARD_DPI = 96;
 
-export const PaperSizeLabels = [
+export const PAPER_SIZE_LABELS = [
   "letter",
   "long",
   "legal",
@@ -10,15 +12,7 @@ export const PaperSizeLabels = [
   "tabloid",
 ] as const;
 
-export const PaperSizeMap: Record<
-  (typeof PaperSizeLabels)[number],
-  {
-    label: string;
-    labelSize: string;
-    width: number;
-    height: number;
-  }
-> = {
+export const PAPER_SIZE_MAP: PaperMapping = {
   letter: {
     label: "Letter (Short Bond)",
     labelSize: '8.5" x 11"',

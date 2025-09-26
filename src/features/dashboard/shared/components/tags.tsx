@@ -1,5 +1,5 @@
-import { v4 as uuidv4 } from "uuid";
 import { Badge } from "@/components/ui/badge";
+import { v4 as uuidv4 } from "uuid";
 
 const Tags = ({ tags, maxTag = 3 }: { tags: string[]; maxTag?: number }) => {
   const visibleTags = tags.slice(0, maxTag);

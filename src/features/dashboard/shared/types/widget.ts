@@ -11,3 +11,10 @@ export interface WidgetCardProps {
   fetchData: () => Promise<Record<string, any>>;
   renderData: (data: Record<string, any>, loading: boolean) => React.ReactNode;
 }
+
+export interface StatusData {
+  health: string;
+  description: string;
+  timestamp: Date;
+  ping: number;
+}

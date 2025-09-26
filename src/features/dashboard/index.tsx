@@ -1,12 +1,21 @@
-import { IssuerWidgets, TemplateManager } from "./components/issuer";
+"use client";
+
+import { useUser } from "@/contexts";
+import { IssuerDashboard } from "./issuer";
 
 const DashboardPage = () => {
-  return (
-    <div className="flex flex-col gap-6">
-      <IssuerWidgets />
-      <TemplateManager />
-    </div>
-  );
+  const { role } = useUser();
+
+  switch (role) {
+    case "admin":
+      return null;
+    case "issuer":
+      return <IssuerDashboard />;
+    case "user":
+      return null;
+    default:
+      return null;
+  }
 };
 
 export { DashboardPage };

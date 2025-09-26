@@ -2,19 +2,16 @@
 
 import { deleteTemplateById, getAllTemplates } from "@/actions";
 import { Button } from "@/components/ui/button";
+import { PAPER_SIZE_MAP } from "@/features/dashboard/shared/constants/paper";
 import { useTemplateStore } from "@/features/editor/stores";
 import { useToastStore } from "@/stores/toast-store";
 import { PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { PaperSizeMap } from "../../constans";
-import {
-  CreateTemplateDialog,
-  DeleteDialog,
-  type TemplateFormType,
-} from "../../dialog";
-import type { TemplateData, TemplateId } from "../../types";
+import { CreateTemplateDialog, DeleteDialog } from "../../dialogs";
+import { TemplateFormType } from "../../dialogs/create-dialog/create.schema";
+import { Template, TemplateId } from "../../types/templates";
 import { TemplateGrid } from "./template-grid";
 
 export const Header = ({
@@ -41,7 +38,7 @@ Header.displayName = "TemplateManagerHeader";
 const TemplateManager = () => {
   const [showCreate, setShowCreate] = useState(false);
   const [showDelete, setShowDelete] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState<TemplateData | null>(
+  const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(
     null,
   );
   const router = useRouter();
@@ -55,7 +52,7 @@ const TemplateManager = () => {
   );
 
   const [data, setData] = useState<{
-    templates: TemplateData[] | null;
+    templates: Template[] | null;
     error: string | null;
   }>({
     templates: null,
@@ -79,7 +76,7 @@ const TemplateManager = () => {
     (template: TemplateFormType) => {
       const { setName, setSize, setMeta, setId, setJsonId } =
         useTemplateStore.getState();
-      const size = PaperSizeMap[template.paperSize];
+      const size = PAPER_SIZE_MAP[template.paperSize];
 
       const isPortrait = template.isPortrait;
       const w = isPortrait ? size.width : size.height;

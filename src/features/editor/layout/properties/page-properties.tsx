@@ -6,7 +6,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { STANDARD_DPI } from "@/features/dashboard/constans";
+import { STANDARD_DPI } from "@/features/dashboard/shared/constants";
 import { debounce } from "@/lib/utils";
 import type { Canvas } from "fabric";
 import { InfoIcon } from "lucide-react";

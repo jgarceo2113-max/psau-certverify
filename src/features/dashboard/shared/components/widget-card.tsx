@@ -1,14 +1,15 @@
 "use client";
 
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 import {
   ChartNoAxesCombinedIcon,
   RefreshCcwIcon,
   XCircleIcon,
 } from "lucide-react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-import type { WidgetCardProps, WidgetState } from "../../types";
+import { WidgetCardProps, WidgetState } from "../types";
 
 const WidgetCard = memo<WidgetCardProps>((props) => {
   const {
@@ -156,4 +157,11 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
   );
 });
 
-export { WidgetCard };
+const WidgetLoading = () => (
+  <>
+    <Skeleton className="mt-2 mb-2 h-(--text-2xl) w-1/4 bg-(--b)" />
+    <Skeleton className="h-(--text-xs) w-1/2 bg-(--b)" />
+  </>
+);
+
+export { WidgetCard, WidgetLoading };

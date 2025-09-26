@@ -1,21 +1,22 @@
 "use client";
-
-import type { Models } from "appwrite";
-import { createContext, useContext, useState } from "react";
 import { getLoggedInUser } from "@/actions";
-
-type User = Models.User<Models.Preferences> | null;
+import { User, UserRole } from "@/types";
+import { createContext, useContext, useEffect, useState } from "react";
 
 type UserContextType = {
   user: User;
+  role: UserRole;
   setUser: (u: User) => void;
-  refreshUser: () => void;
+  setRole: (r: UserRole) => void;
+  refreshUser: () => Promise<void>;
 };
 
 const UserContext = createContext<UserContextType>({
   user: null,
+  role: null,
   setUser: (u: User) => {},
-  refreshUser: () => {},
+  setRole: (r: UserRole) => {},
+  refreshUser: async () => {},
 });
 
 interface UserProviderProps {
@@ -23,16 +24,51 @@ interface UserProviderProps {
   children: React.ReactNode;
 }
 
+const extractRoleFromUser = (user: User): UserRole => {
+  if (!user?.labels) return null;
+
+  if (user.labels.includes("admin")) return "admin";
+  if (user.labels.includes("issuer")) return "issuer";
+  if (user.labels.includes("user")) return "user";
+
+  return null;
+};
+
 export function UserProvider({ initialUser, children }: UserProviderProps) {
   const [user, setUser] = useState<User>(initialUser);
+  const [role, setRole] = useState<UserRole>(extractRoleFromUser(initialUser));
 
-  const refreshUser = async () => {
-    const user = await getLoggedInUser();
-    setUser(user);
+  const refreshUser = async (): Promise<void> => {
+    try {
+      const updatedUser = await getLoggedInUser();
+      setUser(updatedUser);
+      setRole(extractRoleFromUser(updatedUser));
+    } catch (error) {
+      console.error("Failed to refresh user:", error);
+      setUser(null);
+      setRole(null);
+    }
   };
 
+  const handleSetUser = (newUser: User): void => {
+    setUser(newUser);
+    setRole(extractRoleFromUser(newUser));
+  };
+
+  useEffect(() => {
+    setRole(extractRoleFromUser(user));
+  }, [user]);
+
   return (
-    <UserContext.Provider value={{ user, setUser, refreshUser }}>
+    <UserContext.Provider
+      value={{
+        user,
+        role,
+        setUser: handleSetUser,
+        setRole,
+        refreshUser,
+      }}
+    >
       {children}
     </UserContext.Provider>
   );

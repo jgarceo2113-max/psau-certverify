@@ -1,13 +1,3 @@
-import {
-  ClockIcon,
-  EditIcon,
-  EyeIcon,
-  MoreHorizontalIcon,
-  PlayIcon,
-  Trash2Icon,
-} from "lucide-react";
-import Image from "next/image";
-import { memo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,12 +10,22 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { Tags } from "@/features/dashboard/shared/components/tags";
+import { Template, TemplateActions } from "@/features/dashboard/shared/types";
 import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
 } from "@/lib/utils";
-import type { TemplateActions, TemplateData } from "../../types";
-import { Tags as TemplateTags } from "../shared";
+import {
+  ClockIcon,
+  EditIcon,
+  EyeIcon,
+  MoreHorizontalIcon,
+  PlayIcon,
+  Trash2Icon,
+} from "lucide-react";
+import Image from "next/image";
+import { memo, useCallback } from "react";
 
 const TemplateImage = memo<{ src: string; alt: string }>(({ src, alt }) => (
   <Image
@@ -51,7 +51,7 @@ const TemplateTitle = memo<{ title: string }>(({ title }) => (
 TemplateTitle.displayName = "Title";
 
 const TemplateMetadata = memo<
-  Pick<TemplateData["meta"], "date_created" | "date_modified">
+  Pick<Template["meta"], "date_created" | "date_modified">
 >(({ date_created, date_modified }) => (
   <div className="text-muted-foreground flex items-center gap-3 text-xs">
     <div className="flex flex-shrink-0 items-center gap-1">
@@ -114,7 +114,7 @@ const TemplateQuickActions = memo<{
 TemplateQuickActions.displayName = "TemplateQuickActions";
 
 // Main component
-const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
+const TemplateCard = memo<TemplateActions & { template: Template }>(
   ({
     onUseTemplate,
     onEditTemplate,
@@ -167,7 +167,7 @@ const TemplateCard = memo<TemplateActions & { template: TemplateData }>(
               />
             </div>
 
-            {searchTags && <TemplateTags tags={searchTags} />}
+            {searchTags && <Tags tags={searchTags} />}
 
             <TemplateQuickActions
               onUseTemplate={handleUseTemplate}

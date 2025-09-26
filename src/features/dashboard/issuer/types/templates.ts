@@ -10,7 +10,7 @@ export interface TemplateMeta {
   searchTags: string[];
 }
 
-export interface TemplateData {
+export interface Template {
   id: string;
   name: string;
   preview: string;
@@ -18,11 +18,11 @@ export interface TemplateData {
   meta: TemplateMeta;
 }
 
-export type TemplateId = TemplateData["id"];
+export type TemplateId = Template["id"];
 
 export interface TemplateActions {
-  onUseTemplate: (id: TemplateData["id"]) => void;
-  onEditTemplate: (id: TemplateData["id"]) => void;
-  onViewProperties: (id: TemplateData["id"]) => void;
-  onDeleteTemplate: (id: TemplateData["id"]) => void;
+  onUseTemplate: (id: Template["id"]) => void;
+  onEditTemplate: (id: Template["id"]) => void;
+  onViewProperties: (id: Template["id"]) => void;
+  onDeleteTemplate: (id: Template["id"]) => void;
 }

@@ -1,15 +1,3 @@
-import { Dialog } from "@radix-ui/react-dialog";
-import {
-  Clock3Icon,
-  Clock8Icon,
-  FileIcon,
-  FileTextIcon,
-  IdCardIcon,
-  type LucideIcon,
-  RatioIcon,
-  TagIcon,
-} from "lucide-react";
-import { memo, useCallback, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   DialogClose,
@@ -25,8 +13,20 @@ import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
 } from "@/lib/utils";
-import { Tags } from "../../components/shared";
-import type { TemplateData, TemplateId } from "../../types";
+import { Dialog } from "@radix-ui/react-dialog";
+import {
+  Clock3Icon,
+  Clock8Icon,
+  FileIcon,
+  FileTextIcon,
+  IdCardIcon,
+  type LucideIcon,
+  RatioIcon,
+  TagIcon,
+} from "lucide-react";
+import { memo, useCallback, useMemo } from "react";
+import { Tags } from "../../shared/components/tags";
+import { Template, TemplateId } from "../../shared/types";
 
 const PropertyRow = memo<{
   icon: LucideIcon;
@@ -61,7 +61,7 @@ PropertyRow.displayName = "Property";
 
 const PropertiesDialog = memo<
   React.ComponentProps<typeof Dialog> & {
-    selectedTemplate: TemplateData | null;
+    selectedTemplate: Template | null;
     onUse: (id: TemplateId) => void;
   }
 >((props) => {

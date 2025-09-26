@@ -1,8 +1,12 @@
+import { Button } from "@/components/ui/button";
+import {
+  Template,
+  TemplateActions,
+  TemplateId,
+} from "@/features/dashboard/shared/types";
 import { BugIcon, Loader2Icon, PackageOpenIcon } from "lucide-react";
 import { memo, useCallback, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { PropertiesDialog } from "../../dialog";
-import type { TemplateActions, TemplateData, TemplateId } from "../../types";
+import { PropertiesDialog } from "../../dialogs";
 import { TemplateCard } from "./template-card";
 
 const TemplateLoadError = memo<{
@@ -38,7 +42,7 @@ NoTemplatesBlock.displayName = "NoTemplatesBlock";
 
 const TemplateGrid = (
   props: Omit<TemplateActions, "onViewProperties"> & {
-    data: { templates: TemplateData[] | null; error: string | null };
+    data: { templates: Template[] | null; error: string | null };
     refetch: () => void;
   },
 ) => {
@@ -46,7 +50,7 @@ const TemplateGrid = (
     props;
   const { templates, error } = data;
 
-  const [selectedTemplate, setSelectedTemplate] = useState<TemplateData | null>(
+  const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(
     null,
   );
   const [showProperties, setShowProperties] = useState(false);
