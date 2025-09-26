@@ -1,12 +1,13 @@
-import { LockIcon, Settings2Icon, UserIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
+import { LockIcon, Settings2Icon, UserIcon } from "lucide-react";
 import {
   AccountSettings,
   AppPreferences,
   DisplaySettings,
   SessionsList,
-  TabsTrigger,
-} from "./components";
+} from "./components/settings";
+import { TabsTrigger } from "./components/ui/tabs-trigger";
+import { useSettingsStore } from "./lib/stores/use-settings-store";
 
 const SettingsPage = () => {
   return (
@@ -45,4 +46,4 @@ const SettingsPage = () => {
   );
 };
 
-export { SettingsPage };
+export { SettingsPage, useSettingsStore };

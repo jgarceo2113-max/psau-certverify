@@ -2,8 +2,7 @@
 
 @font-face {
   font-family: "Birthstone Bounce";
-  src: url("/fonts/Birthstone_Bounce/BirthstoneBounce-Bold.ttf")
-    format("truetype");
+  src: url("/fonts/Birthstone_Bounce/BirthstoneBounce-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -11,8 +10,7 @@
 
 @font-face {
   font-family: "Birthstone Bounce";
-  src: url("/fonts/Birthstone_Bounce/BirthstoneBounce-Regular.ttf")
-    format("truetype");
+  src: url("/fonts/Birthstone_Bounce/BirthstoneBounce-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -40,8 +38,7 @@
 
 @font-face {
   font-family: "Cinzel Decorative";
-  src: url("/fonts/Cinzel_Decorative/CinzelDecorative-Bold.ttf")
-    format("truetype");
+  src: url("/fonts/Cinzel_Decorative/CinzelDecorative-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -49,8 +46,7 @@
 
 @font-face {
   font-family: "Cinzel Decorative";
-  src: url("/fonts/Cinzel_Decorative/CinzelDecorative-Regular.ttf")
-    format("truetype");
+  src: url("/fonts/Cinzel_Decorative/CinzelDecorative-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -96,8 +92,7 @@
 
 @font-face {
   font-family: "Cormorant Upright";
-  src: url("/fonts/Cormorant_Upright/CormorantUpright-Bold.ttf")
-    format("truetype");
+  src: url("/fonts/Cormorant_Upright/CormorantUpright-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -105,8 +100,7 @@
 
 @font-face {
   font-family: "Cormorant Upright";
-  src: url("/fonts/Cormorant_Upright/CormorantUpright-Regular.ttf")
-    format("truetype");
+  src: url("/fonts/Cormorant_Upright/CormorantUpright-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -310,8 +304,7 @@
 
 @font-face {
   font-family: "Oleo Script Swash Caps";
-  src: url("/fonts/Oleo_Script_Swash_Caps/OleoScriptSwashCaps-Bold.ttf")
-    format("truetype");
+  src: url("/fonts/Oleo_Script_Swash_Caps/OleoScriptSwashCaps-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -319,8 +312,7 @@
 
 @font-face {
   font-family: "Oleo Script Swash Caps";
-  src: url("/fonts/Oleo_Script_Swash_Caps/OleoScriptSwashCaps-Regular.ttf")
-    format("truetype");
+  src: url("/fonts/Oleo_Script_Swash_Caps/OleoScriptSwashCaps-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -392,8 +384,7 @@
 
 @font-face {
   font-family: "Sansita Swashed";
-  src: url("/fonts/Sansita_Swashed/SansitaSwashed-Regular.ttf")
-    format("truetype");
+  src: url("/fonts/Sansita_Swashed/SansitaSwashed-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -411,8 +402,7 @@
 
 @font-face {
   font-family: "Shantell Sans";
-  src: url("/fonts/Shantell_Sans/ShantellSans-BoldItalic.ttf")
-    format("truetype");
+  src: url("/fonts/Shantell_Sans/ShantellSans-BoldItalic.ttf") format("truetype");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -490,8 +480,7 @@
 
 @font-face {
   font-family: "Yanone Kaffeesatz";
-  src: url("/fonts/Yanone_Kaffeesatz/YanoneKaffeesatz-Bold.ttf")
-    format("truetype");
+  src: url("/fonts/Yanone_Kaffeesatz/YanoneKaffeesatz-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -499,8 +488,7 @@
 
 @font-face {
   font-family: "Yanone Kaffeesatz";
-  src: url("/fonts/Yanone_Kaffeesatz/YanoneKaffeesatz-Regular.ttf")
-    format("truetype");
+  src: url("/fonts/Yanone_Kaffeesatz/YanoneKaffeesatz-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;

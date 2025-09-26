@@ -1,11 +1,11 @@
-import { redirect } from "next/navigation";
-import { Toaster } from "sonner";
 import { getLoggedInUser } from "@/actions";
 import { getUserSettings } from "@/actions/settings";
+import { FontLoader } from "@/components/shared/font-loader";
 import { SettingsProvider, ThemeProvider, UserProvider } from "@/contexts";
-import { FontLoader } from "@/features/settings/components";
-import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
-import type { Settings } from "@/features/settings/types";
+import { DefaultSettingsValue } from "@/features/settings/lib/stores/use-settings-store";
+import type { Settings } from "@/features/settings/lib/types";
+import { redirect } from "next/navigation";
+import { Toaster } from "sonner";
 import "../fonts.css";
 
 const PrivateRouteLayout = async ({

@@ -1,7 +1,7 @@
 "use server";
 
-import { DefaultSettingsValue } from "@/features/settings/stores/use-settings-store";
-import type { Settings } from "@/features/settings/types";
+import { DefaultSettingsValue } from "@/features/settings/lib/stores/use-settings-store";
+import type { Settings } from "@/features/settings/lib/types";
 import { createSessionClient } from "@/lib/server/appwrite";
 import { ID, type Models, Permission, Role } from "node-appwrite";
 import { InputFile } from "node-appwrite/file";

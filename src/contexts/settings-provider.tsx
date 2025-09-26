@@ -1,10 +1,9 @@
 "use client";
 
+import { useSettingsStore } from "@/features/settings/lib/stores/use-settings-store";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { useSettingsStore } from "@/features/settings/stores";
-import type { Settings } from "@/features/settings/types";
 
 interface SettingsProps {
   children: React.ReactNode;

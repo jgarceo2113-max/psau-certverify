@@ -1,7 +1,7 @@
 "use client";
 
 import { TabsTrigger } from "@/components/ui/tabs";
-import { useSettingsStore } from "../../stores/use-settings-store";
+import { useSettingsStore } from "../../lib/stores/use-settings-store";
 
 const Trigger = ({
   disabled,

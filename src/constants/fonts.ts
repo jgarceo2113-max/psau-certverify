@@ -1,4 +1,4 @@
-export const fontFamilies = [
+export const FONT_FAMILIES = [
   "Birthstone Bounce",
   "Blinker",
   "Cinzel Decorative",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useSettingsStore } from "@/features/settings/stores";
+import { useSettingsStore } from "@/features/settings/lib/stores";
 import { cn } from "@/lib/utils";
 import { GripHorizontalIcon } from "lucide-react";
 import { type HTMLMotionProps, motion, useDragControls } from "motion/react";

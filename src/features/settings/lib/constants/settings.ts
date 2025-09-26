@@ -9,7 +9,7 @@ import {
   UserIcon,
 } from "lucide-react";
 
-export const SettingsMeta = {
+export const SETTINGS_META = {
   account: {
     icon: UserIcon,
     title: "Account Settings",
@@ -51,4 +51,4 @@ export const SettingsMeta = {
     title: "Active Sessions",
     description: "View and manage all active logins for your account.",
   },
-};
+} as const;

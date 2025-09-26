@@ -1,4 +1,4 @@
-import { useSettingsStore } from "@/features/settings/stores";
+import { useSettingsStore } from "@/features/settings/lib/stores";
 
 const Background = () => {
   const isUsingCheckboard = useSettingsStore(

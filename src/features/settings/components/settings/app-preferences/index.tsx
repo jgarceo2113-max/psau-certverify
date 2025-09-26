@@ -1,18 +1,19 @@
 "use client";
 
+import { FormField } from "@/components/shared/form-field";
 import { Form } from "@/components/ui/form";
 import { Separator } from "@/components/ui/separator";
 import { Switch } from "@/components/ui/switch";
+import { useUser } from "@/contexts";
+import { useUpdateSettings } from "@/features/settings/hooks/use-update-settings";
+import { useSettingsStore } from "@/features/settings/lib/stores/use-settings-store";
+import { Settings } from "@/features/settings/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type FieldPath, useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
-import { useUpdateSettings } from "../../hooks";
-import { type AppPreferences, appPreferencesSchema } from "../../schema";
-import { useSettingsStore } from "../../stores/use-settings-store";
-import type { Settings } from "../../types";
-import { CardWrapper } from "../ui/card-wrapper";
-import { FormField } from "../ui/form-field";
-import { SaveButton } from "../ui/save-button";
+import { SaveButton } from "../../ui/save-button";
+import { SettingsCard } from "../../ui/settings-card-wrapper";
+import { AppPreferences, appPreferencesSchema } from "./preferences.schema";
 
 const ToggleFields: Record<
   keyof Omit<Settings["preferences"], "theme" | "fontFamily">,
@@ -37,6 +38,8 @@ const ToggleFields: Record<
 };
 
 const AppSettings = () => {
+  const { role } = useUser();
+
   const { isLoading, update, ...defaultValues } = useSettingsStore(
     useShallow((s) => ({
       isLoading: s.isLoading,
@@ -59,8 +62,10 @@ const AppSettings = () => {
     update,
   });
 
+  if (role !== "issuer") return null;
+
   return (
-    <CardWrapper settings="preferences">
+    <SettingsCard group="preferences">
       <Form {...form}>
         <form
           className="space-y-6"
@@ -87,7 +92,7 @@ const AppSettings = () => {
           <SaveButton control={form.control} loading={isLoading} />
         </form>
       </Form>
-    </CardWrapper>
+    </SettingsCard>
   );
 };
 

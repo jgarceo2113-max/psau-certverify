@@ -1,14 +1,15 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { Separator } from "@/components/ui/separator";
+import { formatRelativeDate } from "@/lib/utils";
 import type { Models } from "appwrite";
 import { CircleOffIcon } from "lucide-react";
 import { memo } from "react";
 import { useShallow } from "zustand/react/shallow";
-import { Button } from "@/components/ui/button";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
-import { useSettingsStore } from "../../stores";
-import { CardWrapper } from "../ui/card-wrapper";
+import { useSettingsStore } from "../../lib/stores/use-settings-store";
+import { SettingsCard } from "../ui/settings-card-wrapper";
 
 /** Helper */
 const formatSession = (session: Models.Session): string => {
@@ -29,59 +30,6 @@ const formatSession = (session: Models.Session): string => {
   if (os) return `on ${os}`;
   if (device) return device;
   return "Unknown device";
-};
-
-const formatRelativeDate = (isoString: string): string => {
-  const date = new Date(isoString);
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const yesterday = new Date(today);
-  yesterday.setDate(yesterday.getDate() - 1);
-  const lastWeek = new Date(today);
-  lastWeek.setDate(lastWeek.getDate() - 6);
-  const lastYear = new Date(today);
-  lastYear.setFullYear(lastYear.getFullYear() - 1);
-
-  // Format time in 12-hour format with AM/PM
-  const timeFormatter = new Intl.DateTimeFormat("en-US", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-  });
-  const timeString = timeFormatter.format(date);
-
-  // Check if date is today
-  if (date >= today) {
-    return `Today at ${timeString}`;
-  }
-
-  // Check if date was yesterday
-  if (date >= yesterday && date < today) {
-    return `Yesterday at ${timeString}`;
-  }
-
-  // Check if date was within the last 6 days (shows day of week)
-  if (date >= lastWeek) {
-    const dayFormatter = new Intl.DateTimeFormat("en-US", { weekday: "long" });
-    return `${dayFormatter.format(date)} at ${timeString}`;
-  }
-
-  // Check if date was in the current year
-  if (date.getFullYear() === now.getFullYear()) {
-    const monthDayFormatter = new Intl.DateTimeFormat("en-US", {
-      month: "long",
-      day: "numeric",
-    });
-    return `${monthDayFormatter.format(date)} at ${timeString}`;
-  }
-
-  // Date is from previous years
-  const fullDateFormatter = new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-  return `${fullDateFormatter.format(date)} at ${timeString}`;
 };
 
 /** UI */
@@ -136,9 +84,9 @@ const SessionsList = () => {
   const hasSession = useSettingsStore((s) => s.security.sessions.length > 0);
 
   return (
-    <CardWrapper settings="session">
+    <SettingsCard group="session">
       {hasSession ? <Sessions /> : <NoSession />}
-    </CardWrapper>
+    </SettingsCard>
   );
 };
 

@@ -1,5 +1,5 @@
+import { useSettingsStore } from "@/features/settings/lib/stores";
 import { type Canvas, type FabricObject, Rect } from "fabric";
-import { useSettingsStore } from "@/features/settings/stores";
 import { useCanvasStore } from "../stores/canvas-store";
 import type { Artboard, TemplateState } from "../types";
 

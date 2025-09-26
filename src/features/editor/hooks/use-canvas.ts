@@ -1,5 +1,5 @@
 import { useUser } from "@/contexts";
-import { useSettingsStore } from "@/features/settings/stores";
+import { useSettingsStore } from "@/features/settings/lib/stores";
 import { useToastStore } from "@/stores/toast-store";
 import { Canvas, type Line, type Rect } from "fabric";
 import { notFound } from "next/navigation";

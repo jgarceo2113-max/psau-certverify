@@ -5,3 +5,11 @@ export interface RouteLink {
   label: string;
   icon: LucideIcon;
 }
+
+export interface Meta {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+}
+
+export type Metadata = Record<string, Meta>;
