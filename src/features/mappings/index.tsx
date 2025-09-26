@@ -8,9 +8,9 @@ import {
   MetaMappings,
   PlaceholderMappings,
   Preview,
-  ResetMappings,
-} from "./component";
-import { DataProvider, useData } from "./contexts";
+} from "./components";
+import { ResetMappings } from "./components/actions";
+import { DataProvider, useData } from "./lib/contexts/data-provider";
 
 const Mappings = memo(() => {
   const { state } = useData();
@@ -45,4 +45,5 @@ const ClientMappings = ({ id }: { id: string }) => {
   );
 };
 
+export * from "./lib/constants/generation";
 export { ClientMappings as MappingsPage };

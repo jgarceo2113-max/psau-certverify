@@ -3,8 +3,8 @@ import {
   DATABASE_ID,
   MAX_RETRIES,
   STORAGE_BUCKET_ID,
-} from "@/features/mappings/constants";
-import { GenerationResult, StorageResult } from "@/features/mappings/type";
+} from "@/features/mappings";
+import { GenerationResult, StorageResult } from "@/features/mappings/lib/types";
 import { createSessionClient } from "@/lib/server/appwrite";
 import { NextResponse } from "next/server";
 import { InputFile } from "node-appwrite/file";

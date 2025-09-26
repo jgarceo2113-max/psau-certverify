@@ -10,6 +10,18 @@ export const CERTIFICATE_FILE = {
   MAX_FILE_SIZE: 10 * 1024 ** 2,
 };
 
+export const MAPPING_FILE = {
+  ACCEPTED_TYPES: {
+    "text/csv": [".csv"],
+    "application/vnd.ms-excel": [".xls"],
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+      ".xlsx",
+    ],
+  } as const,
+  MAX_FILE: 1,
+  MAX_FILE_SIZE: 10 * 1024 ** 2,
+};
+
 export const PASSWORD_RULES: PasswordRules = {
   length: {
     min: 6,
