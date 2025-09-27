@@ -151,8 +151,21 @@ TagsInput.displayName = "TagsInput";
 // Memoized form fields to prevent unnecessary rerenders
 const TemplateNameField = memo<{ form: UseFormReturn<TemplateFormType> }>(
   ({ form }) => (
-    <FormField control={form.control} name="name" label="Template Name">
-      {(field) => <Input type="text" placeholder="Enter template name" />}
+    <FormField
+      control={form.control}
+      name="name"
+      label="Template Name"
+      className="space-y-1"
+    >
+      {({ value, onChange, ...field }) => (
+        <Input
+          type="text"
+          placeholder="Enter template name"
+          value={String(value)}
+          onChange={onChange}
+          {...field}
+        />
+      )}
     </FormField>
   ),
 );
@@ -160,9 +173,14 @@ TemplateNameField.displayName = "TemplateNameField";
 
 const PaperSizeField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
-    <FormField control={form.control} name="paperSize" label="Paper Size">
-      {(field) => (
-        <Select>
+    <FormField
+      control={form.control}
+      name="paperSize"
+      label="Paper Size"
+      className="space-y-1"
+    >
+      {({ value, onChange, ...field }) => (
+        <Select value={String(value)} onValueChange={onChange} {...field}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="Select paper size" />
           </SelectTrigger>
@@ -183,15 +201,16 @@ PaperSizeField.displayName = "PaperSizeField";
 const OrientationField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField control={form.control} name="isPortrait" label="Orientation">
-      {(field) => (
+      {({ value, onChange, ...field }) => (
         <ToggleGroup
           variant="outline"
           type="single"
           className="w-full"
-          value={String(field.value)}
+          value={String(value)}
           onValueChange={(v) =>
-            field.onChange(v === "true" ? true : v === "false" ? false : null)
+            onChange(v === "true" ? true : v === "false" ? false : null)
           }
+          {...field}
         >
           <ToggleGroupItem value="true" className="flex-1">
             Portrait
@@ -209,7 +228,12 @@ OrientationField.displayName = "OrientationField";
 const SearchTagsField = memo(
   ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
     <FormField control={form.control} name="searchTags" label="Search Tags">
-      {(field) => <TagsInput tags={[]} onTagsChange={field.onChange} />}
+      {(field) => (
+        <TagsInput
+          tags={field.value as string[]}
+          onTagsChange={field.onChange}
+        />
+      )}
     </FormField>
   ),
 );
@@ -286,12 +310,7 @@ const CreateTemplateDialog = ({
                   Cancel
                 </Button>
               </DialogClose>
-              <Button
-                type="submit"
-                disabled={
-                  !form.formState.isValid || form.formState.isSubmitting
-                }
-              >
+              <Button type="submit" disabled={form.formState.isSubmitting}>
                 {form.formState.isSubmitting ? "Creating..." : "Continue"}
               </Button>
             </DialogFooter>

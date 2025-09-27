@@ -3,7 +3,7 @@
 import { deleteTemplateById, getAllTemplates } from "@/actions";
 import { Button } from "@/components/ui/button";
 import { PAPER_SIZE_MAP } from "@/features/dashboard/shared/constants/paper";
-import { useTemplateStore } from "@/features/editor/stores";
+import { useTemplateStore } from "@/features/editor/lib/stores";
 import { useToastStore } from "@/stores/toast-store";
 import { PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
