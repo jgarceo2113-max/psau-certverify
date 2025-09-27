@@ -1,12 +1,12 @@
 "use client";
 
 import {
-  Artboard,
   isQR,
   isText,
-  Placeholder as PlaceholderObject,
-} from "@/features/editor/types";
-import { applyDefaults } from "@/features/editor/utils";
+  type Artboard,
+  type Placeholder as PlaceholderObject,
+} from "@/features/editor/lib/types";
+import { applyDefaults } from "@/features/editor/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { ID } from "appwrite";
 import { Canvas, FabricObject, FabricText, Rect } from "fabric";
@@ -22,7 +22,7 @@ import {
 } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { META_PLACEHOLDERS, NON_MAPPABLE_VARIANTS } from "../constants";
-import {
+import type {
   AppAction,
   AppContextState,
   AppState,
