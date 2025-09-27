@@ -1,9 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import { MobileNotice } from "./components";
-import { DragConstraintsProvider } from "./context/drag-context";
-import { Background, Canvas, Properties, Toolbar, Zoom } from "./layout";
+import { MobileNotice } from "./components/indicators/mobile-notice";
+import {
+  Background,
+  Canvas,
+  Properties,
+  Toolbar,
+  Zoom,
+} from "./components/layout";
+import { DragConstraintsProvider } from "./lib/context/drag-context";
 
 const EditorPage = () => {
   const constraintsRef = useRef<HTMLDivElement>(null);
