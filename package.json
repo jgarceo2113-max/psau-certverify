@@ -33,6 +33,7 @@
     "@tanstack/react-table": "^8.21.3",
     "@types/papaparse": "^5.3.16",
     "appwrite": "^20.0.0",
+    "axios": "^1.12.2",
     "canvas": "^2.11.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
