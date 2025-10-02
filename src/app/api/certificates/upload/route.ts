@@ -1,9 +1,6 @@
-import {
-  CERTIFICATES_COLLECTION_ID,
-  DATABASE_ID,
-  MAX_RETRIES,
-  STORAGE_BUCKET_ID,
-} from "@/features/mappings";
+"use server";
+
+import { MAX_RETRIES } from "@/features/mappings";
 import { GenerationResult, StorageResult } from "@/features/mappings/lib/types";
 import { createSessionClient } from "@/lib/server/appwrite";
 import { NextResponse } from "next/server";
@@ -11,13 +8,13 @@ import { InputFile } from "node-appwrite/file";
 
 export async function POST(request: Request) {
   try {
-    if (!STORAGE_BUCKET_ID) {
+    if (!process.env.APPWRITE_STORAGE_CERTIFICATES) {
       throw new Error("APPWRITE_STORAGE_CERTIFICATES is not defined");
     }
-    if (!DATABASE_ID) {
+    if (!process.env.APPWRITE_DATABASE_ID) {
       throw new Error("APPWRITE_DATABASE_ID is not defined");
     }
-    if (!CERTIFICATES_COLLECTION_ID) {
+    if (!process.env.APPWRITE_CERTIFICATES) {
       throw new Error("APPWRITE_CERTIFICATES is not defined");
     }
 
@@ -33,9 +30,9 @@ export async function POST(request: Request) {
       );
     }
 
-    const bucketId: string = STORAGE_BUCKET_ID;
-    const databaseId: string = DATABASE_ID;
-    const collectionId: string = CERTIFICATES_COLLECTION_ID;
+    const bucketId: string = process.env.APPWRITE_STORAGE_CERTIFICATES;
+    const databaseId: string = process.env.APPWRITE_DATABASE_ID;
+    const collectionId: string = process.env.APPWRITE_CERTIFICATES;
 
     const generationResult: GenerationResult = {
       id: certificateId,
