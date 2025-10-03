@@ -1,12 +1,11 @@
 "use client";
-import { getLoggedInUser } from "@/actions";
+import { getLoggedInUser } from "@/aactions/auth";
 import { User, UserRole } from "@/types";
 import { createContext, useContext, useEffect, useState } from "react";
 
 type UserContextType = {
   user: User;
   role: UserRole;
-  setUser: (u: User) => void;
   setRole: (r: UserRole) => void;
   refreshUser: () => Promise<void>;
 };
@@ -14,8 +13,7 @@ type UserContextType = {
 const UserContext = createContext<UserContextType>({
   user: null,
   role: null,
-  setUser: (u: User) => {},
-  setRole: (r: UserRole) => {},
+  setRole: (_: UserRole) => {},
   refreshUser: async () => {},
 });
 
@@ -50,11 +48,6 @@ export function UserProvider({ initialUser, children }: UserProviderProps) {
     }
   };
 
-  const handleSetUser = (newUser: User): void => {
-    setUser(newUser);
-    setRole(extractRoleFromUser(newUser));
-  };
-
   useEffect(() => {
     setRole(extractRoleFromUser(user));
   }, [user]);
@@ -64,7 +57,6 @@ export function UserProvider({ initialUser, children }: UserProviderProps) {
       value={{
         user,
         role,
-        setUser: handleSetUser,
         setRole,
         refreshUser,
       }}

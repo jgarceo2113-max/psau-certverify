@@ -14,7 +14,7 @@ export const issuerConfig: RouteLink[] = [
     icon: LayoutDashboardIcon,
   },
   {
-    href: "/appcertificates",
+    href: "/app/certificates",
     label: "Certificates",
     icon: FileTextIcon,
   },

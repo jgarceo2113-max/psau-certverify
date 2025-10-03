@@ -1,6 +1,7 @@
 "use client";
 
 import { useSettingsStore } from "@/features/settings/lib/stores/use-settings-store";
+import { Settings } from "@/features/settings/lib/types";
 import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 import { useShallow } from "zustand/react/shallow";
