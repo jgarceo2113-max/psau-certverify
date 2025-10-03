@@ -60,6 +60,7 @@ export const formatRelativeDate = (isoString: string): string => {
   const timeFormatter = new Intl.DateTimeFormat("en-US", {
     hour: "numeric",
     minute: "2-digit",
+    second: "2-digit",
     hour12: true,
   });
   const timeString = timeFormatter.format(date);
