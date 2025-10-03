@@ -1,6 +1,6 @@
-import { saveTemplate } from "@/actions";
+import { saveTemplate } from "@/aactions/template";
 import { base64ToBlob } from "@/lib/utils";
-import type { Models } from "appwrite";
+import axios from "axios";
 import { ActiveSelection, type Canvas, Group } from "fabric";
 import { toast } from "sonner";
 import { useCanvasStore } from "../stores/canvas-store";
@@ -12,32 +12,39 @@ import { relativePanToKeepCenter } from "./viewport";
 export const loadCanvasFromTemplate = async (
   canvas: Canvas,
   jsonId: string,
-) => {
-  const res = await fetch(`/api/templates?fileId=${jsonId}`);
-  if (!res.ok) throw new Error(`Template fetch failed: ${res.status}`);
-
-  const templateData = await res.json();
-
-  return new Promise<void>((resolve, reject) => {
-    try {
-      canvas.loadFromJSON(templateData, () => {
-        const checkObjects = () => {
-          const objects = canvas.getObjects();
-          if (objects.length > 0) {
-            console.log(objects);
-            resolve();
-          } else {
-            setTimeout(checkObjects, 50);
-          }
-        };
-
-        canvas.renderAll();
-        checkObjects();
+): Promise<void> => {
+  return axios
+    .get(`/api/templates/id/${jsonId}`, { timeout: 10000 })
+    .then(({ data: templateData }) => {
+      return new Promise<void>((resolve, reject) => {
+        try {
+          canvas.loadFromJSON(templateData, () => {
+            const checkObjects = () => {
+              const objects = canvas.getObjects();
+              if (objects.length > 0) {
+                console.log(objects);
+                resolve();
+              } else {
+                setTimeout(checkObjects, 50);
+              }
+            };
+            canvas.renderAll();
+            checkObjects();
+          });
+        } catch (err) {
+          reject(err);
+        }
       });
-    } catch (err) {
-      reject(err);
-    }
-  });
+    })
+    .catch((err: unknown) => {
+      const message =
+        axios.isAxiosError(err) && err.response?.data
+          ? String(err.response.data)
+          : err instanceof Error
+            ? err.message
+            : "Failed to fetch template data";
+      throw new Error(message);
+    });
 };
 
 export const makeResizeHandler = (
@@ -389,7 +396,7 @@ const canvasToJSON = (canvas: Canvas) => {
   return json;
 };
 
-export const saveCanvas = async (user: Models.User<Models.Preferences>) => {
+export const saveCanvas = async () => {
   const { canvas, artboard, setSaveStatus } = useCanvasStore.getState();
   const { name, size, meta, id, setId } = useTemplateStore.getState();
 
@@ -415,13 +422,12 @@ export const saveCanvas = async (user: Models.User<Models.Preferences>) => {
   formData.append("screenshot", screenshotFile);
   formData.append("name", name);
   formData.append("size", JSON.stringify(size));
-  formData.append("searchTags", JSON.stringify(meta?.searchTags ?? []));
   formData.append("isPortrait", JSON.stringify(meta?.isPortrait ?? ""));
   if (id) formData.append("templateId", id);
 
   try {
     setSaveStatus("saving");
-    const res = await saveTemplate(formData, user);
+    const res = await saveTemplate(formData);
     if (res.ok) {
       setId(res.id);
       setSaveStatus("saved");

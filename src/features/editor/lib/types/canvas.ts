@@ -25,12 +25,14 @@ export interface TemplateState {
 export type SaveStatus = "unsaved" | "saving" | "saved";
 
 export interface CanvasState {
+  interactive: boolean;
   canvas: Canvas | null;
   artboard: Rect | null;
   artboardPreview: string | null;
   objects: FabricObject | null;
   saveStatus: SaveStatus;
 
+  setInteractive: (interactive: boolean) => void;
   setCanvas: (canvas: Canvas | null) => void;
   setArtboard: (artboard: Rect | null) => void;
   setObjects: (objects: FabricObject | null) => void;

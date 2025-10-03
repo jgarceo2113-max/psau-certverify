@@ -31,8 +31,13 @@ export const useCanvas = (): UseCanvas => {
   const { stop, stopError } = useToastStore(
     useShallow((s) => ({ stop: s.stopSuccess, stopError: s.stopError })),
   );
-  const setCanvas = useCanvasStore((s) => s.setCanvas);
-  const setArtboard = useCanvasStore((s) => s.setArtboard);
+  const { setCanvas, setArtboard, setInteractive } = useCanvasStore(
+    useShallow((s) => ({
+      setCanvas: s.setCanvas,
+      setArtboard: s.setArtboard,
+      setInteractive: s.setInteractive,
+    })),
+  );
   const isAutoSaving = useSettingsStore((s) => s.preferences.autoSave);
   const { user } = useUser();
 
@@ -70,6 +75,7 @@ export const useCanvas = (): UseCanvas => {
     if (shouldLoadTemplate && jsonId) {
       // Wait until JSON fully loaded
       await loadCanvasFromTemplate(fabricCanvas, jsonId);
+
       const foundArtboard = findArtboard(fabricCanvas);
 
       if (foundArtboard) {
@@ -95,6 +101,7 @@ export const useCanvas = (): UseCanvas => {
     // Update global store
     setCanvas(fabricCanvas);
     setArtboard(artboard);
+    setInteractive(true);
 
     // Save cleanup function
     cleanupRef.current = () => {
@@ -141,9 +148,13 @@ export const useCanvas = (): UseCanvas => {
     canvasInstanceRef.current = fabricCanvas;
 
     // Setup canvas safely
-    setupCanvas(fabricCanvas, container).catch((error) => {
-      console.error("Canvas setup failed:", error);
-      stopError("Failed to load template, please try again.");
+    setupCanvas(fabricCanvas, container).catch((error: unknown) => {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Failed to load template, please try again.";
+      stopError(message);
+      setInteractive(false);
       if (fabricCanvas) {
         fabricCanvas.clear();
         fabricCanvas.dispose();
@@ -157,15 +168,15 @@ export const useCanvas = (): UseCanvas => {
       canvasInstanceRef.current?.dispose();
       canvasInstanceRef.current = null;
     };
-  }, [size, name, stopError]);
+  }, [size, name, stopError, setInteractive]);
 
   useEffect(() => {
     const canvas = canvasInstanceRef.current;
-    if (!canvas || !user || !isAutoSaving) return;
+    if (!canvas || !isAutoSaving) return;
 
     const autoSaveInterval = setInterval(
       () => {
-        saveCanvas(user).catch(console.error);
+        saveCanvas().catch(console.error);
       },
       5 * 60 * 1000,
     ); // 5 minutes

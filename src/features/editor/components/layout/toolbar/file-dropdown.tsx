@@ -6,25 +6,21 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useUser } from "@/contexts";
 import { saveCanvas } from "@/features/editor/lib/utils";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 
 const FileDropdown = () => {
-  const { user } = useUser();
   const router = useRouter();
 
-  const handleTemplateSave = useCallback(() => {
-    if (!user) return;
-    saveCanvas(user);
-  }, [user]);
+  const handleTemplateSave = async () => {
+    await saveCanvas();
+  };
 
   const handleSaveAndExit = useCallback(async () => {
-    if (!user) return;
-    await saveCanvas(user);
+    await saveCanvas();
     router.push("/app/dashboard");
-  }, [router, user]);
+  }, [router]);
 
   return (
     <DropdownMenu>

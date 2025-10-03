@@ -7,10 +7,12 @@ import { type HTMLMotionProps, motion, useDragControls } from "motion/react";
 import type React from "react";
 import { memo } from "react";
 import { useDragConstraints } from "../../lib/context/drag-context";
+import { useCanvasStore } from "../../lib/stores";
 
 const Panel = memo<HTMLMotionProps<"div">>((props) => {
   const { children, className, ...rest } = props;
   const canDrag = useSettingsStore((s) => s.preferences.enableDragToMove);
+  const interactive = useCanvasStore((s) => s.interactive);
 
   const dragControls = useDragControls();
   const constraintsRef = useDragConstraints();
@@ -43,6 +45,7 @@ const Panel = memo<HTMLMotionProps<"div">>((props) => {
       }}
       className={cn(
         "bg-background pointer-events-auto absolute flex min-w-60 flex-col items-stretch rounded-lg border",
+        !interactive && "pointer-events-none",
         className,
       )}
       {...rest}
