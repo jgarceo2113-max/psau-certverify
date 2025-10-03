@@ -9,6 +9,7 @@ import {
 import { applyDefaults } from "@/features/editor/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { ID } from "appwrite";
+import axios from "axios";
 import { Canvas, FabricObject, FabricText, Rect } from "fabric";
 import {
   createContext,
@@ -363,72 +364,75 @@ export const DataProvider = ({
     dispatch({ type: "SET_LOADING", payload: true });
     dispatch({ type: "SET_ERROR", payload: null });
 
-    try {
-      const res = await fetch(`/api/templates?fileId=${id}`);
-      if (!res.ok) {
-        throw new Error(
-          `Template fetch failed: ${res.status} ${res.statusText}`,
-        );
-      }
+    return axios
+      .get(`/api/templates/id/${id}`, { timeout: 10000 })
+      .then(async ({ data: templateData }) => {
+        const hiddenCanvas = document.createElement("canvas");
+        const fabricCanvas = new Canvas(hiddenCanvas);
 
-      const templateData = await res.json();
-      const hiddenCanvas = document.createElement("canvas");
-      const fabricCanvas = new Canvas(hiddenCanvas);
+        applyDefaults();
+        return fabricCanvas.loadFromJSON(templateData).then(() => {
+          const objects = fabricCanvas.getObjects();
+          let artboard: Rect | null = null;
+          const canvasPlaceholders: Placeholder[] = [];
 
-      applyDefaults();
-      await fabricCanvas.loadFromJSON(templateData);
+          objects.forEach((obj: FabricObject, index: number) => {
+            if (
+              obj.type.toLowerCase() === "rect" &&
+              (obj as Artboard).isArtboard
+            ) {
+              artboard = obj as Rect;
+              return;
+            }
 
-      const objects = fabricCanvas.getObjects();
-      let artboard: Rect | null = null;
-      const canvasPlaceholders: Placeholder[] = [];
+            if ((obj as PlaceholderObject).isPlaceholder) {
+              const ph = obj as PlaceholderObject;
+              const key =
+                ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
+              const placeholderName =
+                ph.placeholderName || `Placeholder ${index + 1}`;
+              const isMappable = !NON_MAPPABLE_VARIANTS.has(ph.variant);
 
-      objects.forEach((obj: FabricObject, index: number) => {
-        if (obj.type.toLowerCase() === "rect" && (obj as Artboard).isArtboard) {
-          artboard = obj as Rect;
-          return;
-        }
+              if (isMappable && !(key in defaultPlaceholderTextRef.current)) {
+                defaultPlaceholderTextRef.current[key] =
+                  (ph as FabricText).text || "";
+              }
 
-        if ((obj as PlaceholderObject).isPlaceholder) {
-          const ph = obj as PlaceholderObject;
-          const key = ph.placeholderId ?? `${ph.variant || "default"}_${index}`;
-          const placeholderName =
-            ph.placeholderName || `Placeholder ${index + 1}`;
-          const isMappable = !NON_MAPPABLE_VARIANTS.has(ph.variant);
-
-          if (isMappable && !(key in defaultPlaceholderTextRef.current)) {
-            defaultPlaceholderTextRef.current[key] =
-              (ph as FabricText).text || "";
-          }
-
-          canvasPlaceholders.push({
-            key,
-            label: placeholderName,
-            mappable: isMappable,
-            isMeta: false,
+              canvasPlaceholders.push({
+                key,
+                label: placeholderName,
+                mappable: isMappable,
+                isMeta: false,
+              });
+            }
           });
-        }
+
+          canvasRef.current = fabricCanvas;
+          artboardRef.current = artboard;
+          setPlaceholders(
+            Object.freeze([...canvasPlaceholders, ...META_PLACEHOLDERS]),
+          );
+          setTemplateLoaded(true);
+
+          dispatch({ type: "SET_PLACEHOLDERS", payload: canvasPlaceholders });
+          stopSuccess("Template loaded");
+        });
+      })
+      .catch((err: unknown) => {
+        const message = axios.isAxiosError(err)
+          ? `Template fetch failed: ${err.response?.status || "Network error"} - ${err.message}`
+          : err instanceof Error
+            ? err.message
+            : "Failed to load template";
+
+        dispatch({ type: "SET_ERROR", payload: message });
+        console.error("Template loading error:", err);
+        stopError("Something went wrong. Please try again.");
+      })
+      .finally(() => {
+        dispatch({ type: "SET_LOADING", payload: false });
+        loadingRef.current = false;
       });
-
-      // Batch updates
-      canvasRef.current = fabricCanvas;
-      artboardRef.current = artboard;
-      setPlaceholders(
-        Object.freeze([...canvasPlaceholders, ...META_PLACEHOLDERS]),
-      );
-      setTemplateLoaded(true);
-
-      dispatch({ type: "SET_PLACEHOLDERS", payload: canvasPlaceholders });
-      stopSuccess("Template loaded");
-    } catch (err: unknown) {
-      const message =
-        err instanceof Error ? err.message : "Failed to load template";
-      dispatch({ type: "SET_ERROR", payload: message });
-      console.error("Template loading error:", err);
-      stopError("Something went wrong. Please try again.");
-    } finally {
-      dispatch({ type: "SET_LOADING", payload: false });
-      loadingRef.current = false;
-    }
   }, [id, stopError, stopSuccess]);
 
   useEffect(() => {
