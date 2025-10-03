@@ -343,7 +343,6 @@ export function CertificatesProvider({
   return (
     <CertificatesStateContext.Provider value={state}>
       <CertificatesActionsContext.Provider value={actions}>
-        <p>{String(hasActiveToast)}</p>
         {children}
       </CertificatesActionsContext.Provider>
     </CertificatesStateContext.Provider>
