@@ -1,4 +1,4 @@
-import { verifyCertificateId } from "@/actions";
+import { verifyCertificateId } from "@/aactions/certificates";
 import jsQR from "jsqr";
 import { useCallback } from "react";
 import type { CertificateData } from "../types/verification.types";
