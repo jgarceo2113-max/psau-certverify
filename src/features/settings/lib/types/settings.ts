@@ -23,7 +23,7 @@ interface PartialSecurity {
 interface PartialAccount {
   profilePhoto: File;
   password: {
-    oldPassword: string;
+    currentPassword: string;
     newPassword: string;
     confirmPassword: string;
   };

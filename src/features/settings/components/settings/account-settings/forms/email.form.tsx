@@ -35,7 +35,6 @@ const EmailChangeForm = () => {
     resolver: zodResolver(emailSchema),
     defaultValues: { email: "", password: "" },
   });
-  if (!user) return null;
 
   const handleDialogClose = useCallback(
     (open: boolean) => {
@@ -50,8 +49,11 @@ const EmailChangeForm = () => {
   const handleSubmit = useCallback(
     async (data: EmailSettings) => {
       try {
+        if (!user) return;
+
         await updateAccount({ email: { ...data } }, user, "email");
         refreshUser();
+
         handleDialogClose(false);
       } catch (e) {
         console.error("Email update failed", e);
@@ -59,6 +61,8 @@ const EmailChangeForm = () => {
     },
     [updateAccount, user, refreshUser, handleDialogClose],
   );
+
+  if (!user) return null;
 
   return (
     <>

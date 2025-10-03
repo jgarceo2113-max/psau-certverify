@@ -102,7 +102,7 @@ const ProfilePhotoForm = () => {
           <p className="text-muted-foreground text-sm mt-1">{user.email}</p>
           <Button
             size="sm"
-            variant="secondary"
+            variant="outline"
             className="mt-2"
             onClick={() => setShowProfile(true)}
           >
@@ -140,7 +140,11 @@ const ProfilePhotoForm = () => {
               </FormField>
 
               <Avatar className="size-32 mx-auto">
-                <AvatarImage src={preview ?? undefined} alt="Preview" />
+                <AvatarImage
+                  src={preview ?? undefined}
+                  alt="Preview"
+                  className="object-cover object-center"
+                />
                 <AvatarFallback className="text-4xl font-bold">
                   {getInitials(user.name)}
                 </AvatarFallback>

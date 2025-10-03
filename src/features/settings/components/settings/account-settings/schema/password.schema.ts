@@ -3,7 +3,10 @@ import z from "zod";
 
 export const passwordSchema = z
   .object({
-    oldPassword: z.string().nonempty({ error: "Old password is required" }),
+    currentPassword: z
+      .string()
+      .nonempty({ error: "Current password is required" })
+      .min(PASSWORD_RULES.length.min, { error: PASSWORD_RULES.length.message }),
     newPassword: z
       .string()
       .nonempty({ error: "Password is required" })

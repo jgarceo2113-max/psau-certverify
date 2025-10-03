@@ -32,7 +32,11 @@ const PasswordChangeForm = () => {
   );
   const form = useForm<PasswordSettings>({
     resolver: zodResolver(passwordSchema),
-    defaultValues: { oldPassword: "", newPassword: "", confirmPassword: "" },
+    defaultValues: {
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    },
   });
 
   const handleDialogClose = useCallback(
@@ -84,9 +88,9 @@ const PasswordChangeForm = () => {
             >
               <FormField
                 control={form.control}
-                name="oldPassword"
+                name="currentPassword"
                 className="space-y-1"
-                label="Old Password"
+                label="Current Password"
               >
                 {(field) => (
                   <PasswordInput placeholder="Enter old password" {...field} />
