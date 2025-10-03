@@ -1,45 +1,35 @@
-import { unstable_cache } from "next/cache";
-import { type NextRequest, NextResponse } from "next/server";
-import type { Storage } from "node-appwrite";
-import { createSessionClient } from "@/lib/server/appwrite";
+import { getUserTemplates } from "@/aactions/template";
+import { NextResponse } from "next/server";
 
-const BUCKET_ID = process.env.APPWRITE_STORAGE_JSON;
-
-const getTemplateFile = unstable_cache(
-  async (fileId: string, storage: Storage, bucketId: string) => {
-    return storage.getFileDownload({ bucketId, fileId });
-  },
-  ["template-json"],
-  { revalidate: 60 },
-);
-
-export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-  const fileId = searchParams.get("fileId");
-
-  if (!fileId) {
-    return NextResponse.json({ error: "Missing fileId" }, { status: 400 });
-  }
-
-  if (!BUCKET_ID) {
-    return NextResponse.json(
-      { error: "APPWRITE_STORAGE_JSON is not defined" },
-      { status: 400 },
-    );
-  }
-
+export async function GET(request: Request) {
   try {
-    const { storage } = await createSessionClient();
-    const fileObject = await getTemplateFile(fileId, storage, BUCKET_ID);
+    // Extract query parameters
+    const { searchParams } = new URL(request.url);
+    const searchTerm = searchParams.get("searchTerm") || "";
+    const pageRaw = searchParams.get("page");
+    const page = parseInt(pageRaw || "1", 10);
+    const limitRaw = searchParams.get("limit");
+    const limit = parseInt(limitRaw || "10", 10);
+    const refresh = searchParams.get("refresh") === "true";
 
-    return new NextResponse(JSON.stringify(fileObject), {
-      headers: { "Content-Type": "application/json" },
-    });
-  } catch (err) {
-    console.error("API Error:", err);
-    return NextResponse.json(
-      { error: "Internal server error" },
-      { status: 500 },
-    );
+    // Validate parameters
+    if (isNaN(page) || page < 1) {
+      throw new Error(`Invalid page number [${pageRaw}]`);
+    }
+    if (isNaN(limit) || limit < 1 || limit > 100) {
+      throw new Error(`Invalid limit (must be 1-100) [${limitRaw}]`);
+    }
+
+    // Call getUserTemplates
+    const res = await getUserTemplates(searchTerm, page, limit, refresh);
+    if (!res.ok) {
+      throw new Error(res.error);
+    }
+
+    return NextResponse.json(res.data, { status: 200 });
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error ? err.message : "Internal server error";
+    return NextResponse.json(message, { status: 500 });
   }
 }
