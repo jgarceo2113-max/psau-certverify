@@ -1,6 +1,6 @@
 "use client";
 
-import { signupWithEmail } from "@/actions";
+import { signupWithEmail } from "@/aactions/auth";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { PasswordInput } from "@/components/shared/password-input";
 import {
@@ -14,6 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToastStore } from "@/stores/toast-store";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
@@ -29,6 +30,8 @@ const SignupForm = () => {
       error: s.stopError,
     })),
   );
+
+  const router = useRouter();
 
   const form = useForm<SignupFormData>({
     resolver: zodResolver(signupSchema),
@@ -47,10 +50,13 @@ const SignupForm = () => {
         start("Creating account...");
         const result = await signupWithEmail(data);
 
-        if (result && !result.ok) {
-          throw new Error(result.error);
-        } else {
-          stop("Account created successfully");
+        if (result) {
+          if (result.ok) {
+            stop("Account created successfully");
+            router.push("/login");
+          } else {
+            throw new Error(result.error);
+          }
         }
       } catch (err: unknown) {
         const message =
@@ -61,7 +67,7 @@ const SignupForm = () => {
         form.reset();
       }
     },
-    [form, start, stop, error],
+    [form, router, start, stop, error],
   );
 
   return (
