@@ -1,35 +1,41 @@
-import { Document } from "@/types";
+import { DocumentResponse, HealthResponse } from "@/aactions/shared/types";
 import { WidgetLoading } from "../components/widget-card";
-import { StatusData } from "../types";
 
-export const renderStatusCard = (
-  data: Partial<StatusData>,
+export const renderHealthCard = (
+  data: HealthResponse & { description: string },
   loading: boolean,
 ) => {
   if (loading || !data) return <WidgetLoading />;
+  if (!data.ok) return null;
+
+  const res = data.data;
+
   return (
     <>
       <div className="text-card-foreground mb-1 text-2xl font-bold capitalize">
-        {data.health}
+        {res.health}
       </div>
       <p className="text-card-foreground/60 text-xs">
         {data.description}:{" "}
-        {data.timestamp && new Date(data.timestamp).toLocaleTimeString()}
+        {res.timestamp && new Date(res.timestamp).toLocaleTimeString()}
       </p>
     </>
   );
 };
 
 export const renderDataCard = (
-  data: (Partial<Document> & { description: string }) | null,
+  data: (DocumentResponse & { description: string }) | null,
   loading: boolean,
 ) => {
   if (loading || !data) return <WidgetLoading />;
+  if (!data.ok) return null;
+
+  const res = data.data;
 
   return (
     <>
       <div className="text-card-foreground mb-1 text-2xl font-bold">
-        {data.total ?? "N/A"}
+        {res?.total ?? "N/A"}
       </div>
       <p className="text-card-foreground/60 text-xs">{data.description}</p>
     </>

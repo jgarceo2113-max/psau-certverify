@@ -1,9 +1,6 @@
+import { Template, TemplatesResponse } from "@/aactions/shared/types";
 import { Button } from "@/components/ui/button";
-import {
-  Template,
-  TemplateActions,
-  TemplateId,
-} from "@/features/dashboard/shared/types";
+import { TemplateActions, TemplateId } from "@/types";
 import { BugIcon, Loader2Icon, PackageOpenIcon } from "lucide-react";
 import { memo, useCallback, useState } from "react";
 import { PropertiesDialog } from "../../dialogs";
@@ -42,13 +39,19 @@ NoTemplatesBlock.displayName = "NoTemplatesBlock";
 
 const TemplateGrid = (
   props: Omit<TemplateActions, "onViewProperties"> & {
-    data: { templates: Template[] | null; error: string | null };
+    data: TemplatesResponse | null;
+    error: string | null;
     refetch: () => void;
   },
 ) => {
-  const { data, refetch, onEditTemplate, onDeleteTemplate, onUseTemplate } =
-    props;
-  const { templates, error } = data;
+  const {
+    data,
+    error,
+    refetch,
+    onEditTemplate,
+    onDeleteTemplate,
+    onUseTemplate,
+  } = props;
 
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(
     null,
@@ -57,10 +60,10 @@ const TemplateGrid = (
 
   const getSelectedTemplate = useCallback(
     (id: TemplateId) => {
-      if (!templates) return null;
-      return templates.find((t) => t.id === id) ?? null;
+      if (!data?.templates) return null;
+      return data.templates.find((t) => t.id === id) ?? null;
     },
-    [templates],
+    [data],
   );
 
   const handleViewProperties = useCallback(
@@ -76,13 +79,13 @@ const TemplateGrid = (
 
   if (error) return <TemplateLoadError error={error} refetch={refetch} />;
 
-  if (!templates) return <TemplateLoader />;
+  if (!data) return <TemplateLoader />;
 
   return (
     <>
-      {templates.length ? (
+      {data.templates.length ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {templates.map((template) => (
+          {data.templates.map((template) => (
             <TemplateCard
               key={template.id}
               template={template}

@@ -11,10 +11,6 @@ export const templateFormSchema = z.object({
     message: "Paper size is required",
   }),
   isPortrait: z.boolean({ message: "Orientation is required" }),
-  searchTags: z
-    .array(z.string().min(1))
-    .max(20, { message: "Maximum 20 tags allowed" })
-    .optional(),
 });
 
 export type TemplateFormType = z.infer<typeof templateFormSchema>;

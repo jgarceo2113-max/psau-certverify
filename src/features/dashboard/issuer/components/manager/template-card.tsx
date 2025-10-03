@@ -10,12 +10,11 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { Tags } from "@/features/dashboard/shared/components/tags";
-import { Template, TemplateActions } from "@/features/dashboard/shared/types";
 import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
 } from "@/lib/utils";
+import { Template, TemplateActions, TemplateMeta } from "@/types";
 import {
   ClockIcon,
   EditIcon,
@@ -29,10 +28,10 @@ import { memo, useCallback } from "react";
 
 const TemplateImage = memo<{ src: string; alt: string }>(({ src, alt }) => (
   <Image
-    width={200}
-    height={150}
+    width={400}
+    height={300}
     draggable={false}
-    className="bg-secondary aspect-[4/3] h-auto w-full object-cover object-top text-sm"
+    className="bg-secondary border-b aspect-[4/3] h-auto w-full object-cover object-top text-sm"
     src={src}
     alt={alt}
     loading="lazy"
@@ -51,7 +50,7 @@ const TemplateTitle = memo<{ title: string }>(({ title }) => (
 TemplateTitle.displayName = "Title";
 
 const TemplateMetadata = memo<
-  Pick<Template["meta"], "date_created" | "date_modified">
+  Pick<TemplateMeta, "date_created" | "date_modified">
 >(({ date_created, date_modified }) => (
   <div className="text-muted-foreground flex items-center gap-3 text-xs">
     <div className="flex flex-shrink-0 items-center gap-1">
@@ -123,7 +122,7 @@ const TemplateCard = memo<TemplateActions & { template: Template }>(
     template,
   }) => {
     const { id, meta, name, preview } = template;
-    const { searchTags, date_created, date_modified } = meta;
+    const { date_created, date_modified } = meta;
 
     const handleUseTemplate = useCallback(() => {
       onUseTemplate?.(id);
@@ -143,36 +142,35 @@ const TemplateCard = memo<TemplateActions & { template: Template }>(
 
     return (
       <div className="w-full h-full">
-        <div className="bg-card h-full text-card-foreground flex flex-col gap-3 overflow-hidden rounded-xl border shadow-sm">
+        <div className="bg-card h-full text-card-foreground flex flex-col overflow-hidden rounded-xl border shadow-sm">
           <TemplateImage
-            src={`/api/templates/cover?fileId=${preview}`}
+            src={`/api/templates/cover/${preview}`}
             alt={`${name} preview`}
           />
+          <div className="flex flex-col gap-2">
+            <div className="flex flex-1 flex-col justify-between gap-4 p-4">
+              <div className="flex items-start gap-3">
+                <div className="min-w-0 flex-1">
+                  <TemplateTitle title={name} />
+                  <TemplateMetadata
+                    date_modified={date_modified}
+                    date_created={date_created}
+                  />
+                </div>
 
-          <div className="flex flex-1 flex-col justify-between gap-4 p-4">
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <TemplateTitle title={name} />
-                <TemplateMetadata
-                  date_modified={date_modified}
-                  date_created={date_created}
+                <TemplateDropdownMenu
+                  onUseTemplate={handleUseTemplate}
+                  onEditTemplate={handleEditTemplate}
+                  onViewProperties={handleViewProperties}
+                  onDeleteTemplate={handleDeleteTemplate}
                 />
               </div>
 
-              <TemplateDropdownMenu
+              <TemplateQuickActions
                 onUseTemplate={handleUseTemplate}
                 onEditTemplate={handleEditTemplate}
-                onViewProperties={handleViewProperties}
-                onDeleteTemplate={handleDeleteTemplate}
               />
             </div>
-
-            {searchTags && <Tags tags={searchTags} />}
-
-            <TemplateQuickActions
-              onUseTemplate={handleUseTemplate}
-              onEditTemplate={handleEditTemplate}
-            />
           </div>
         </div>
       </div>

@@ -1,16 +1,21 @@
+import { DocumentResponse, HealthResponse } from "@/aactions/shared/types";
 import type { LucideIcon } from "lucide-react";
 
 export type WidgetState = "loading" | "success" | "error";
 
-export interface WidgetCardProps {
+export interface WidgetCardProps<T> {
   icon?: LucideIcon;
-  initialData?: Record<string, any>;
+  initialData?: T | null;
   pollInterval?: number;
   title: string;
 
-  fetchData: () => Promise<Record<string, any>>;
-  renderData: (data: Record<string, any>, loading: boolean) => React.ReactNode;
+  fetchData: () => Promise<T>;
+  renderData: (data: T, loading: boolean) => React.ReactNode;
 }
+
+export type AnyWidgetCard =
+  | WidgetCardProps<DocumentResponse>
+  | WidgetCardProps<HealthResponse>;
 
 export interface StatusData {
   health: string;

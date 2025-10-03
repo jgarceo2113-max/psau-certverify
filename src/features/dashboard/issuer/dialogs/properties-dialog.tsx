@@ -13,6 +13,7 @@ import {
   formatToReadableTimestamp,
   formatToRelativeTimestamp,
 } from "@/lib/utils";
+import { Template, TemplateId } from "@/types";
 import { Dialog } from "@radix-ui/react-dialog";
 import {
   Clock3Icon,
@@ -22,11 +23,8 @@ import {
   IdCardIcon,
   type LucideIcon,
   RatioIcon,
-  TagIcon,
 } from "lucide-react";
 import { memo, useCallback, useMemo } from "react";
-import { Tags } from "../../shared/components/tags";
-import { Template, TemplateId } from "../../shared/types";
 
 const PropertyRow = memo<{
   icon: LucideIcon;
@@ -147,10 +145,6 @@ const PropertiesDialog = memo<
               value={template.meta.isPortrait ? "portrait" : "landscape"}
               className="capitalize"
             />
-
-            <PropertyRow icon={TagIcon} label="Search Tags">
-              <Tags tags={template.meta.searchTags} maxTag={5} />
-            </PropertyRow>
           </div>
         </ScrollArea>
         <DialogFooter>

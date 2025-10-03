@@ -1,5 +1,6 @@
 "use client";
 
+import { ErrorResponse, SuccessResponse } from "@/aactions/shared/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
@@ -9,9 +10,9 @@ import {
   XCircleIcon,
 } from "lucide-react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
-import { WidgetCardProps, WidgetState } from "../types";
+import { WidgetCardProps } from "../types";
 
-const WidgetCard = memo<WidgetCardProps>((props) => {
+const WidgetCardInner = <T,>(props: WidgetCardProps<T>) => {
   const {
     icon: IconComponent = ChartNoAxesCombinedIcon,
     initialData,
@@ -21,9 +22,9 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
     renderData,
   } = props;
 
-  const [fetchedData, setFetchedData] = useState<Record<string, any> | null>(
-    null,
-  );
+  const [fetchedData, setFetchedData] = useState<
+    SuccessResponse<T> | ErrorResponse | null
+  >(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const pollTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -38,21 +39,20 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
 
   const _fetchData = useCallback(async () => {
     if (!isMountedRef.current) return;
+
     try {
       setIsRefreshing(true);
-      const result = await fetchData();
-      setFetchedData(result || { error: { message: "No data returned" } });
-    } catch (err) {
-      setFetchedData({
-        error: {
-          message:
-            err instanceof Error ? err.message : "An unexpected error occurred",
-        },
-      });
+      const res = await fetchData();
+
+      setFetchedData(res as SuccessResponse<T> | ErrorResponse);
     } finally {
       setIsRefreshing(false);
     }
   }, [fetchData]);
+
+  useEffect(() => {
+    console.log(initialData);
+  }, [initialData]);
 
   const startPolling = useCallback(() => {
     if (pollTimerRef.current) {
@@ -81,15 +81,15 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
 
   // Derive state, data, and error
   const derivedData = fetchedData || initialData;
-  const state: WidgetState =
+  const state =
     isRefreshing || !derivedData
       ? "loading"
-      : derivedData?.error
-        ? "error"
-        : "success";
-  const error = derivedData?.error
-    ? String(derivedData.error.message || "Unknown error")
-    : null;
+      : (derivedData as unknown as SuccessResponse<T> | ErrorResponse).ok
+        ? "success"
+        : "error";
+
+  const error = (derivedData as unknown as SuccessResponse<T> | ErrorResponse)
+    ?.error;
 
   const errorContent = useCallback(
     () => (
@@ -115,7 +115,7 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
         {state === "success" && derivedData && (
           <IconComponent className="dark:text-card-foreground absolute right-5.5 bottom-0 z-0 size-25 translate-1/5 text-(--txt) opacity-20" />
         )}
-        {renderData(derivedData!, state === "loading")}
+        {renderData(derivedData as T, state === "loading")}
       </div>
     ),
     [IconComponent, state, renderData, derivedData],
@@ -155,7 +155,7 @@ const WidgetCard = memo<WidgetCardProps>((props) => {
       <CardContent>{content}</CardContent>
     </Card>
   );
-});
+};
 
 const WidgetLoading = () => (
   <>
@@ -163,5 +163,9 @@ const WidgetLoading = () => (
     <Skeleton className="h-(--text-xs) w-1/2 bg-(--b)" />
   </>
 );
+
+const WidgetCard = memo(WidgetCardInner) as <T>(
+  props: WidgetCardProps<T>,
+) => React.ReactElement;
 
 export { WidgetCard, WidgetLoading };

@@ -1,17 +1,20 @@
 "use client";
 
-import { deleteTemplateById, getAllTemplates } from "@/actions";
+import { Template } from "@/aactions/shared/types";
+import { deleteTemplateById } from "@/aactions/template";
 import { Button } from "@/components/ui/button";
 import { PAPER_SIZE_MAP } from "@/features/dashboard/shared/constants/paper";
+import { useRefreshStore } from "@/features/dashboard/shared/stores/refresh-store";
 import { useTemplateStore } from "@/features/editor/lib/stores";
 import { useToastStore } from "@/stores/toast-store";
+import { TemplateData, TemplateId } from "@/types";
+import axios from "axios";
 import { PlusIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
 import { CreateTemplateDialog, DeleteDialog } from "../../dialogs";
 import { TemplateFormType } from "../../dialogs/create-dialog/create.schema";
-import { Template, TemplateId } from "../../types/templates";
 import { TemplateGrid } from "./template-grid";
 
 export const Header = ({
@@ -51,20 +54,28 @@ const TemplateManager = () => {
     })),
   );
 
-  const [data, setData] = useState<{
-    templates: Template[] | null;
-    error: string | null;
-  }>({
-    templates: null,
-    error: null,
-  });
+  const [data, setData] = useState<TemplateData | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const fetchAllTemplates = useCallback(() => {
-    setData({ templates: null, error: null });
-    getAllTemplates()
-      .then((t) => setData({ templates: t, error: null }))
-      .catch((err) => {
-        setData({ templates: null, error: err.message });
+  const fetchAllTemplates = useCallback(async () => {
+    setData(null);
+    setErrorMessage(null);
+    axios
+      .get("/api/templates")
+      .then((res) => {
+        setData(res.data);
+        setErrorMessage(null);
+      })
+      .catch((err: unknown) => {
+        const message =
+          axios.isAxiosError(err) && err.response?.data
+            ? String(err.response.data)
+            : err instanceof Error
+              ? err.message
+              : "Failed to fetch templates";
+
+        setData(null);
+        setErrorMessage(message);
       });
   }, []);
 
@@ -85,7 +96,6 @@ const TemplateManager = () => {
       setName(template.name);
       setSize(w, h, size.label);
       setMeta({
-        searchTags: template.searchTags,
         isPortrait: template.isPortrait,
       });
       setId(null);
@@ -99,18 +109,18 @@ const TemplateManager = () => {
 
   const handleUseTemplate = useCallback(
     (id: TemplateId) => {
-      if (!id || !data.templates) return;
+      if (!id || !data) return;
       const selected = data.templates.filter((t) => t.id === id)[0];
       if (selected) {
         router.push(`/app/mapping/${selected.json}`);
         start("Loading Template");
       }
     },
-    [data.templates, router, start],
+    [data, router, start],
   );
   const handleEditTemplate = useCallback(
     (id: TemplateId) => {
-      if (!id || !data.templates) return;
+      if (!id || !data) return;
       const selected = data.templates.filter((t) => t.id === id)[0];
 
       if (selected) {
@@ -129,39 +139,41 @@ const TemplateManager = () => {
         start("Loading Template");
       }
     },
-    [data.templates, router, start],
+    [data, router, start],
   );
   const handleDeleteTemplate = useCallback(
     (id: TemplateId) => {
-      if (!data.templates) return;
+      if (!data) return;
       const selected = data.templates.filter((t) => t.id === id)[0];
       if (selected) {
         setSelectedTemplate(selected);
         setShowDelete(true);
       }
     },
-    [data.templates],
+    [data],
   );
+
   const deleteConfirm = useCallback(async () => {
     if (!selectedTemplate) return;
     try {
       start("Deleting Template");
       await deleteTemplateById(selectedTemplate.id);
 
-      // Optimistically remove from local state
-      setData((prev) => ({
-        ...prev,
-        templates: prev.templates
-          ? prev.templates.filter((t) => t.id !== selectedTemplate.id)
-          : [],
-      }));
-
       stop("Deleted successfully");
+      setData((prev) => {
+        if (!prev) return null;
+        return {
+          ...prev,
+          templates: prev.templates.filter((t) => t.id !== selectedTemplate.id),
+        };
+      });
+
+      useRefreshStore.getState().bump();
     } catch (err) {
       console.error(err);
       error("Delete failed!", "Something went wrong");
     }
-  }, [selectedTemplate, start, stop, error]);
+  }, [selectedTemplate, start, stop, error, fetchAllTemplates]);
 
   return (
     <div className="space-y-4">
@@ -175,6 +187,7 @@ const TemplateManager = () => {
 
       <TemplateGrid
         data={data}
+        error={errorMessage}
         refetch={fetchAllTemplates}
         onUseTemplate={handleUseTemplate}
         onEditTemplate={handleEditTemplate}

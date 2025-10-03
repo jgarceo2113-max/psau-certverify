@@ -1,5 +1,4 @@
 import { FormField } from "@/components/shared/form-field";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,7 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -23,130 +21,9 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { PAPER_SIZE_MAP } from "@/features/dashboard/shared/constants/paper";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { XIcon } from "lucide-react";
-import { memo, useCallback, useRef } from "react";
+import { memo, useCallback } from "react";
 import { useForm, UseFormReturn } from "react-hook-form";
 import { templateFormSchema, TemplateFormType } from "./create.schema";
-
-// Memoized TagsInput component to prevent unnecessary rerenders
-interface TagsInputProps {
-  tags: string[];
-  onTagsChange: (tags: string[]) => void;
-  maxTags?: number;
-  maxTagLength?: number;
-}
-const TagsInput = memo<TagsInputProps>(
-  ({ tags, onTagsChange, maxTags = 20, maxTagLength = 15 }) => {
-    const inputRef = useRef<HTMLInputElement>(null);
-
-    const addTag = useCallback(
-      (value: string) => {
-        const trimmed = value.trim();
-
-        // Validate tag
-        if (!trimmed) return false;
-        if (trimmed.length > maxTagLength) return false;
-        if (tags.includes(trimmed)) return false;
-        if (tags.length >= maxTags) return false;
-
-        onTagsChange([...tags, trimmed]);
-        return true;
-      },
-      [tags, onTagsChange, maxTags, maxTagLength],
-    );
-
-    const removeTag = useCallback(
-      (tagToRemove: string) => {
-        onTagsChange(tags.filter((tag) => tag !== tagToRemove));
-      },
-      [tags, onTagsChange],
-    );
-
-    const handleKeyDown = useCallback(
-      (e: React.KeyboardEvent<HTMLInputElement>) => {
-        const value = e.currentTarget.value;
-
-        switch (e.key) {
-          case "Enter":
-            e.preventDefault();
-            if (addTag(value)) {
-              e.currentTarget.value = "";
-            }
-            break;
-
-          case "Backspace":
-            if (!value && tags.length > 0) {
-              e.preventDefault();
-              removeTag(tags[tags.length - 1]);
-            }
-            break;
-
-          case "Escape":
-            e.currentTarget.blur();
-            break;
-        }
-      },
-      [addTag, removeTag, tags],
-    );
-
-    const handleBlur = useCallback(
-      (e: React.FocusEvent<HTMLInputElement>) => {
-        const value = e.target.value;
-        if (addTag(value)) {
-          e.target.value = "";
-        }
-      },
-      [addTag],
-    );
-
-    return (
-      <div className="space-y-2">
-        <Input
-          ref={inputRef}
-          maxLength={maxTagLength}
-          type="text"
-          placeholder={
-            tags.length >= maxTags
-              ? `Maximum ${maxTags} tags reached`
-              : "Enter a tag and press Enter"
-          }
-          disabled={tags.length >= maxTags}
-          onKeyDown={handleKeyDown}
-          onBlur={handleBlur}
-        />
-
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <Badge
-                key={tag}
-                variant="secondary"
-                className="flex items-center gap-1 animate-in slide-in-from-left-1 duration-200"
-              >
-                {tag}
-                <button
-                  type="button"
-                  onClick={() => removeTag(tag)}
-                  className="ml-1 hover:text-destructive transition-colors"
-                  aria-label={`Remove ${tag} tag`}
-                >
-                  <XIcon className="size-3" />
-                </button>
-              </Badge>
-            ))}
-          </div>
-        )}
-
-        {tags.length > 0 && (
-          <p className="text-xs text-muted-foreground">
-            {tags.length}/{maxTags} tags
-          </p>
-        )}
-      </div>
-    );
-  },
-);
-TagsInput.displayName = "TagsInput";
 
 // Memoized form fields to prevent unnecessary rerenders
 const TemplateNameField = memo<{ form: UseFormReturn<TemplateFormType> }>(
@@ -225,20 +102,6 @@ const OrientationField = memo(
 );
 OrientationField.displayName = "OrientationField";
 
-const SearchTagsField = memo(
-  ({ form }: { form: UseFormReturn<TemplateFormType> }) => (
-    <FormField control={form.control} name="searchTags" label="Search Tags">
-      {(field) => (
-        <TagsInput
-          tags={field.value as string[]}
-          onTagsChange={field.onChange}
-        />
-      )}
-    </FormField>
-  ),
-);
-SearchTagsField.displayName = "SearchTagsField";
-
 /** Main component */
 interface CreateTemplateDialogProps {
   open?: boolean;
@@ -257,7 +120,6 @@ const CreateTemplateDialog = ({
       name: "",
       paperSize: "a4",
       isPortrait: false,
-      searchTags: [],
     },
     mode: "onChange",
   });
@@ -272,9 +134,6 @@ const CreateTemplateDialog = ({
       const cleanedData = {
         ...data,
         templateName: data.name.trim(),
-        searchTags: (data.searchTags || []).filter(
-          (tag) => tag.trim().length > 0,
-        ),
       };
 
       onSubmit?.(cleanedData);
@@ -294,15 +153,14 @@ const CreateTemplateDialog = ({
         </DialogHeader>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(handleSubmit)} noValidate>
-            <ScrollArea className="h-[350px] pr-4 mb-4">
-              <div className="space-y-4">
-                <TemplateNameField form={form} />
-                <PaperSizeField form={form} />
-                <OrientationField form={form} />
-                <SearchTagsField form={form} />
-              </div>
-            </ScrollArea>
+          <form
+            onSubmit={form.handleSubmit(handleSubmit)}
+            className="space-y-4"
+            noValidate
+          >
+            <TemplateNameField form={form} />
+            <PaperSizeField form={form} />
+            <OrientationField form={form} />
 
             <DialogFooter className="gap-2">
               <DialogClose asChild>
