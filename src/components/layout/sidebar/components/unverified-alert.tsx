@@ -1,6 +1,6 @@
 "use client";
 
-import { sendVerificationEmail } from "@/actions";
+import { sendVerificationEmail } from "@/aactions/auth";
 import { LoadingButton } from "@/components/shared/loading-button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { useSidebar } from "@/components/ui/sidebar";
