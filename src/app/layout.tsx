@@ -13,8 +13,7 @@ export default function RootLayout({
       <body className="antialiased select-none">
         {isDevelopment && (
           <Script
-            id="react-scan-script"
-            src="//unpkg.com/react-scan/dist/auto.global.js"
+            src="http://unpkg.com/react-scan/dist/auto.global.js"
             crossOrigin="anonymous"
           />
         )}

@@ -1,5 +1,5 @@
-import { getLoggedInUser } from "@/actions";
-import { getUserSettings } from "@/actions/settings";
+import { getLoggedInUser } from "@/aactions/auth";
+import { getUserSettings } from "@/aactions/profile";
 import { FontLoader } from "@/components/shared/font-loader";
 import { SettingsProvider, ThemeProvider, UserProvider } from "@/contexts";
 import { DefaultSettingsValue } from "@/features/settings/lib/stores/use-settings-store";
@@ -15,8 +15,8 @@ const PrivateRouteLayout = async ({
   if (!user) redirect("/login");
 
   let settings: Settings | undefined;
-  const res = await getUserSettings(user);
-  if (res.ok) settings = res.settings;
+  const res = await getUserSettings();
+  if (res.ok) settings = res.data;
 
   return (
     <UserProvider initialUser={user}>

@@ -1,5 +1,5 @@
+import { getLoggedInUser } from "@/aactions/auth";
 import { redirect } from "next/navigation";
-import { getLoggedInUser } from "@/actions";
 
 const AuthLayout = async ({
   children,
