@@ -13,7 +13,7 @@ interface PropertyInputProps<T = number> {
   type?: "number" | "text";
 }
 
-const PropertyInput = memo(<T = number,>(props: PropertyInputProps<T>) => {
+const PropertyInput = memo(<T = number>(props: PropertyInputProps<T>) => {
   const {
     id,
     name,
