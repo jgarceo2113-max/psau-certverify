@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { Table } from "@tanstack/react-table";
+import type { Table } from "@tanstack/react-table";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { memo } from "react";
-import { DataRow } from "../../lib/types";
+import type { DataRow } from "../../lib/types";
 
 const PaginationControls = memo<{
   table: Table<DataRow>;

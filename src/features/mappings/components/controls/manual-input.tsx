@@ -7,7 +7,7 @@ import { PlusIcon } from "lucide-react";
 import { memo, useCallback, useMemo, useState } from "react";
 import { useData } from "../../lib/contexts/data-provider";
 import { useAppActions } from "../../lib/hooks";
-import { DataRow } from "../../lib/types";
+import type { DataRow } from "../../lib/types";
 
 const FormField = memo(
   ({

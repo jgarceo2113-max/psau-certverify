@@ -1,5 +1,5 @@
 import { createSessionClient } from "@/lib/server/appwrite";
-import { VoidActionResponse } from "../shared/types";
+import type { VoidActionResponse } from "../shared/types";
 import { getEnv } from "../shared/utils";
 
 export async function sendVerificationEmail(): Promise<VoidActionResponse> {

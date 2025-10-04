@@ -208,7 +208,7 @@ export const createPlaceholder = async (
     ? QR_CODE_STYLE
     : VARIANT_CONFIG[variant] || VARIANT_CONFIG.custom;
 
-  let placeholder;
+  let placeholder: QRCode | FabricText;
 
   if (isQrCode) {
     placeholder = new QRCode("0", { ...QR_CODE_STYLE, ...QR_CODE_CONTROLS });

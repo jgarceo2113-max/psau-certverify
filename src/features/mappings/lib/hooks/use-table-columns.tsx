@@ -2,7 +2,7 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
-import { DataRow } from "../types";
+import type { DataRow } from "../types";
 
 type ColumnHeaderMap = Record<string, string>;
 
@@ -36,5 +36,5 @@ export const useTableColumns = (
         );
       },
     }));
-  }, [data]);
+  }, [data, headerMap]);
 };

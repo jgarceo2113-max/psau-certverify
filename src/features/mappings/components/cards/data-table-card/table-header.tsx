@@ -1,13 +1,18 @@
 import { TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DataRow } from "@/features/mappings/lib/types";
-import { flexRender, Table } from "@tanstack/react-table";
+import type { DataRow } from "@/features/mappings/lib/types";
+import {
+  flexRender,
+  type Header,
+  type HeaderGroup,
+  type Table,
+} from "@tanstack/react-table";
 import { memo } from "react";
 
 const TableHeaderComponent = memo<{ table: Table<DataRow> }>(({ table }) => (
   <TableHeader>
-    {table.getHeaderGroups().map((headerGroup: any) => (
+    {table.getHeaderGroups().map((headerGroup: HeaderGroup<DataRow>) => (
       <TableRow key={headerGroup.id}>
-        {headerGroup.headers.map((header: any) => (
+        {headerGroup.headers.map((header: Header<DataRow, unknown>) => (
           <TableHead key={header.id} className="font-medium">
             {header.isPlaceholder
               ? null

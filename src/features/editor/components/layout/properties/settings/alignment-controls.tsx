@@ -10,10 +10,10 @@ import {
   onAlignMultipleObject,
   onAlignSingleObject,
 } from "@/features/editor/lib/utils";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 
 const AlignmentControls = () => {
-  const handleAlign = (position: ObjectPosition) => {
+  const handleAlign = useCallback((position: ObjectPosition) => {
     const { objects } = useCanvasStore.getState();
     if (!objects) return;
 
@@ -22,7 +22,7 @@ const AlignmentControls = () => {
     } else {
       onAlignMultipleObject(position);
     }
-  };
+  }, []);
 
   const HorizontalButtons = useMemo(
     () =>
@@ -35,7 +35,7 @@ const AlignmentControls = () => {
           <Icon /> {label}
         </Button>
       )),
-    [],
+    [handleAlign],
   );
 
   const VerticalButtons = useMemo(
@@ -49,7 +49,7 @@ const AlignmentControls = () => {
           <Icon /> {label}
         </Button>
       )),
-    [],
+    [handleAlign],
   );
 
   return (

@@ -63,7 +63,7 @@ export function CertificatesProvider({
   // utility
   const handleBlobError = useCallback(
     async (err: unknown, defaultErr: string) => {
-      let message = "Failed to download certificate";
+      let message = defaultErr;
       if (axios.isAxiosError(err) && err.response?.data) {
         if (err.response.data instanceof Blob) {
           try {
@@ -321,7 +321,15 @@ export function CertificatesProvider({
         () => state.loading || state.actionLoading,
       ),
     }),
-    [state.loading, state.actionLoading, state.rowSelection, _fetchData],
+    [
+      state.loading,
+      state.actionLoading,
+      state.rowSelection,
+      _fetchData,
+      _bulkDownload,
+      _updateStatus,
+      _downloadSingle,
+    ],
   );
 
   // --- effects ---

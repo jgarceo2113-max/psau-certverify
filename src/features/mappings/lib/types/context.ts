@@ -1,5 +1,4 @@
-import { META_PLACEHOLDERS } from "../constants";
-import { InputMode } from "./input";
+import type { InputMode } from "./input";
 
 export interface DataRow {
   id: string;
@@ -18,8 +17,6 @@ export interface PlaceholderMapping {
   columns: string[];
   separator: string;
 }
-
-type MetaPlaceholder = (typeof META_PLACEHOLDERS)[number]["key"];
 
 export interface MetaMappings {
   recipientName: string;

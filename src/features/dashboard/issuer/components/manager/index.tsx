@@ -173,7 +173,7 @@ const TemplateManager = () => {
       console.error(err);
       error("Delete failed!", "Something went wrong");
     }
-  }, [selectedTemplate, start, stop, error, fetchAllTemplates]);
+  }, [selectedTemplate, start, stop, error]);
 
   return (
     <div className="space-y-4">

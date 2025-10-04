@@ -1,11 +1,11 @@
 "use client";
 
+import { FONT_FAMILIES } from "@/constants";
 import { useEffect } from "react";
-import { fontFamilies } from "../../lib/constants/fonts";
 
 const FontLoader = () => {
   useEffect(() => {
-    fontFamilies.forEach((family) => {
+    FONT_FAMILIES.forEach((family) => {
       // Trigger loading of common variants
       document.fonts.load(`400 16px "${family}"`);
       document.fonts.load(`700 16px "${family}"`);

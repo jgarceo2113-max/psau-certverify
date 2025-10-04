@@ -29,7 +29,7 @@ const SearchSlot = () => {
       inputRef.current.value = "";
       setHasInput(false);
     }
-  }, [processID]);
+  }, [processID, processing]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && hasInput) {

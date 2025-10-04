@@ -58,7 +58,6 @@ const Panel = memo<HTMLMotionProps<"div">>((props) => {
             : "bg-secondary/10 cursor-default",
         )}
         onPointerDown={handlePointerDown}
-        aria-label="Drag panel"
       >
         {canDrag && <GripHorizontalIcon className="size-3" />}
       </div>

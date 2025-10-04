@@ -5,7 +5,7 @@ const HomePage = () => {
   return (
     <div className="bg-background min-h-screen w-full">
       <Header />
-      <main role="main">
+      <main>
         <Hero />
         <Verification />
         <HowItWorks />

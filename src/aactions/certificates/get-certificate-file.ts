@@ -1,11 +1,11 @@
 "use server";
 
 import { STANDARD_DPI } from "@/features/dashboard/shared/constants/paper";
-import { Certificate } from "@/types";
+import type { Certificate } from "@/types";
 import { jsPDF } from "jspdf";
 import type { Databases, Storage } from "node-appwrite";
 import sharp from "sharp";
-import {
+import type {
   CertificateFile,
   CertificateFileResponse,
   CertificateMetadata,

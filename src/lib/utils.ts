@@ -1,5 +1,6 @@
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
+import { v4 as uuidv4 } from "uuid";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -199,4 +200,8 @@ export const base64ToBlob = (base64: string, mime: string) => {
     ia[i] = byteString.charCodeAt(i);
   }
   return new Blob([ab], { type: mime });
+};
+
+export const getKeyIndex = () => {
+  return uuidv4();
 };

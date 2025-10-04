@@ -41,7 +41,9 @@ const createSnapLine = (
  * @param snapCtx - The snapping context containing a reference to the current snap lines.
  */
 export const clearSnapLines = (canvas: Canvas, snapCtx: SnapContext) => {
-  snapCtx.snapLinesRef.current.forEach((line) => canvas.remove(line));
+  snapCtx.snapLinesRef.current.forEach((line) => {
+    canvas.remove(line);
+  });
   snapCtx.snapLinesRef.current = [];
   canvas.requestRenderAll();
 };

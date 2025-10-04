@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { cn, getKeyIndex } from "@/lib/utils";
 import { XIcon } from "lucide-react";
 import { memo, useCallback, useId, useMemo, useRef } from "react";
 import { useAppActions } from "../../lib/hooks";
@@ -117,7 +117,9 @@ const PlaceholderDropZone = memo<{
     return (
       <div className="flex flex-col space-y-1">
         <p className="text-sm leading-none font-semibold">{label}</p>
-        <div
+        <section
+          role="region"
+          aria-label="File dropzone"
           className={cn(
             "flex-1 rounded-md border-2 border-dashed items-center min-h-16 transition-colors p-3 space-y-2",
             mappedColumns.length > 0 && "border-border bg-muted/50",
@@ -134,8 +136,11 @@ const PlaceholderDropZone = memo<{
             </p>
           ) : (
             <div className="flex flex-wrap gap-2">
-              {mappedColumns.map((column, index) => (
-                <Badge key={`${column}-${index}`} className="!pr-1 rounded-sm">
+              {mappedColumns.map((column) => (
+                <Badge
+                  key={`${column}-${getKeyIndex()}`}
+                  className="!pr-1 rounded-sm"
+                >
                   {column}
                   <button
                     type="button"
@@ -154,7 +159,7 @@ const PlaceholderDropZone = memo<{
               onChange={handleSeparatorChange}
             />
           )}
-        </div>
+        </section>
         <p className="text-xs text-muted-foreground">Preview: {previewValue}</p>
       </div>
     );

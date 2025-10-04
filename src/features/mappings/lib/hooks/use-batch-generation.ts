@@ -5,7 +5,7 @@ import { ID } from "appwrite";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BATCH_DELAY, CHUNK_SIZE } from "../constants";
 import { useData } from "../contexts/data-provider";
-import { BatchState, StorageResult } from "../types";
+import type { BatchState, StorageResult } from "../types";
 import { createUrlManager } from "../utils/url";
 
 export const useBatchGeneration = () => {

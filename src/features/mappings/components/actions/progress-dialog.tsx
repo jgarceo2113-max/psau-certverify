@@ -13,7 +13,7 @@ import {
 import { Progress } from "@/components/ui/progress";
 import { forwardRef, useImperativeHandle } from "react";
 import { useBatchGeneration } from "../../lib/hooks/use-batch-generation";
-import { ProgressDialogRef } from "../../lib/types";
+import type { ProgressDialogRef } from "../../lib/types";
 
 const ProgressDialog = forwardRef<ProgressDialogRef>((_, ref) => {
   const { batchState, startBatchGeneration, handleClose } =

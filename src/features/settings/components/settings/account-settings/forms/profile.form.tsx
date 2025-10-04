@@ -9,7 +9,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
 import { SaveButton } from "../../../ui/save-button";
-import { Profile, profileSchema } from "../schema";
+import { type Profile, profileSchema } from "../schema";
 
 const ProfileInfoForm = () => {
   const { user, role, refreshUser } = useUser();
@@ -31,7 +31,7 @@ const ProfileInfoForm = () => {
     defaultValues: { fullName: user?.name ?? "" },
     update: (d) => {
       if (!user) return Promise.resolve();
-      return updateAccount({ profile: { ...d } }, user, "profile");
+      return updateAccount({ profile: { ...d } }, "profile");
     },
     onSuccess: refreshUser,
   });

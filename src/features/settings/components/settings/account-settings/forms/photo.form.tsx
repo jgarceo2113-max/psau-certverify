@@ -19,7 +19,7 @@ import { CameraIcon } from "lucide-react";
 import { useCallback, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
-import { ProfilePhoto, profilePhotoSchema } from "../schema";
+import { type ProfilePhoto, profilePhotoSchema } from "../schema";
 
 const ProfilePhotoForm = () => {
   const [showProfile, setShowProfile] = useState(false);
@@ -57,7 +57,7 @@ const ProfilePhotoForm = () => {
       if (!user) return;
 
       try {
-        await updateAccount({ profilePhoto: data.file }, user, "profilePhoto");
+        await updateAccount({ profilePhoto: data.file }, "profilePhoto");
         refreshUser();
         handleDialogClose(false);
       } catch (e) {

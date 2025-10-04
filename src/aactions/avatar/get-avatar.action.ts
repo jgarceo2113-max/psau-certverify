@@ -1,8 +1,8 @@
 "use server";
 
 import { createAdminClient } from "@/lib/server/appwrite";
-import { Storage } from "node-appwrite";
-import { ImageResponse } from "../shared/types";
+import type { Storage } from "node-appwrite";
+import type { ImageResponse } from "../shared/types";
 import { getEnv, withCache } from "../shared/utils";
 
 export async function _fetchAvatar(

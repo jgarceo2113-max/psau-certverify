@@ -1,7 +1,5 @@
 import type { Models } from "appwrite";
 
-type User = Models.User<Models.Preferences>;
-
 export interface Settings {
   preferences: {
     theme: string;
@@ -45,7 +43,6 @@ export interface SettingsAction {
   ) => Promise<void>;
   updateAccount: (
     data: Partial<PartialAccount>,
-    user: User,
     type: keyof PartialAccount,
   ) => Promise<void>;
 }

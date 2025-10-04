@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useData } from "../../lib/contexts/data-provider";
-import { PlaceholderMapping } from "../../lib/types";
+import type { PlaceholderMapping } from "../../lib/types";
 import { EmptyColumn, PlaceholderDropZone } from "../layout";
 import { MappingCardWrapper } from "../layout/mapping-card-wrapper";
 

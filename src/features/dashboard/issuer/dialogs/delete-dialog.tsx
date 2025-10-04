@@ -8,8 +8,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Template } from "@/types";
 import { memo } from "react";
-import type { Template } from "../../shared/types";
 
 const DeleteDialog = memo<
   React.ComponentProps<typeof AlertDialog> & {

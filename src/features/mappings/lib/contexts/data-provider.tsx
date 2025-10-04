@@ -10,7 +10,7 @@ import { applyDefaults } from "@/features/editor/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { ID } from "appwrite";
 import axios from "axios";
-import { Canvas, FabricObject, FabricText, Rect } from "fabric";
+import { Canvas, type FabricObject, type FabricText, type Rect } from "fabric";
 import {
   createContext,
   useCallback,

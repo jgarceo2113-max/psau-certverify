@@ -61,7 +61,7 @@ const DataTable = memo(() => {
       pageIndex,
       pageCount: table.getPageCount(),
     };
-  }, [state.data.length, table.getState().pagination, table.getPageCount()]);
+  }, [state.data.length, table.getState, table.getPageCount]);
 
   const rows = table.getRowModel().rows;
   const hasData = rows.length > 0;

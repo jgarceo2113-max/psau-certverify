@@ -3,7 +3,7 @@
 import { createSessionClient } from "@/lib/server/appwrite";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
-import { LogoutResponse } from "../shared/types";
+import type { LogoutResponse } from "../shared/types";
 import { getEnv } from "../shared/utils";
 import { getLoggedInUser } from "./account.action";
 

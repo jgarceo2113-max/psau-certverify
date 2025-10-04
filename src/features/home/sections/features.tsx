@@ -1,3 +1,4 @@
+import { getKeyIndex } from "@/lib/utils";
 import { StarIcon } from "lucide-react";
 import { FeatureCard, SectionContainer } from "../components";
 import { FeatureItems } from "../constants/features-data";
@@ -12,8 +13,8 @@ const Features = () => {
       badgeText="Great Features"
     >
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
-        {FeatureItems.map((feature, index) => (
-          <FeatureCard key={index} {...feature} />
+        {FeatureItems.map((feature) => (
+          <FeatureCard key={getKeyIndex()} {...feature} />
         ))}
       </div>
     </SectionContainer>

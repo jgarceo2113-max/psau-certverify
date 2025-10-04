@@ -79,6 +79,7 @@ const CertificatesTableContent = () => {
       header: ({ column }) => {
         return (
           <button
+            type="button"
             className="flex items-center gap-x-2"
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
@@ -95,6 +96,7 @@ const CertificatesTableContent = () => {
       accessorKey: "recipientFullName",
       header: ({ column }) => (
         <button
+          type="button"
           className="flex items-center gap-x-2"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
@@ -110,6 +112,7 @@ const CertificatesTableContent = () => {
       accessorKey: "recipientEmail",
       header: ({ column }) => (
         <button
+          type="button"
           className="flex items-center gap-x-2"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
@@ -127,6 +130,7 @@ const CertificatesTableContent = () => {
       accessorKey: "status",
       header: ({ column }) => (
         <button
+          type="button"
           className="flex items-center gap-x-2"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
@@ -145,6 +149,7 @@ const CertificatesTableContent = () => {
       accessorKey: "$createdAt",
       header: ({ column }) => (
         <button
+          type="button"
           className="flex items-center gap-x-2"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
@@ -162,6 +167,7 @@ const CertificatesTableContent = () => {
       accessorKey: "$updatedAt",
       header: ({ column }) => (
         <button
+          type="button"
           className="flex items-center gap-x-2"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >

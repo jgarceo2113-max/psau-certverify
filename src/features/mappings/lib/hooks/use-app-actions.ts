@@ -1,7 +1,7 @@
 "use client";
 
 import { useData } from "../contexts/data-provider";
-import { DataRow, InputMode, PlaceholderMapping } from "../types";
+import type { DataRow, InputMode, PlaceholderMapping } from "../types";
 
 export function useAppActions() {
   const { dispatch } = useData();

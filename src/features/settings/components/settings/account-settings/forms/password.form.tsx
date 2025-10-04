@@ -19,7 +19,7 @@ import { KeyIcon } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
-import { passwordSchema, PasswordSettings } from "../schema";
+import { passwordSchema, type PasswordSettings } from "../schema";
 
 const PasswordChangeForm = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -54,7 +54,7 @@ const PasswordChangeForm = () => {
       if (!user) return;
 
       try {
-        await updateAccount({ password: { ...data } }, user, "password");
+        await updateAccount({ password: { ...data } }, "password");
         handleDialogClose(false);
       } catch (e) {
         console.error("Password update failed", e);

@@ -209,42 +209,46 @@ export const onAlignMultipleObject = (position: ObjectPosition) => {
   switch (position) {
     case "left": {
       const minLeft = Math.min(...bounds.map((b) => b.left));
-      bounds.forEach(({ obj, w }) =>
-        obj.set({ left: minLeft + w / 2 }).setCoords(),
-      );
+      bounds.forEach(({ obj, w }) => {
+        obj.set({ left: minLeft + w / 2 }).setCoords();
+      });
       break;
     }
     case "center": {
       const avgX =
         bounds.reduce((sum, b) => sum + b.centerX, 0) / bounds.length;
-      bounds.forEach(({ obj }) => obj.set({ left: avgX }).setCoords());
+      bounds.forEach(({ obj }) => {
+        obj.set({ left: avgX }).setCoords();
+      });
       break;
     }
     case "right": {
       const maxRight = Math.max(...bounds.map((b) => b.right));
-      bounds.forEach(({ obj, w }) =>
-        obj.set({ left: maxRight - w / 2 }).setCoords(),
-      );
+      bounds.forEach(({ obj, w }) => {
+        obj.set({ left: maxRight - w / 2 }).setCoords();
+      });
       break;
     }
     case "top": {
       const minTop = Math.min(...bounds.map((b) => b.top));
-      bounds.forEach(({ obj, h }) =>
-        obj.set({ top: minTop + h / 2 }).setCoords(),
-      );
+      bounds.forEach(({ obj, h }) => {
+        obj.set({ top: minTop + h / 2 }).setCoords();
+      });
       break;
     }
     case "middle": {
       const avgY =
         bounds.reduce((sum, b) => sum + b.centerY, 0) / bounds.length;
-      bounds.forEach(({ obj }) => obj.set({ top: avgY }).setCoords());
+      bounds.forEach(({ obj }) => {
+        obj.set({ top: avgY }).setCoords();
+      });
       break;
     }
     case "bottom": {
       const maxBottom = Math.max(...bounds.map((b) => b.bottom));
-      bounds.forEach(({ obj, h }) =>
-        obj.set({ top: maxBottom - h / 2 }).setCoords(),
-      );
+      bounds.forEach(({ obj, h }) => {
+        obj.set({ top: maxBottom - h / 2 }).setCoords();
+      });
       break;
     }
   }
@@ -359,7 +363,9 @@ export const groupObjects = () => {
   });
 
   // Remove individual objects from canvas and add the group
-  activeObjects.forEach((obj) => canvas.remove(obj));
+  activeObjects.forEach((obj) => {
+    canvas.remove(obj);
+  });
   canvas.add(group);
   canvas.setActiveObject(group);
   canvas.requestRenderAll();

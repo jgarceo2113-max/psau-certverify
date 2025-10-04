@@ -4,6 +4,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { getKeyIndex } from "@/lib/utils";
 import { CircleQuestionMarkIcon } from "lucide-react";
 import { SectionContainer } from "../components";
 import { FAQItems } from "../constants/faq-data";
@@ -23,14 +24,18 @@ const FAQ = () => {
         collapsible
         className="mx-auto max-w-3xl"
       >
-        {FAQItems.map(({ question, answer }, index) => (
-          <AccordionItem value={`question-${index}`} key={`question-${index}`}>
-            <AccordionTrigger className="text-base">
-              {question}
-            </AccordionTrigger>
-            <AccordionContent>{answer}</AccordionContent>
-          </AccordionItem>
-        ))}
+        {FAQItems.map(({ question, answer }) => {
+          const id = getKeyIndex();
+
+          return (
+            <AccordionItem value={`question-${id}`} key={`question-${id}`}>
+              <AccordionTrigger className="text-base">
+                {question}
+              </AccordionTrigger>
+              <AccordionContent>{answer}</AccordionContent>
+            </AccordionItem>
+          );
+        })}
       </Accordion>
     </SectionContainer>
   );

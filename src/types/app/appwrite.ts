@@ -1,5 +1,5 @@
-import { Models as ClientModels } from "appwrite";
-import { Models as ServerModels } from "node-appwrite";
+import type { Models as ClientModels } from "appwrite";
+import type { Models as ServerModels } from "node-appwrite";
 
 export type User = ClientModels.User<ClientModels.Preferences> | null;
 

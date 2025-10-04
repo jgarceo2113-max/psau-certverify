@@ -272,33 +272,33 @@ export const useScanner = (
    * @param {number} [timeoutMs=5000] - Maximum wait time in milliseconds
    * @returns {Promise<HTMLElement>} Promise resolving to the found element
    */
-  const waitForElement = (
-    elementId: string,
-    timeoutMs: number = 5000,
-  ): Promise<HTMLElement> => {
-    return new Promise((resolve, reject) => {
-      // Polling function to check element existence
-      const checkElement = () => {
-        const element = document.getElementById(elementId);
-        if (element) {
-          resolve(element);
-          return;
-        }
-        setTimeout(checkElement, 50); // Poll every 50ms
-      };
-      checkElement();
-      // Reject after timeout
-      setTimeout(
-        () =>
-          reject(
-            new Error(
-              `Element with id=${elementId} not found within ${timeoutMs}ms`,
+  const waitForElement = useCallback(
+    (elementId: string, timeoutMs: number = 5000): Promise<HTMLElement> => {
+      return new Promise((resolve, reject) => {
+        // Polling function to check element existence
+        const checkElement = () => {
+          const element = document.getElementById(elementId);
+          if (element) {
+            resolve(element);
+            return;
+          }
+          setTimeout(checkElement, 50); // Poll every 50ms
+        };
+        checkElement();
+        // Reject after timeout
+        setTimeout(
+          () =>
+            reject(
+              new Error(
+                `Element with id=${elementId} not found within ${timeoutMs}ms`,
+              ),
             ),
-          ),
-        timeoutMs,
-      );
-    });
-  };
+          timeoutMs,
+        );
+      });
+    },
+    [],
+  );
 
   /**
    * Initializes camera for QR scanning with specified device ID
@@ -359,7 +359,15 @@ export const useScanner = (
         setIsInitializing(false);
       }
     },
-    [elementID, config, onScanSuccess, stopScanner, handleError, clearError],
+    [
+      elementID,
+      config,
+      onScanSuccess,
+      stopScanner,
+      handleError,
+      clearError,
+      waitForElement,
+    ],
   );
 
   /**

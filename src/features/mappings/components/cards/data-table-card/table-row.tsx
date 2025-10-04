@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { TableCell, TableRow } from "@/components/ui/table";
-import { DataRow } from "@/features/mappings/lib/types";
-import { flexRender, Row } from "@tanstack/react-table";
+import type { DataRow } from "@/features/mappings/lib/types";
+import { flexRender, type Row } from "@tanstack/react-table";
 import { Trash2Icon } from "lucide-react";
 import { memo, useCallback } from "react";
 

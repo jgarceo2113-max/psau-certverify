@@ -5,7 +5,7 @@ import {
   MAX_RETRIES,
   STORAGE_BUCKET_ID,
 } from "../constants";
-import { GenerationResult, StorageResult } from "../types";
+import type { GenerationResult, StorageResult } from "../types";
 
 export const uploadCertificateToStorage = async (
   generationResult: GenerationResult,

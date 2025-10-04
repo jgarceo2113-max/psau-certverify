@@ -1,4 +1,4 @@
-import { DataRow, InputMode, PlaceholderMapping } from "../types";
+import type { DataRow, InputMode, PlaceholderMapping } from "../types";
 
 export const getPreviewValue = (
   inputMode: InputMode,

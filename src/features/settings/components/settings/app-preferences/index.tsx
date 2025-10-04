@@ -7,13 +7,16 @@ import { Switch } from "@/components/ui/switch";
 import { useUser } from "@/contexts";
 import { useUpdateSettings } from "@/features/settings/hooks/use-update-settings";
 import { useSettingsStore } from "@/features/settings/lib/stores/use-settings-store";
-import { Settings } from "@/features/settings/lib/types";
+import type { Settings } from "@/features/settings/lib/types";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type FieldPath, useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
 import { SaveButton } from "../../ui/save-button";
 import { SettingsCard } from "../../ui/settings-card-wrapper";
-import { AppPreferences, appPreferencesSchema } from "./preferences.schema";
+import {
+  type AppPreferences,
+  appPreferencesSchema,
+} from "./preferences.schema";
 
 const ToggleFields: Record<
   keyof Omit<Settings["preferences"], "theme" | "fontFamily">,

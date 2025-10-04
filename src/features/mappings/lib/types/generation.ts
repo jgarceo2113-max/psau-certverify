@@ -1,4 +1,4 @@
-import { MetaMappings } from "./context";
+import type { MetaMappings } from "./context";
 
 export interface GenerationResult {
   id: string;

@@ -15,7 +15,10 @@ import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
 import { SaveButton } from "../../ui/save-button";
 import { SettingsCard } from "../../ui/settings-card-wrapper";
-import { DisplayPreferences, displayPreferencesSchema } from "./display.schema";
+import {
+  type DisplayPreferences,
+  displayPreferencesSchema,
+} from "./display.schema";
 import { FontOptions } from "./font-options";
 
 const DisplaySettings = () => {

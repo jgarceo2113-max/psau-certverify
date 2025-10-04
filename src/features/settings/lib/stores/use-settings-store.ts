@@ -98,7 +98,7 @@ export const useSettingsStore = create<SettingsState>((set) => ({
     }
   },
 
-  updateAccount: async (data, user, type) => {
+  updateAccount: async (data, type) => {
     set({ isLoading: true });
     const { start, stopError, stopSuccess } = useToastStore.getState();
 

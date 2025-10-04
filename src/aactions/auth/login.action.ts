@@ -1,9 +1,9 @@
 "use server";
 
-import { LoginFormData } from "@/features/auth/schema/login-schema";
+import type { LoginFormData } from "@/features/auth/schema/login-schema";
 import { createAdminClient } from "@/lib/server/appwrite";
 import { cookies } from "next/headers";
-import { LoginResponse } from "../shared/types";
+import type { LoginResponse } from "../shared/types";
 import { getEnv } from "../shared/utils/validation";
 
 export async function loginWithEmail(

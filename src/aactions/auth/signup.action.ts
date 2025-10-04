@@ -1,9 +1,9 @@
 "use server";
 
-import { SignupFormData } from "@/features/auth/schema/signup-schema";
+import type { SignupFormData } from "@/features/auth/schema/signup-schema";
 import { createAdminClient } from "@/lib/server/appwrite";
 import { ID } from "node-appwrite";
-import { SignupResponse } from "../shared/types";
+import type { SignupResponse } from "../shared/types";
 
 export async function signupWithEmail(
   data: SignupFormData,

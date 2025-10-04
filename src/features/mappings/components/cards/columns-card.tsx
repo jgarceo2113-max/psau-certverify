@@ -1,5 +1,6 @@
 "use client";
 
+import { getKeyIndex } from "@/lib/utils";
 import { useMemo } from "react";
 import { useData } from "../../lib/contexts/data-provider";
 import { DraggableColumn, EmptyColumn, MappingCardWrapper } from "../layout";
@@ -19,8 +20,11 @@ const Columns = () => {
     <MappingCardWrapper group="column">
       <div className=" gap-2 flex flex-wrap">
         {availableColumns.length ? (
-          availableColumns.map((column, index) => (
-            <DraggableColumn key={`${column}-${index}`} column={column} />
+          availableColumns.map((column) => (
+            <DraggableColumn
+              key={`${column}-${getKeyIndex()}`}
+              column={column}
+            />
           ))
         ) : (
           <EmptyColumn />

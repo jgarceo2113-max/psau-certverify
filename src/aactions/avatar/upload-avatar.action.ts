@@ -6,7 +6,7 @@ import { ID, Permission, Role } from "node-appwrite";
 import { InputFile } from "node-appwrite/file";
 import sharp from "sharp";
 import { getLoggedInUser } from "../auth";
-import { VoidActionResponse } from "../shared/types";
+import type { VoidActionResponse } from "../shared/types";
 import { getEnv } from "../shared/utils";
 import { getSafeFilename } from "../shared/utils/file";
 import { updatePrefs } from "../shared/utils/preferences";

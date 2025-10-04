@@ -20,7 +20,7 @@ import { MailIcon } from "lucide-react";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useShallow } from "zustand/react/shallow";
-import { emailSchema, EmailSettings } from "../schema";
+import { emailSchema, type EmailSettings } from "../schema";
 
 const EmailChangeForm = () => {
   const [showEmail, setShowEmail] = useState(false);
@@ -51,7 +51,7 @@ const EmailChangeForm = () => {
       try {
         if (!user) return;
 
-        await updateAccount({ email: { ...data } }, user, "email");
+        await updateAccount({ email: { ...data } }, "email");
         refreshUser();
 
         handleDialogClose(false);

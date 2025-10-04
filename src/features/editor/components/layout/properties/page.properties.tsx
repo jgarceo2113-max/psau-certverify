@@ -126,6 +126,7 @@ const ArtboardPreview = memo(() => {
         src={artboardPreview ?? undefined}
         style={{ imageRendering: "-webkit-optimize-contrast" }}
         draggable={false}
+        alt="Artboard preview"
       />
     </div>
   );
