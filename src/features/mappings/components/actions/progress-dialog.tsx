@@ -42,34 +42,30 @@ const ProgressDialog = forwardRef<ProgressDialogRef>((_, ref) => {
               ? "Generating Certificates"
               : "Generation Complete"}
           </AlertDialogTitle>
-          <AlertDialogDescription>
-            {batchState.isGenerating ? (
-              `Processing ${batchState.completed} of ${batchState.total} certificates (${batchState.progress}%)`
-            ) : (
-              <>
-                <p className="mb-2">
-                  Generated {batchState.completedCertificates.length} of{" "}
-                  {batchState.total} certificates.
-                </p>
-                {batchState.failedRows.length > 0 ? (
-                  <>
-                    <p className="text-destructive">
-                      Failed: {batchState.failedRows.length} certificates
-                    </p>
-                    {lastFailedCertificate && (
-                      <p className="text-destructive text-sm mt-1">
-                        Last error:{" "}
-                        {lastFailedCertificate.error || "Unknown error"}
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <p>
-                    Successfully generated all {batchState.total} certificates.
-                  </p>
-                )}
-              </>
-            )}
+          <AlertDialogDescription asChild>
+            <div className="space-y-2">
+              <div>
+                Generated {batchState.completedCertificates.length} of{" "}
+                {batchState.total} certificates.
+              </div>
+              {batchState.failedRows.length > 0 ? (
+                <div>
+                  <div className="text-destructive">
+                    Failed: {batchState.failedRows.length} certificates
+                  </div>
+                  {lastFailedCertificate && (
+                    <div className="text-destructive text-sm mt-1">
+                      Last error:{" "}
+                      {lastFailedCertificate.error || "Unknown error"}
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div>
+                  Successfully generated all {batchState.total} certificates.
+                </div>
+              )}
+            </div>
           </AlertDialogDescription>
         </AlertDialogHeader>
 
