@@ -1,4 +1,8 @@
-import { DocumentResponse, HealthResponse } from "@/aactions/shared/types";
+import {
+  DocumentResponse,
+  HealthResponse,
+  UsersResponse,
+} from "@/aactions/shared/types";
 import { WidgetLoading } from "../components/widget-card";
 
 export const renderHealthCard = (
@@ -24,7 +28,7 @@ export const renderHealthCard = (
 };
 
 export const renderDataCard = (
-  data: (DocumentResponse & { description: string }) | null,
+  data: ((DocumentResponse | UsersResponse) & { description: string }) | null,
   loading: boolean,
 ) => {
   if (loading || !data) return <WidgetLoading />;
