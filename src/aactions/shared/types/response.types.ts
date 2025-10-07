@@ -1,5 +1,10 @@
 import { Settings } from "@/features/settings/lib/types";
-import { Certificate, DefaultDocument, Template } from "./common.type";
+import {
+  Certificate,
+  DefaultDocument,
+  Template,
+  UsersList,
+} from "./common.type";
 
 /** Base Type */
 export interface ActionResponse<T = unknown> {
@@ -50,7 +55,7 @@ export interface TemplatesResponse {
 }
 export type TemplateResponse = SuccessResponse<ArrayBuffer> | ErrorResponse;
 
-/** Backend check */
+/** Admin stuff */
 
 export interface HealthData {
   health: "online" | "offline";
@@ -58,6 +63,8 @@ export interface HealthData {
   ping: number;
 }
 export type HealthResponse = SuccessResponse<HealthData> | ErrorResponse;
+
+export type UsersResponse = SuccessResponse<UsersList> | ErrorResponse;
 
 /** Certificates */
 export interface CertificateData {

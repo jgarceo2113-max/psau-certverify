@@ -1,6 +1,6 @@
 "use server";
 
-import { createSessionClient } from "@/lib/server/appwrite";
+import { createAdminClient, createSessionClient } from "@/lib/server/appwrite";
 import { Databases, Query } from "node-appwrite";
 import { getLoggedInUser } from "../auth";
 import { DefaultDocument, DocumentResponse } from "../shared/types";
@@ -62,7 +62,7 @@ export async function getIssuedCertificatesCount(
       refresh,
     );
     if (!res) {
-      throw new Error("Failed to fetch template count");
+      throw new Error("Failed to fetch issued certificates");
     }
 
     return { ok: true, data: res };
@@ -125,7 +125,7 @@ export async function getPendingCertificatesCount(
       refresh,
     );
     if (!res) {
-      throw new Error("Failed to fetch template count");
+      throw new Error("Failed to fetch pending certificates");
     }
 
     return { ok: true, data: res };
@@ -133,7 +133,65 @@ export async function getPendingCertificatesCount(
     const message =
       err instanceof Error
         ? err.message
-        : "Failed to fetch issued certificate this month";
+        : "Failed to fetch pending certificates";
+
+    return { ok: false, error: message };
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+
+async function _fetchAllIssuedCertificates(
+  databases: Databases,
+  databaseId: string,
+  collectionId: string,
+  _userId: string,
+): Promise<DefaultDocument> {
+  return await withRetry({
+    fn: async () => {
+      const result = await databases.listDocuments({
+        databaseId,
+        collectionId,
+        queries: [Query.equal("status", "1")],
+      });
+
+      return result;
+    },
+  });
+}
+
+const fetchAllIssuedCertificates = withCache({
+  fn: _fetchAllIssuedCertificates,
+  staticTag: "global-issued-certificates-count",
+  revalidate: 300,
+});
+
+export async function getAllIssuedCertificateCount(
+  refresh?: boolean,
+): Promise<DocumentResponse> {
+  try {
+    const { databaseId, certificates } = getEnv();
+    const { databases } = await createAdminClient();
+    const user = await getLoggedInUser();
+    if (!user) {
+      throw new Error("No session");
+    }
+
+    const res = await fetchAllIssuedCertificates(
+      databases,
+      databaseId,
+      certificates,
+      user.$id,
+      refresh,
+    );
+    if (!res) {
+      throw new Error("Failed to fetch issued certificates");
+    }
+
+    return { ok: true, data: res };
+  } catch (err: unknown) {
+    const message =
+      err instanceof Error ? err.message : "Failed to fetch issued certificate";
 
     return { ok: false, error: message };
   }

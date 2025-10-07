@@ -3,6 +3,7 @@ import { Models } from "node-appwrite";
 export type User = Models.User<Models.Preferences> | null;
 export type Document = Models.Document;
 export type DefaultDocument = Models.DocumentList<Models.DefaultDocument>;
+export type UsersList = Models.UserList<Models.Preferences>;
 
 export interface EnvVars {
   baseUrl: string;
