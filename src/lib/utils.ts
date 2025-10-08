@@ -1,3 +1,4 @@
+import { Shortcut } from "@/types";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { v4 as uuidv4 } from "uuid";
@@ -204,4 +205,50 @@ export const base64ToBlob = (base64: string, mime: string) => {
 
 export const getKeyIndex = () => {
   return uuidv4();
+};
+
+export const createKeyboardShortcutListener = (
+  shortcuts: Shortcut[],
+): (() => void) => {
+  const handleKeyDown = (event: KeyboardEvent) => {
+    if (event.repeat) {
+      return;
+    }
+
+    const target = event.target as HTMLElement;
+    if (
+      target.isContentEditable ||
+      target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA" ||
+      target.tagName === "SELECT"
+    ) {
+      return;
+    }
+
+    // Iterate over all registered shortcuts
+    for (const shortcut of shortcuts) {
+      // Check if the primary key matches (case-insensitive for letters)
+      const keyMatch = event.key.toLowerCase() === shortcut.key.toLowerCase();
+
+      // Check for modifier keys
+      const ctrlMatch = !!shortcut.hasCtrl === event.ctrlKey;
+      const altMatch = !!shortcut.hasAlt === event.altKey;
+      const shiftMatch = !!shortcut.hasShift === event.shiftKey;
+
+      // If all conditions are met, execute the function
+      if (keyMatch && ctrlMatch && altMatch && shiftMatch) {
+        event.preventDefault(); // Prevent default browser action for the shortcut
+        shortcut.fn(event); // Execute the bound function
+        return; // Execute only the first matching shortcut
+      }
+    }
+  };
+
+  // Register the single listener on the window
+  window.addEventListener("keydown", handleKeyDown);
+
+  // Return the cleanup function
+  return () => {
+    window.removeEventListener("keydown", handleKeyDown);
+  };
 };

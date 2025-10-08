@@ -1,9 +1,23 @@
-import { throttle } from "@/lib/utils";
-import { BaseFabricObject, type Canvas, InteractiveFabricObject } from "fabric";
+import { createKeyboardShortcutListener, throttle } from "@/lib/utils";
+import { Shortcut } from "@/types";
+import {
+  BaseFabricObject,
+  type Canvas,
+  InteractiveFabricObject,
+  TPointerEventInfo,
+} from "fabric";
 import { useCanvasStore } from "../stores/canvas-store";
 import type { FabricTransformEvent, SnapContext } from "../types";
 import { makeSnapshotHandler } from "./artboard";
-import { makeResizeHandler } from "./canvas";
+import {
+  groupObjects,
+  makeResizeHandler,
+  onDeleteObject,
+  onDuplicateObject,
+  onLayerChange,
+  onObjectMove,
+  ungroupObjects,
+} from "./canvas";
 import "./extensions";
 import { clearSnapLines, handleObjectMoving, snapToPosition } from "./snapping";
 
@@ -60,6 +74,62 @@ const blockContextMenu = (container: HTMLDivElement) => {
   return () => container.removeEventListener("contextmenu", handler);
 };
 
+const doubleClickListener = (e: TPointerEventInfo) => {
+  const target = e.target;
+  if (!target) return;
+  if (!target.selectable) return;
+
+  onLayerChange("bringObjectToFront");
+};
+
+const attachWindowListeners = (
+  container: HTMLDivElement,
+  snapCtx: SnapContext,
+) => {
+  // Canvas resize on browser resize
+  const handleResize = makeResizeHandler(snapCtx, container);
+  handleResize();
+
+  // Block context menu on canvas
+  const cleanupContextMenu = blockContextMenu(container);
+
+  // --- Register listeners ---
+  window.addEventListener("resize", handleResize);
+
+  const shortcutDefinitions: Shortcut[] = [
+    // --- Correctly Defined Shortcuts (No Change Needed) ---
+    { key: "Delete", fn: onDeleteObject },
+    // Use an arrow function for Ctrl+D because you need to *call* onDuplicateObject()
+    { key: "d", hasCtrl: true, fn: () => onDuplicateObject() },
+    { key: "g", hasCtrl: true, fn: groupObjects },
+    { key: "g", hasShift: true, hasCtrl: true, fn: ungroupObjects },
+
+    // --- Corrected Movement Shortcuts (Direct Function Reference) ---
+    // 🟢 CORRECT: The function that runs on keydown IS the throttled function
+    { key: "ArrowLeft", fn: () => onObjectMove("left") },
+    { key: "ArrowUp", fn: () => onObjectMove("top") },
+    { key: "ArrowRight", fn: () => onObjectMove("right") },
+    { key: "ArrowDown", fn: () => onObjectMove("down") },
+
+    { key: "ArrowLeft", hasShift: true, fn: () => onObjectMove("left", true) },
+    { key: "ArrowUp", hasShift: true, fn: () => onObjectMove("top", true) },
+    {
+      key: "ArrowRight",
+      hasShift: true,
+      fn: () => onObjectMove("right", true),
+    },
+    { key: "ArrowDown", hasShift: true, fn: () => onObjectMove("down", true) },
+  ];
+
+  const cleanupShortcuts = createKeyboardShortcutListener(shortcutDefinitions);
+
+  return () => {
+    cleanupContextMenu();
+    cleanupShortcuts();
+    window.removeEventListener("resize", handleResize);
+  };
+};
+
 export const attachCanvasEvents = (
   canvas: Canvas,
   container: HTMLDivElement,
@@ -72,6 +142,8 @@ export const attachCanvasEvents = (
     setObjects(canvas.getActiveObject() ?? null);
     setSaveStatus("unsaved");
   }, 100);
+
+  const cleanupWindowEvent = attachWindowListeners(container, snapCtx);
 
   // Handle artboard snapshot
   const getArtboardSnapshot = makeSnapshotHandler(
@@ -127,16 +199,6 @@ export const attachCanvasEvents = (
   // Mouse up => clear lines soon after
   const onMouseUp = () => setTimeout(() => clearSnapLines(canvas, snapCtx), 50);
 
-  // Canvas resize on browser resize
-  const handleResize = makeResizeHandler(snapCtx, container);
-  handleResize();
-
-  // Block context menu on canvas
-  const cleanupContextMenu = blockContextMenu(container);
-
-  // --- Register listeners ---
-  window.addEventListener("resize", handleResize);
-
   canvas.on("object:moving", onObjectMoving);
   canvas.on("object:modified", onObjectModifiedSnap);
 
@@ -149,10 +211,11 @@ export const attachCanvasEvents = (
 
   canvas.on("mouse:up", onMouseUp);
 
+  canvas.on("mouse:dblclick", doubleClickListener);
+
   // --- Return cleanup ---
   return () => {
-    cleanupContextMenu();
-    window.removeEventListener("resize", handleResize);
+    cleanupWindowEvent();
 
     canvas.off("object:moving", onObjectMoving);
     canvas.off("object:modified", onObjectModifiedSnap);
@@ -169,6 +232,8 @@ export const attachCanvasEvents = (
     canvas.off("selection:cleared", handleSelectionCleared);
 
     canvas.off("mouse:up", onMouseUp);
+
+    canvas.off("mouse:dblclick", doubleClickListener);
 
     clearSnapLines(canvas, snapCtx);
     setObjects(null);
