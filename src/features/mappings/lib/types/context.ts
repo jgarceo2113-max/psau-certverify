@@ -10,6 +10,7 @@ export interface Placeholder {
   label: string;
   mappable: boolean;
   isMeta: boolean;
+  isCustom: boolean;
 }
 
 export interface PlaceholderMapping {

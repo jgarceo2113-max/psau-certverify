@@ -6,12 +6,14 @@ export const META_PLACEHOLDERS: readonly Placeholder[] = Object.freeze([
     label: "Recipient Name",
     mappable: true,
     isMeta: true,
+    isCustom: false,
   },
   {
     key: "recipientEmail",
     label: "Recipient Email",
     mappable: true,
     isMeta: true,
+    isCustom: false,
   },
 ] as const);
 

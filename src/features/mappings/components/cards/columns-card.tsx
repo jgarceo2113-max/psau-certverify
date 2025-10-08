@@ -16,6 +16,8 @@ const Columns = () => {
     [state.data],
   );
 
+  if (state.mode === "manual") return null;
+
   return (
     <MappingCardWrapper group="column">
       <div className=" gap-2 flex flex-wrap">
