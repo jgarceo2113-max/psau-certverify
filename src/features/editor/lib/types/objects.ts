@@ -48,7 +48,7 @@ export const isQR = (obj: FabricObject | null): obj is QRCode =>
   !!obj && isPlaceholder(obj) && obj.type?.toLowerCase() === "qrcode";
 
 export const isImage = (obj: FabricObject | null): obj is FabricImage =>
-  !!obj && (isPlaceholder(obj) || obj.type?.toLowerCase() === "image");
+  !!obj && obj.type?.toLowerCase() === "image";
 
 export const isCustomPlaceholder = (
   obj: FabricObject | null,
