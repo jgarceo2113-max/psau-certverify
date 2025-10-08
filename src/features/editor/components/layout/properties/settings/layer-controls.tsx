@@ -11,7 +11,7 @@ import {
 const LayerControls = () => {
   return (
     <div className="grid grid-cols-1 gap-4 rounded-lg border p-3">
-      <Label>Distribution</Label>
+      <Label>Layer</Label>
       <div className="grid grid-cols-2 gap-2">
         <Button
           variant="outline"

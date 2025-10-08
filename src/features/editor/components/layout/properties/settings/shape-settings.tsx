@@ -63,12 +63,12 @@ const StrokeWidthControl = memo(() => (
     <PropertySlider
       id="strokeWidthInput"
       property="strokeWidth"
-      selector={(s) => Math.round(s.objects.strokeWidth ?? 0)}
+      selector={(s) => Math.round(s.objects?.strokeWidth ?? 0)}
       min={0}
       max={40}
       step={1}
-      formatter={(value) => `${value}px`}
-      transformer={(value) => Math.round(value)}
+      formatter={(value) => `${Math.round(value * 100)}%`}
+      transformer={(value) => Math.round(value * 100) / 100}
     />
   </div>
 ));

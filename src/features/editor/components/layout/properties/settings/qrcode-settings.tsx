@@ -1,7 +1,7 @@
 import { Label } from "@/components/ui/label";
 import { useCanvasStore } from "@/features/editor/lib/stores";
 import { isQR } from "@/features/editor/lib/types";
-import { useUpdateProperty } from "@/features/editor/lib/utils";
+import { QRCode, useUpdateProperty } from "@/features/editor/lib/utils";
 import { debounce } from "@/lib/utils";
 import { memo, useCallback } from "react";
 import { ColorInput } from "../../../controls/color-input";
@@ -53,7 +53,7 @@ const PaddingControl = memo(() => {
       <PropertySlider
         id="marginInput"
         property="margin"
-        selector={(s) => s.objects?.margin ?? 1}
+        selector={(s) => (s.objects as QRCode)?.margin ?? 1}
         min={0}
         max={5}
         step={1}

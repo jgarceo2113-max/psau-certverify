@@ -1,5 +1,6 @@
 import { Slider } from "@/components/ui/slider";
 import { useCanvasStore } from "@/features/editor/lib/stores/canvas-store";
+import { CanvasState } from "@/features/editor/lib/types";
 import { useUpdateProperty } from "@/features/editor/lib/utils";
 import { memo, useCallback } from "react";
 
@@ -7,7 +8,7 @@ interface PropertySliderProps {
   id: string;
   property?: string;
   customHandler?: (value: number, currentState: any) => Record<string, any>;
-  selector: (state: any) => number;
+  selector: (state: CanvasState) => number;
   min: number;
   max: number;
   step: number;
