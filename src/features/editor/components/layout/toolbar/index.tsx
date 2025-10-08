@@ -1,5 +1,5 @@
 import { Separator } from "@/components/ui/separator";
-import { TypeIcon } from "lucide-react";
+import { ImageIcon, TypeIcon } from "lucide-react";
 import { useTools } from "../../../lib/hooks/use-tools";
 import { ToolButton } from "../../controls/tool-button";
 import { SaveStatusBadge } from "../../indicators/save-badge";
@@ -10,7 +10,13 @@ import { ObjectActions } from "./object-actions";
 import { ShapeButtons } from "./shape-buttons";
 
 const Toolbar = () => {
-  const { handleAddText, handleAddShape, handleAddPlaceholder } = useTools();
+  const {
+    handleAddText,
+    handleAddShape,
+    handleAddPlaceholder,
+    handleAddImage,
+    imageFileRef,
+  } = useTools();
 
   return (
     <Panel className="top-2 left-1/2 min-w-0 -translate-x-1/2">
@@ -26,6 +32,17 @@ const Toolbar = () => {
         <TypeIcon className="size-4" />
       </ToolButton>
       <Separator orientation="vertical" className="!h-8" />
+      <ToolButton
+        title="Add Image"
+        variant="ghost"
+        size="icon"
+        className="size-8"
+        onClick={handleAddImage}
+      >
+        <ImageIcon className="size-4" />
+      </ToolButton>
+      <Separator orientation="vertical" className="!h-8" />
+
       <ShapeButtons onAddShape={handleAddShape} />
       <Separator orientation="vertical" className="!h-8" />
       <PlaceholderDropdown onClick={handleAddPlaceholder} />
@@ -33,6 +50,14 @@ const Toolbar = () => {
       <ObjectActions />
       <Separator orientation="vertical" className="!h-8" />
       <SaveStatusBadge />
+
+      {/* Hidden Input */}
+      <input
+        ref={imageFileRef}
+        type="file"
+        accept="image/png,image/jpeg,image/jpg"
+        className="sr-only"
+      />
     </Panel>
   );
 };

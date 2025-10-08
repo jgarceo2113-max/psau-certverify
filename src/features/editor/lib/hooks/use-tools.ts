@@ -1,5 +1,5 @@
-import { Textbox } from "fabric";
-import { useCallback } from "react";
+import { FabricImage, Textbox } from "fabric";
+import { RefObject, useCallback, useRef } from "react";
 import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 import {
@@ -24,6 +24,9 @@ interface UseTools {
   handleAddShape: (shape: ShapeType) => void;
   /** Function to add placeholders by variant */
   handleAddPlaceholder: (variant: PlaceholderVariant) => void;
+  /** Function add image to canvas */
+  handleAddImage: () => void;
+  imageFileRef: RefObject<HTMLInputElement | null>;
 }
 
 /**
@@ -58,6 +61,9 @@ export const useTools = (): UseTools => {
   const { canvas, artboard } = useCanvasStore(
     useShallow((s) => ({ canvas: s.canvas, artboard: s.artboard })),
   );
+
+  /** Reference for the hidden image file input */
+  const imageFileRef = useRef<HTMLInputElement>(null);
 
   /**
    * Validates canvas and artboard references are available.
@@ -169,9 +175,82 @@ export const useTools = (): UseTools => {
     [ensureRefs],
   );
 
+  /**
+   * Triggers the file input for image uploads and handles image addition.
+   * Validates image size (max 5MB) and adds valid images to the canvas center.
+   */
+  const handleAddImage = useCallback(() => {
+    const { ok, canvas, artboard } = ensureRefs();
+    if (!ok || !imageFileRef.current) {
+      toast.error("Canvas or file input unavailable.");
+      return;
+    }
+
+    const fileInput = imageFileRef.current;
+
+    // Trigger file input click
+    fileInput.click();
+
+    // Handle file selection
+    fileInput.onchange = () => {
+      const file = fileInput?.files?.[0];
+      if (!file) return;
+
+      // Validate file type
+      const validTypes = ["image/png", "image/jpeg", "image/jpg"];
+      if (!validTypes.includes(file.type)) {
+        toast.error(
+          "Invalid file type. Please upload a PNG, JPEG, or JPG image.",
+        );
+        fileInput.value = "";
+        return;
+      }
+
+      // Validate file size (5MB = 5 * 1024 * 1024 bytes)
+      const maxSize = 5 * 1024 * 1024;
+      if (file.size > maxSize) {
+        toast.error("Image size exceeds 5MB limit.");
+        fileInput.value = "";
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const imageSrc = e.target?.result as string;
+        FabricImage.fromURL(imageSrc, { crossOrigin: "anonymous" })
+          .then((img) => {
+            if (!img) {
+              throw new Error("Failed to load image. Please try again");
+            }
+
+            const visibleWidth = (artboard.width ?? 100) * 0.8;
+            img.scaleToWidth(visibleWidth);
+
+            /** Calculate center position of artboard */
+            const { x, y } = getArtboardCenterPoint(artboard);
+
+            addToArtboard(img, artboard, canvas, x, y);
+
+            fileInput.value = "";
+          })
+          .catch((err: unknown) => {
+            const message =
+              err instanceof Error
+                ? err.message
+                : "Failed to load image. Please try again";
+            toast.error(message);
+          });
+      };
+
+      reader.readAsDataURL(file);
+    };
+  }, [ensureRefs, imageFileRef]);
+
   return {
     handleAddText,
     handleAddShape,
     handleAddPlaceholder,
+    handleAddImage,
+    imageFileRef,
   };
 };
