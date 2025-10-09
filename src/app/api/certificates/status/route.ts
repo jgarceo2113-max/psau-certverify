@@ -56,6 +56,7 @@ export async function PATCH(req: NextRequest) {
     revalidateTag(`certificates-${user}`);
     revalidateTag(`issued-certificates-${user}`);
     revalidateTag(`pending-certificates-${user}`);
+    revalidateTag(`revoked-certificates-${user}`);
     return NextResponse.json({ ok: true, updated, errorList });
   } catch (error) {
     console.error("[v0] Error updating certificate status:", error);

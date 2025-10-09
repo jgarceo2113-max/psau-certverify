@@ -127,12 +127,12 @@ const WidgetCardInner = <T,>(props: WidgetCardProps<T>) => {
     <Card
       className={cn(
         "relative min-h-[132px] gap-1 overflow-hidden border-(--b) bg-(--bg)",
-        // Blue (4n+1)
-        "[&:nth-child(4n+1)]:[--b:theme(colors.blue.200)] [&:nth-child(4n+1)]:[--bg:theme(colors.blue.50)] [&:nth-child(4n+1)]:[--txt:theme(colors.blue.600)] dark:[&:nth-child(4n+1)]:[--b:theme(colors.blue.800)] dark:[&:nth-child(4n+1)]:[--bg:theme(colors.blue.950)]",
-        // Pink (4n+2)
-        "[&:nth-child(4n+2)]:[--b:theme(colors.pink.200)] [&:nth-child(4n+2)]:[--bg:theme(colors.pink.50)] [&:nth-child(4n+2)]:[--txt:theme(colors.pink.600)] dark:[&:nth-child(4n+2)]:[--b:theme(colors.pink.800)] dark:[&:nth-child(4n+2)]:[--bg:theme(colors.pink.950)]",
-        // Green (4n+3)
-        "[&:nth-child(4n+3)]:[--b:theme(colors.green.200)] [&:nth-child(4n+3)]:[--bg:theme(colors.green.50)] [&:nth-child(4n+3)]:[--txt:theme(colors.green.600)] dark:[&:nth-child(4n+3)]:[--b:theme(colors.green.800)] dark:[&:nth-child(4n+3)]:[--bg:theme(colors.green.950)]",
+        // Green (4n+1)
+        "[&:nth-child(4n+1)]:[--b:theme(colors.green.200)] [&:nth-child(4n+1)]:[--bg:theme(colors.green.50)] [&:nth-child(4n+1)]:[--txt:theme(colors.green.600)] dark:[&:nth-child(4n+1)]:[--b:theme(colors.green.800)] dark:[&:nth-child(4n+1)]:[--bg:theme(colors.green.950)]",
+        // Blue (4n+2)
+        "[&:nth-child(4n+2)]:[--b:theme(colors.blue.200)] [&:nth-child(4n+2)]:[--bg:theme(colors.blue.50)] [&:nth-child(4n+2)]:[--txt:theme(colors.blue.600)] dark:[&:nth-child(4n+2)]:[--b:theme(colors.blue.800)] dark:[&:nth-child(4n+2)]:[--bg:theme(colors.blue.950)]",
+        // Pink (4n+3)
+        "[&:nth-child(4n+3)]:[--b:theme(colors.pink.200)] [&:nth-child(4n+3)]:[--bg:theme(colors.pink.50)] [&:nth-child(4n+3)]:[--txt:theme(colors.pink.600)] dark:[&:nth-child(4n+3)]:[--b:theme(colors.pink.800)] dark:[&:nth-child(4n+3)]:[--bg:theme(colors.pink.950)]",
         // Amber (4n+4)
         "[&:nth-child(4n+4)]:[--b:theme(colors.amber.200)] [&:nth-child(4n+4)]:[--bg:theme(colors.amber.50)] [&:nth-child(4n+4)]:[--txt:theme(colors.amber.600)] dark:[&:nth-child(4n+4)]:[--b:theme(colors.amber.800)] dark:[&:nth-child(4n+4)]:[--bg:theme(colors.amber.950)]",
         state === "error" &&

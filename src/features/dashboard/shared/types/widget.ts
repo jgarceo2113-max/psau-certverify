@@ -23,3 +23,10 @@ export interface StatusData {
   timestamp: Date;
   ping: number;
 }
+
+export type IssuerWidgets = {
+  issuedCertificates: DocumentResponse | null;
+  pendingCertificates: DocumentResponse | null;
+  revokedCertificates: DocumentResponse | null;
+  health: HealthResponse | null;
+};
