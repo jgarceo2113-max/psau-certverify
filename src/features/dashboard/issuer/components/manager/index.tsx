@@ -25,7 +25,7 @@ export const Header = ({
   return (
     <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       <div>
-        <h3 className="text-2xl font-bold">Your Templates</h3>
+        <h3 className="text-2xl font-bold">Active Templates</h3>
         <p className="text-muted-foreground mt-1">
           Create and manage your certificate templates
         </p>

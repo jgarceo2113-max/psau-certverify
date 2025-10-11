@@ -403,6 +403,7 @@ export const DataProvider = ({
                 label: placeholderName,
                 mappable: isMappable,
                 isMeta: false,
+                isCustom: ph.variant.toLowerCase() === "custom",
               });
             }
           });

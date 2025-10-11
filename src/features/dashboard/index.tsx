@@ -1,5 +1,6 @@
 "use client";
 import { useUser } from "@/contexts";
+import { AdminDashboard } from "./admin";
 import { IssuerDashboard } from "./issuer";
 
 const DashboardPage = () => {
@@ -7,11 +8,9 @@ const DashboardPage = () => {
 
   switch (role) {
     case "admin":
-      return null;
+      return <AdminDashboard />;
     case "issuer":
       return <IssuerDashboard />;
-    case "user":
-      return null;
     default:
       return null;
   }

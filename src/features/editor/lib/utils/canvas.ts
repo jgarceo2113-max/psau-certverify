@@ -1,12 +1,10 @@
-import { saveTemplate } from "@/aactions/template";
-import { base64ToBlob } from "@/lib/utils";
 import axios from "axios";
 import { ActiveSelection, type Canvas, Group } from "fabric";
-import { toast } from "sonner";
 import { useCanvasStore } from "../stores/canvas-store";
 import { useTemplateStore } from "../stores/template-store";
 import type { ObjectPosition, SnapContext } from "../types";
 import { getArtboardSnapshot } from "./artboard";
+import { updateProperty } from "./shapes";
 import { relativePanToKeepCenter } from "./viewport";
 
 export const loadCanvasFromTemplate = async (
@@ -271,10 +269,12 @@ export const onLayerChange = (
   const { canvas } = useCanvasStore.getState();
   if (!canvas) return;
 
-  const object = canvas.getActiveObject();
-  if (!object) return;
+  const objects = canvas.getActiveObjects();
+  if (!objects) return;
 
-  (canvas[method] as Function)(object);
+  for (const object of objects) {
+    (canvas[method] as Function)(object);
+  }
   canvas.renderAll();
 };
 
@@ -393,6 +393,45 @@ export const ungroupObjects = () => {
   canvas.requestRenderAll();
 };
 
+/* -------------------------------- Movement -------------------------------- */
+
+/**
+ * Move the active object in a given direction.
+ * Uses useUpdateProperty to trigger reactive UI updates.
+ */
+export const onObjectMove = (
+  direction: "left" | "right" | "top" | "down",
+  skip: boolean = false,
+  step: number = 2,
+) => {
+  const { canvas } = useCanvasStore.getState();
+  if (!canvas) return;
+
+  const activeObject = canvas.getActiveObject();
+  if (!activeObject) return;
+
+  const moveFactor = skip ? step * 2 : 1;
+  let property: "left" | "top";
+  let delta: number;
+
+  if (direction === "left" || direction === "right") {
+    property = "left";
+    delta = direction === "left" ? -step : step;
+  } else {
+    property = "top";
+    delta = direction === "top" ? -step : step;
+  }
+
+  const current = activeObject[property] ?? 0;
+  const newValue = current + delta * moveFactor;
+
+  activeObject.set({ [property]: newValue }).setCoords();
+  canvas.requestRenderAll();
+
+  // update store (trigger reactivity)
+  updateProperty(property, newValue);
+};
+
 const canvasToJSON = (canvas: Canvas) => {
   const clipPath = canvas.clipPath;
   canvas.clipPath = undefined;
@@ -414,40 +453,44 @@ export const saveCanvas = async () => {
     type: "application/json",
   });
 
-  const jsonFile = new File([jsonBlob], "template.json", {
-    type: "application/json",
-  });
+  const url = URL.createObjectURL(jsonBlob);
+  window.open(url, "_target");
+  URL.revokeObjectURL(url);
 
-  const imgBlob = base64ToBlob(screenshotB64, "image/jpeg");
-  const screenshotFile = new File([imgBlob], "screenshot.jpg", {
-    type: "image/jpeg",
-  });
+  // const jsonFile = new File([jsonBlob], "template.json", {
+  //   type: "application/json",
+  // });
 
-  const formData = new FormData();
-  formData.append("jsonFile", jsonFile);
-  formData.append("screenshot", screenshotFile);
-  formData.append("name", name);
-  formData.append("size", JSON.stringify(size));
-  formData.append("isPortrait", JSON.stringify(meta?.isPortrait ?? ""));
-  if (id) formData.append("templateId", id);
+  // const imgBlob = base64ToBlob(screenshotB64, "image/jpeg");
+  // const screenshotFile = new File([imgBlob], "screenshot.jpg", {
+  //   type: "image/jpeg",
+  // });
 
-  try {
-    setSaveStatus("saving");
-    const res = await saveTemplate(formData);
-    if (res.ok) {
-      setId(res.id);
-      setSaveStatus("saved");
-    } else {
-      toast.error("Error saving template");
-      setSaveStatus("unsaved");
-    }
-  } catch (error) {
-    toast.error(
-      (error as Error).message ||
-        "Unknown error occured. See console for more info",
-    );
+  // const formData = new FormData();
+  // formData.append("jsonFile", jsonFile);
+  // formData.append("screenshot", screenshotFile);
+  // formData.append("name", name);
+  // formData.append("size", JSON.stringify(size));
+  // formData.append("isPortrait", JSON.stringify(meta?.isPortrait ?? ""));
+  // if (id) formData.append("templateId", id);
 
-    console.error(error);
-    setSaveStatus("unsaved");
-  }
+  // try {
+  //   setSaveStatus("saving");
+  //   const res = await saveTemplate(formData);
+  //   if (res.ok) {
+  //     setId(res.id);
+  //     setSaveStatus("saved");
+  //   } else {
+  //     toast.error("Error saving template");
+  //     setSaveStatus("unsaved");
+  //   }
+  // } catch (error) {
+  //   toast.error(
+  //     (error as Error).message ||
+  //       "Unknown error occured. See console for more info",
+  //   );
+
+  //   console.error(error);
+  //   setSaveStatus("unsaved");
+  // }
 };

@@ -13,7 +13,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -130,6 +129,7 @@ const LoginForm = () => {
               )}
             />
 
+            {/* TODO Uncomment when email verification proceeds
             <a
               href="#"
               className={cn(
@@ -138,7 +138,7 @@ const LoginForm = () => {
               )}
             >
               Forgot your password
-            </a>
+            </a> */}
           </div>
 
           <LoadingButton

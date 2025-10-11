@@ -8,6 +8,7 @@ export interface WidgetCardProps<T> {
   initialData?: T | null;
   pollInterval?: number;
   title: string;
+  transparent?: boolean;
 
   fetchData: () => Promise<T>;
   renderData: (data: T, loading: boolean) => React.ReactNode;
@@ -23,3 +24,10 @@ export interface StatusData {
   timestamp: Date;
   ping: number;
 }
+
+export type IssuerWidgets = {
+  issuedCertificates: DocumentResponse | null;
+  pendingCertificates: DocumentResponse | null;
+  revokedCertificates: DocumentResponse | null;
+  health: HealthResponse | null;
+};

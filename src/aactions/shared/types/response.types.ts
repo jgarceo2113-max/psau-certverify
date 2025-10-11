@@ -1,5 +1,15 @@
 import { Settings } from "@/features/settings/lib/types";
-import { Certificate, DefaultDocument, Template } from "./common.type";
+import {
+  Certificate,
+  CpuState,
+  DefaultDocument,
+  MemoryState,
+  SystemInfoState,
+  SystemLogs,
+  SystemState,
+  Template,
+  UsersList,
+} from "./common.type";
 
 /** Base Type */
 export interface ActionResponse<T = unknown> {
@@ -50,7 +60,7 @@ export interface TemplatesResponse {
 }
 export type TemplateResponse = SuccessResponse<ArrayBuffer> | ErrorResponse;
 
-/** Backend check */
+/** Admin stuff */
 
 export interface HealthData {
   health: "online" | "offline";
@@ -58,6 +68,26 @@ export interface HealthData {
   ping: number;
 }
 export type HealthResponse = SuccessResponse<HealthData> | ErrorResponse;
+
+export type UsersResponse = SuccessResponse<UsersList> | ErrorResponse;
+
+export type SystemLogsResponse = SuccessResponse<SystemLogs> | ErrorResponse;
+
+export type CPUResponse = SuccessResponse<{ cpu: CpuState }> | ErrorResponse;
+export type MemoryResponse =
+  | SuccessResponse<{ memory: MemoryState }>
+  | ErrorResponse;
+export type SystemInfoResponse =
+  | SuccessResponse<{ system: SystemInfoState }>
+  | ErrorResponse;
+
+export type SystemStateResponse = SuccessResponse<SystemState> | ErrorResponse;
+
+export type SystemResponse =
+  | CPUResponse
+  | MemoryResponse
+  | SystemInfoResponse
+  | SystemStateResponse;
 
 /** Certificates */
 export interface CertificateData {

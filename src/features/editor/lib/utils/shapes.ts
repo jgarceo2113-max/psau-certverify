@@ -223,6 +223,20 @@ export const createPlaceholder = async (
     placeholderName: isQrCode ? "QR Code" : config.name,
   }) as Placeholder;
 };
+
+export const updateProperty = (prop: string, value: any) => {
+  const canvas = useCanvasStore.getState().canvas;
+  const obj = useCanvasStore.getState().objects;
+  if (!canvas || !obj) return;
+
+  obj.set({ [prop]: value }).setCoords?.();
+  canvas.renderAll?.();
+
+  useCanvasStore.setState({
+    lastUpdate: Date.now(),
+  } as Partial<CanvasState>);
+};
+
 export const useUpdateProperty = (prop?: string) =>
   useCallback(
     (value: any) => {

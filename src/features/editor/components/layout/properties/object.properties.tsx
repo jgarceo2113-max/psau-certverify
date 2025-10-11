@@ -2,6 +2,7 @@ import {
   AlignmentControls,
   DistributeSettings,
   GroupSettings,
+  ImageSettings,
   LayerControls,
   PlaceholderSettings,
   PositionSizeControls,
@@ -16,12 +17,14 @@ const ObjectProperties = () => {
     <div className="grid grid-cols-1 gap-4">
       <PropertyHeader />
       <AlignmentControls />
+      <DistributeSettings />
       <LayerControls />
       <DistributeSettings />
       <GroupSettings />
       <PositionSizeControls />
       <ShapeSettings />
       <TextSettings />
+      <ImageSettings />
       <PlaceholderSettings />
       <QRCodeSettings />
     </div>

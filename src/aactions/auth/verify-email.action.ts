@@ -1,3 +1,5 @@
+"use server";
+
 import { createSessionClient } from "@/lib/server/appwrite";
 import type { VoidActionResponse } from "../shared/types";
 import { getEnv } from "../shared/utils";

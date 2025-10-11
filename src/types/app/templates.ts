@@ -15,3 +15,11 @@ export interface TemplateActions {
   onViewProperties: (id: Template["id"]) => void;
   onDeleteTemplate: (id: Template["id"]) => void;
 }
+
+export interface Shortcut {
+  key: string; // The key to press (e.g., 'Delete', 'd', 'a', 'Escape')
+  fn: (event: KeyboardEvent) => void; // The function to execute
+  hasCtrl?: boolean; // Default is false
+  hasAlt?: boolean; // Default is false
+  hasShift?: boolean; // Added for completeness
+}
