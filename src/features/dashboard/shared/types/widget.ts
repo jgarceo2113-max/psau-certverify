@@ -8,6 +8,7 @@ export interface WidgetCardProps<T> {
   initialData?: T | null;
   pollInterval?: number;
   title: string;
+  transparent?: boolean;
 
   fetchData: () => Promise<T>;
   renderData: (data: T, loading: boolean) => React.ReactNode;
