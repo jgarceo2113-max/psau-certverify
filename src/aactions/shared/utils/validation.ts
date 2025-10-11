@@ -7,10 +7,13 @@ export function getEnv(): EnvVars {
     databaseId: "APPWRITE_DATABASE_ID",
     templates: "APPWRITE_TEMPLATE",
     certificates: "APPWRITE_CERTIFICATES",
+    logsDb: "APPWRITE_LOGSDB_ID",
+    logs: "APPWRITE_LOGS",
     certificatesBucket: "APPWRITE_STORAGE_CERTIFICATES",
     templateBucket: "APPWRITE_STORAGE_JSON",
     coverBucket: "APPWRITE_STORAGE_COVER",
     avatarBucket: "APPWRITE_STORAGE_AVATAR",
+    systemInfoFunc: "APPWRITE_FUNC_SYSINFO",
   };
 
   const result = {} as EnvVars;

@@ -11,10 +11,13 @@ export interface EnvVars {
   databaseId: string;
   templates: string;
   certificates: string;
+  logsDb: string;
+  logs: string;
   certificatesBucket: string;
   templateBucket: string;
   coverBucket: string;
   avatarBucket: string;
+  systemInfoFunc: string;
 }
 
 export interface TemplateMeta {
@@ -47,4 +50,61 @@ export interface Certificate extends Document {
   status: Status;
   recipientEmail: string;
   isDeleted: boolean;
+}
+
+/** System Logs */
+export interface SystemLog extends Document {
+  userId: string;
+  userFullName: string;
+  actionRaw: string;
+  action: string;
+  resourceType: string;
+  resourceId: string;
+  metadata: string; // Stringinfied JSON
+  ipAddress: string;
+  browser: string;
+  os: string;
+  device: string;
+  timestamp: Date;
+}
+
+export type SystemLogs = Models.DocumentList<SystemLog>;
+
+export interface CpuState {
+  coreCount: string;
+  cpuSpeedMhz: number;
+  usagePercent: number;
+  status: string;
+}
+
+export interface MemoryState {
+  totalMem: number;
+  freeMem: number;
+  usedMem: number;
+  memoryUsagePercent: number;
+  status: string;
+}
+
+export interface SystemInfoState {
+  hostname: string;
+  platform: string;
+  architecture: string;
+  release: string;
+  type: string;
+  userInfo: {
+    uuid: number | string;
+    gid: number | string;
+    username: string;
+    homedir: string;
+    shell: string;
+  };
+  cpuSpeedMhz: string;
+  cpuModel: string;
+  cpuCores: string;
+}
+
+export interface SystemState {
+  cpu: CpuState;
+  memory: MemoryState;
+  system: SystemInfoState;
 }

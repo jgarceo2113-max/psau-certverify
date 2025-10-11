@@ -1,7 +1,12 @@
 import { Settings } from "@/features/settings/lib/types";
 import {
   Certificate,
+  CpuState,
   DefaultDocument,
+  MemoryState,
+  SystemInfoState,
+  SystemLogs,
+  SystemState,
   Template,
   UsersList,
 } from "./common.type";
@@ -65,6 +70,24 @@ export interface HealthData {
 export type HealthResponse = SuccessResponse<HealthData> | ErrorResponse;
 
 export type UsersResponse = SuccessResponse<UsersList> | ErrorResponse;
+
+export type SystemLogsResponse = SuccessResponse<SystemLogs> | ErrorResponse;
+
+export type CPUResponse = SuccessResponse<{ cpu: CpuState }> | ErrorResponse;
+export type MemoryResponse =
+  | SuccessResponse<{ memory: MemoryState }>
+  | ErrorResponse;
+export type SystemInfoResponse =
+  | SuccessResponse<{ system: SystemInfoState }>
+  | ErrorResponse;
+
+export type SystemStateResponse = SuccessResponse<SystemState> | ErrorResponse;
+
+export type SystemResponse =
+  | CPUResponse
+  | MemoryResponse
+  | SystemInfoResponse
+  | SystemStateResponse;
 
 /** Certificates */
 export interface CertificateData {
