@@ -65,7 +65,7 @@ const SystemInfoMetrics = () => {
           <CardHeader>
             <CardTitle>System Information</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2">
+          <CardContent className="space-y-1">
             <div className="flex flex-col lg:flex-row lg:justify-between">
               <p className="text-muted-foreground">Hostname</p>
               <p>{data.system.hostname}</p>
@@ -83,6 +83,13 @@ const SystemInfoMetrics = () => {
             <div className="flex flex-col lg:flex-row lg:justify-between">
               <p className="text-muted-foreground">Architecture</p>
               <p>{data.system.architecture}</p>
+            </div>
+
+            <Separator />
+
+            <div className="flex flex-col lg:flex-row lg:justify-between">
+              <p className="text-muted-foreground">CPU</p>
+              <p>{data.system.cpuModel}</p>
             </div>
 
             <Separator />
