@@ -108,3 +108,15 @@ export interface SystemState {
   memory: MemoryState;
   system: SystemInfoState;
 }
+
+export interface Users {
+  $id: string;
+  name: string;
+  email: string;
+  avatarId: any;
+  role: string;
+  isEmailVerified: boolean;
+  isBlocked: boolean;
+  $createdAt: string;
+  $updatedAt: string;
+}

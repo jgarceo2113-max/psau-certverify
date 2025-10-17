@@ -19,7 +19,7 @@ async function _fetchTemplatesCount(
         collectionId,
         queries: [
           Query.equal("author", userId),
-          Query.equal("isDeleted", false),
+          Query.equal("isDeleted", "false"),
         ],
       });
 

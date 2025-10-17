@@ -18,7 +18,7 @@ export async function signupWithEmail(
       name: fullName,
     });
 
-    await users.updateLabels({ userId: user.$id, labels: ["issuer"] }); // TODO Change to `user`
+    await users.updateLabels({ userId: user.$id, labels: ["user"] });
 
     return { ok: true };
   } catch (error: unknown) {

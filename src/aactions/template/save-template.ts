@@ -10,6 +10,8 @@ import { getEnv } from "../shared/utils";
 export async function saveTemplate(formData: FormData) {
   const { databaseId, templates, templateBucket, coverBucket } = getEnv();
 
+  console.log("CALLED \n\n\n\n\n\n\n");
+
   const currentUser = await getLoggedInUser();
   if (!currentUser) {
     throw new Error("No session");

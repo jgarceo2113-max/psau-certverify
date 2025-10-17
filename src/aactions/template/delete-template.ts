@@ -35,6 +35,7 @@ export async function deleteTemplateById(id: string) {
   if (currentUser) {
     revalidateTag(`user-templates-${currentUser.$id}`);
     revalidateTag(`template-count-${currentUser.$id}`);
+    revalidateTag("user-template-count");
   }
 
   // Step 4: Cleanup storage (best effort)
