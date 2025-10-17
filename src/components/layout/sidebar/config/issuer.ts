@@ -25,7 +25,7 @@ export const issuerConfig: RouteLink[] = [
 export const issuerPageMeta: PageMetaMap = {
   "/app/dashboard": {
     title: "Dashboard",
-    description: "Manage your templates and projects",
+    description: "Manage your templates and certificates",
   },
   "/app/certificates": {
     title: "Certificate Issuance",

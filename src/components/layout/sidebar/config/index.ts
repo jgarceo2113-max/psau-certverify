@@ -8,8 +8,4 @@ export const SidebarNavigation = {
   user: userConfig,
 };
 
-export const PageMeta = {
-  ...adminPageMeta,
-  ...issuerPageMeta,
-  ...userPageMeta,
-};
+export { adminPageMeta, issuerPageMeta, userPageMeta };
