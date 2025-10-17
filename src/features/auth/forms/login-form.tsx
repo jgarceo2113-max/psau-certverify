@@ -55,12 +55,17 @@ const LoginForm = () => {
             stop("Login successfully");
             router.push("/app/dashboard");
           } else {
-            throw new Error(result.error);
+            throw result.error;
           }
         }
       } catch (err: unknown) {
-        const message =
-          err instanceof Error ? err.message : "Unexpected error ocurred";
+        let message = "Unexpected error ocurred";
+        if ((err as string).includes("The current user has been blocked.")) {
+          message =
+            "This account has been suspended and cannot log in. For assistance, please contact your administrator.";
+        } else {
+          message = err as string;
+        }
         error(message);
       } finally {
         setLoading(false);
