@@ -116,7 +116,7 @@ const SystemInfoMetrics = () => {
         </Card>
       )}
       {(data.memory || data.cpu) && (
-        <div className="flex flex-col h-full justify-between">
+        <div className="flex flex-col h-full justify-between gap-4">
           <WidgetCard<CPUResponse> {...cpuCard} />
           <WidgetCard<MemoryResponse> {...memoryCard} />
         </div>
