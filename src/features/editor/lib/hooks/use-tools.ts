@@ -217,29 +217,87 @@ export const useTools = (): UseTools => {
       const reader = new FileReader();
       reader.onload = (e) => {
         const imageSrc = e.target?.result as string;
-        FabricImage.fromURL(imageSrc, { crossOrigin: "anonymous" })
-          .then((img) => {
-            if (!img) {
-              throw new Error("Failed to load image. Please try again");
-            }
 
-            const visibleWidth = (artboard.width ?? 100) * 0.8;
-            img.scaleToWidth(visibleWidth);
+        // Create a temporary image to get dimensions
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          const artboardWidth = artboard.width ?? 100;
+          const artboardHeight = artboard.height ?? 100;
 
-            /** Calculate center position of artboard */
-            const { x, y } = getArtboardCenterPoint(artboard);
+          // Calculate target dimensions (max artboard size)
+          const imgAspect = tempImg.width / tempImg.height;
+          const artboardAspect = artboardWidth / artboardHeight;
 
-            addToArtboard(img, artboard, canvas, x, y);
+          let targetWidth, targetHeight;
+          if (imgAspect > artboardAspect) {
+            targetWidth = artboardWidth;
+            targetHeight = artboardWidth / imgAspect;
+          } else {
+            targetHeight = artboardHeight;
+            targetWidth = artboardHeight * imgAspect;
+          }
 
-            fileInput.value = "";
-          })
-          .catch((err: unknown) => {
-            const message =
-              err instanceof Error
-                ? err.message
-                : "Failed to load image. Please try again";
-            toast.error(message);
+          // Create canvas to resize image
+          const resizeCanvas = document.createElement("canvas");
+          resizeCanvas.width = targetWidth;
+          resizeCanvas.height = targetHeight;
+          const ctx = resizeCanvas.getContext("2d", {
+            alpha: true,
+            willReadFrequently: false,
           });
+
+          if (!ctx) {
+            toast.error("Failed to process image.");
+            return;
+          }
+
+          // Enable high-quality image smoothing
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+
+          // Draw resized image
+          ctx.drawImage(tempImg, 0, 0, targetWidth, targetHeight);
+
+          // Export as optimized data URL with quality control
+          let optimizedDataURL: string;
+
+          if (file.type === "image/png") {
+            // PNG: no quality parameter, lossless compression
+            optimizedDataURL = resizeCanvas.toDataURL("image/png");
+          } else {
+            // JPEG: use quality parameter (0.9 = 90% quality)
+            // Adjust quality between 0.8-0.95 for size/quality balance
+            optimizedDataURL = resizeCanvas.toDataURL("image/jpeg", 0.7);
+          }
+
+          // Load into Fabric
+          FabricImage.fromURL(optimizedDataURL, { crossOrigin: "anonymous" })
+            .then((img) => {
+              if (!img) {
+                throw new Error("Failed to load image. Please try again");
+              }
+
+              img.scaleToWidth(artboardWidth);
+
+              const { x, y } = getArtboardCenterPoint(artboard);
+              addToArtboard(img, artboard, canvas, x, y);
+
+              fileInput.value = "";
+            })
+            .catch((err: unknown) => {
+              const message =
+                err instanceof Error
+                  ? err.message
+                  : "Failed to load image. Please try again";
+              toast.error(message);
+            });
+        };
+
+        tempImg.onerror = () => {
+          toast.error("Failed to load image. Please try again.");
+        };
+
+        tempImg.src = imageSrc;
       };
 
       reader.readAsDataURL(file);
