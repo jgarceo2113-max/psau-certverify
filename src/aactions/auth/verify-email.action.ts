@@ -22,3 +22,21 @@ export async function sendVerificationEmail(): Promise<VoidActionResponse> {
     return { ok: false, error: message };
   }
 }
+
+export async function verifyEmail(
+  userId: string,
+  secret: string,
+): Promise<VoidActionResponse> {
+  try {
+    const { account } = await createSessionClient();
+    const res = await account.updateVerification({ userId, secret });
+    if (!res) {
+      throw new Error();
+    }
+    return { ok: true };
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : "Failed to verify email";
+    return { ok: false, error: message };
+  }
+}

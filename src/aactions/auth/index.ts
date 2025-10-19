@@ -2,6 +2,7 @@ export * from "./account.action";
 export * from "./get-all-users-count";
 export * from "./login.action";
 export * from "./logout.action";
+export * from "./reset-password";
 export * from "./signup.action";
 export * from "./un-ban-users";
 export * from "./update-role";
