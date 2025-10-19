@@ -1,5 +1,6 @@
 "use client";
 
+import { sendCertificateEmail } from "@/aactions/certificates/send-certificate-file";
 import { useUser } from "@/contexts";
 import { debounce } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
@@ -258,6 +259,72 @@ export function CertificatesProvider({
       });
   };
 
+  const _sendToHolder = async (id?: string[]) => {
+    if (!user) return;
+
+    const selectedIds = id || Object.keys(state.rowSelection);
+    if (selectedIds.length === 0) return;
+
+    // Derive certificate objects
+    const selectedCertificates = state.data
+      .filter((cert) => selectedIds.includes(cert.$id))
+      .map((cert) => ({
+        id: cert.$id,
+        name: cert.recipientFullName,
+        email: cert.recipientEmail,
+      }));
+
+    start("Sending certificate to recipient(s)...");
+    const failedRecipients: { name: string; email: string; reason: string }[] =
+      [];
+
+    for (const cert of selectedCertificates) {
+      try {
+        const html = `
+        <p>Dear ${cert.name},</p>
+        <p>Congratulations! Attached is your official certificate.</p>
+        <p>Best regards,<br/>Your PSAU CertVerify Team</p>
+      `;
+
+        const res = await sendCertificateEmail({
+          recipient: cert.email,
+          subject: "Your Certificate is Ready!",
+          html,
+          certificateId: cert.id,
+        });
+
+        if (!res.ok) {
+          failedRecipients.push({
+            name: cert.name,
+            email: cert.email,
+            reason: res.error ?? "Unknown error",
+          });
+        }
+      } catch (err: any) {
+        failedRecipients.push({
+          name: cert.name,
+          email: cert.email,
+          reason: err?.message ?? "Unexpected failure",
+        });
+      }
+    }
+
+    // Handle failures
+    if (failedRecipients.length > 0) {
+      const failedList = failedRecipients
+        .map((f) => `${f.name} (${f.email}) — ${f.reason}`)
+        .join("\n");
+
+      error(`Failed to send certificates:\n${failedList}`);
+    } else {
+      stop(
+        selectedCertificates.length > 1
+          ? "All certificates sent successfully!"
+          : "Certificate sent successfully!",
+      );
+    }
+  };
+
   // --- stable actions object ---
   const actions: CertificateActions = useMemo(
     () => ({
@@ -318,6 +385,10 @@ export function CertificatesProvider({
       ),
       downloadSingle: safeAction(
         _downloadSingle,
+        () => state.loading || state.actionLoading,
+      ),
+      sendToHolder: safeAction(
+        _sendToHolder,
         () => state.loading || state.actionLoading,
       ),
     }),
