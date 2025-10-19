@@ -20,6 +20,15 @@ export interface EnvVars {
   systemInfoFunc: string;
 }
 
+export interface SMTPEnvVars {
+  hostname: string;
+  port: string;
+  username: string;
+  password: string;
+  encryption: string;
+  sender: string;
+}
+
 export interface TemplateMeta {
   date_created: string;
   date_modified: string;
