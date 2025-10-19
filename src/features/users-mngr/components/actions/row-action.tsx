@@ -22,14 +22,16 @@ const RowAction = ({
   id,
   role,
   isBanned,
-  setStatus,
-  setRole,
+  onStatusChangeRequest: setStatus,
+  onRoleChangeRequest: setRole,
+  onPasswordResetRequest,
 }: {
   id: string;
   role: string;
-  isBanned: boolean;
-  setStatus: (status: boolean) => void;
-  setRole: (role: "admin" | "issuer" | "user") => void;
+  isBanned: boolean; // Current status
+  onStatusChangeRequest: (status: boolean) => void; // Set intended *new* status (false=Ban, true=Unban)
+  onRoleChangeRequest: (role: "admin" | "issuer" | "user") => void;
+  onPasswordResetRequest: () => void;
 }) => {
   return (
     <DropdownMenu modal={false}>
@@ -42,49 +44,54 @@ const RowAction = ({
       <DropdownMenuContent align="end">
         <DropdownMenuLabel>Actions</DropdownMenuLabel>
         <DropdownMenuItem onClick={() => navigator.clipboard.writeText(id)}>
-          <CopyIcon />
+          <CopyIcon className="mr-2 size-4" />
           Copy User ID
         </DropdownMenuItem>
         <DropdownMenuSeparator />
+
+        {/* Role Management */}
         {role !== "admin" && (
           <DropdownMenuItem onClick={() => setRole("admin")}>
-            <ShieldUserIcon />
+            <ShieldUserIcon className="mr-2 size-4" />
             Set As Admin
           </DropdownMenuItem>
         )}
         {role !== "issuer" && (
           <DropdownMenuItem onClick={() => setRole("issuer")}>
-            <UserStarIcon />
+            <UserStarIcon className="mr-2 size-4" />
             Set As Issuer
           </DropdownMenuItem>
         )}
         {role !== "user" && (
           <DropdownMenuItem onClick={() => setRole("user")}>
-            <UserIcon />
+            <UserIcon className="mr-2 size-4" />
             Set As User
           </DropdownMenuItem>
         )}
         <DropdownMenuSeparator />
 
+        {/* Ban / Unban */}
         {isBanned ? (
+          // Current status is BANNED, so offer UNBAN (intended new status: true)
           <DropdownMenuItem
             className="text-success focus:bg-success/10 dark:focus:bg-success/20 focus:text-success *:[svg]:!text-success"
             onClick={() => setStatus(true)}
           >
-            <CircleIcon />
+            <CircleIcon className="mr-2 size-4" />
             Unban User
           </DropdownMenuItem>
         ) : (
+          // Current status is ACTIVE, so offer BAN (intended new status: false)
           <DropdownMenuItem
             variant="destructive"
             onClick={() => setStatus(false)}
           >
-            <BanIcon />
+            <BanIcon className="mr-2 size-4" />
             Ban User
           </DropdownMenuItem>
         )}
-        <DropdownMenuItem>
-          <KeyIcon /> Reset Password
+        <DropdownMenuItem onClick={onPasswordResetRequest}>
+          <KeyIcon className="mr-2 size-4" /> Reset Password
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

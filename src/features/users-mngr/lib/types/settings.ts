@@ -15,7 +15,7 @@ export interface UsersDataState {
   page: number;
   pageSize: number;
   search: string;
-  role: "any" | "admin" | "issuer";
+  role: "any" | "admin" | "issuer" | "user";
   sorting: SortingState;
   columnFilters: ColumnFiltersState;
   columnVisibility: VisibilityState;
@@ -28,7 +28,7 @@ export interface UsersDataActions {
   setPage: (page: number) => void;
   setPageSize: (pageSize: number) => void;
   setSearch: (search: string) => void;
-  setRole: (status: "any" | "admin" | "issuer") => void;
+  setRole: (status: "any" | "admin" | "issuer" | "user") => void;
 
   // All table-driven setters accept Updater<T>setSorting: (updater: Updater<SortingState>) => void;
   setSorting: (updater: Updater<SortingState>) => void;
@@ -39,4 +39,5 @@ export interface UsersDataActions {
   fetchData: () => Promise<void>;
   updateRole: (id: string, role: "admin" | "issuer" | "user") => Promise<void>;
   updateStatus: (id: string, status: boolean) => void;
+  resetPassword: (email: string) => void;
 }

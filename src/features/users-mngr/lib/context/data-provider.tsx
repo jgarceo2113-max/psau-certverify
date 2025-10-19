@@ -1,6 +1,10 @@
 "use client";
 
-import { updateUserRole, updateUserStaus } from "@/aactions/auth";
+import {
+  sendPasswordReset,
+  updateUserRole,
+  updateUserStaus,
+} from "@/aactions/auth";
 import { useUser } from "@/contexts";
 import { debounce } from "@/lib/utils";
 import { useToastStore } from "@/stores/toast-store";
@@ -181,6 +185,28 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const _resetPassword = async (email: string) => {
+    if (!email) return;
+
+    start("Sending password reset link...");
+    setState((prev) => ({ ...prev, actionLoading: true }));
+
+    try {
+      const res = await sendPasswordReset(email);
+      console.log(res);
+      if (!res.ok) {
+        throw res.error;
+      }
+      stop("Password reset link sent");
+    } catch (err: unknown) {
+      const message =
+        typeof err === "string" ? err : "Failed to send password reset link";
+      error(message);
+    } finally {
+      setState((prev) => ({ ...prev, actionLoading: false }));
+    }
+  };
+
   // --- stable actions object ---
   const actions: UsersDataActions = useMemo(
     () => ({
@@ -237,6 +263,10 @@ export function DataProvider({ children }: { children: React.ReactNode }) {
       ),
       updateStatus: safeAction(
         _updateStatus,
+        () => state.loading || state.actionLoading,
+      ),
+      resetPassword: safeAction(
+        _resetPassword,
         () => state.loading || state.actionLoading,
       ),
     }),

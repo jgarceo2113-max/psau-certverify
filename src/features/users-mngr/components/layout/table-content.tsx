@@ -21,11 +21,15 @@ import {
   ArrowUpDownIcon,
   ArrowUpWideNarrowIcon,
 } from "lucide-react";
+import { useCallback, useState } from "react";
 import {
   useUsersActions,
   useUsersState,
 } from "../../lib/context/data-provider";
 import { RowAction } from "../actions";
+import { BanUserDialog } from "../dialogs/ban-user-dialog";
+import { ChangeRoleDialog } from "../dialogs/change-role-dialog";
+import { ResetPasswordDialog } from "../dialogs/reset-password-dialog";
 
 const getSortIcon = (isSorted: false | SortDirection) => {
   if (isSorted === "asc") {
@@ -38,6 +42,21 @@ const getSortIcon = (isSorted: false | SortDirection) => {
 };
 
 const UsersTableContent = () => {
+  const [selectedUserStatus, setSelectedUserStatus] = useState<{
+    id: string;
+    status: boolean;
+  } | null>(null);
+
+  const [selectedUserRole, setSelectedUserRole] = useState<{
+    id: string;
+    role: "admin" | "issuer" | "user";
+  } | null>(null);
+
+  const [userToResetPassword, setUserToResetPassword] = useState<{
+    id: string;
+    userEmail: string;
+  } | null>(null);
+
   const {
     data,
     sorting,
@@ -59,7 +78,55 @@ const UsersTableContent = () => {
     setRowSelection,
     updateStatus,
     updateRole,
+    resetPassword,
   } = useUsersActions();
+
+  const handleConfirmBan = useCallback(() => {
+    if (selectedUserStatus) {
+      const { id, status: newStatus } = selectedUserStatus;
+
+      // 1. Call the action to update the user status
+      // newStatus is the intended status (false=Banned, true=Active)
+      updateStatus(id, newStatus);
+
+      // 2. Clear the state to close the dialog
+      setSelectedUserStatus(null);
+    }
+  }, [updateStatus, selectedUserStatus]);
+
+  const handleCancelBan = useCallback(() => {
+    setSelectedUserStatus(null);
+  }, []);
+
+  const handleConfirmRoleChange = useCallback(() => {
+    if (selectedUserRole) {
+      const { id, role: newRole } = selectedUserRole;
+
+      // Call the context action to update the role
+      updateRole(id, newRole);
+
+      // Clear the state to close the dialog
+      setSelectedUserRole(null);
+    }
+  }, [updateRole, selectedUserRole]);
+
+  const handleCancelRoleChange = useCallback(() => {
+    setSelectedUserRole(null);
+  }, []);
+
+  const handleConfirmPasswordReset = useCallback(() => {
+    if (userToResetPassword) {
+      // Use the mock function for now
+      resetPassword(userToResetPassword.userEmail);
+
+      // Clear the state to close the dialog
+      setUserToResetPassword(null);
+    }
+  }, [resetPassword, userToResetPassword]);
+
+  const handleCancelPasswordReset = useCallback(() => {
+    setUserToResetPassword(null);
+  }, []);
 
   const columns: ColumnDef<Users>[] = [
     {
@@ -190,14 +257,20 @@ const UsersTableContent = () => {
         const id = row.getValue("$id") as string;
         const role = row.getValue("role") as string;
         const status = row.getValue("isBlocked") as boolean;
+        const email = row.getValue("email") as string;
 
         return (
           <RowAction
             id={id}
             role={role}
             isBanned={status}
-            setStatus={(s) => updateStatus(id, s)}
-            setRole={(r) => updateRole(id, r)}
+            onStatusChangeRequest={(s) =>
+              setSelectedUserStatus({ id, status: s })
+            }
+            onRoleChangeRequest={(r) => setSelectedUserRole({ id, role: r })}
+            onPasswordResetRequest={() =>
+              setUserToResetPassword({ id, userEmail: email })
+            }
           />
         );
       },
@@ -245,6 +318,24 @@ const UsersTableContent = () => {
         loading={loading}
         setPage={setPage}
         setPageSize={setPageSize}
+      />
+
+      <BanUserDialog
+        selectedUserStatus={selectedUserStatus}
+        onConfirm={handleConfirmBan}
+        onCancel={handleCancelBan}
+      />
+
+      <ChangeRoleDialog
+        selectedUserRole={selectedUserRole}
+        onConfirm={handleConfirmRoleChange}
+        onCancel={handleCancelRoleChange}
+      />
+
+      <ResetPasswordDialog
+        selectedUser={userToResetPassword}
+        onConfirm={handleConfirmPasswordReset}
+        onCancel={handleCancelPasswordReset}
       />
     </div>
   );
