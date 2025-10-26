@@ -1,8 +1,12 @@
+import { saveTemplate } from "@/aactions/template";
+import { base64ToBlob } from "@/lib/utils";
 import axios from "axios";
 import { ActiveSelection, type Canvas, Group } from "fabric";
+import { toast } from "sonner";
+import { v4 as uuidv4 } from "uuid";
 import { useCanvasStore } from "../stores/canvas-store";
 import { useTemplateStore } from "../stores/template-store";
-import type { ObjectPosition, SnapContext } from "../types";
+import { isPlaceholder, type ObjectPosition, type SnapContext } from "../types";
 import { getArtboardSnapshot } from "./artboard";
 import { updateProperty } from "./shapes";
 import { relativePanToKeepCenter } from "./viewport";
@@ -74,7 +78,14 @@ export const onDuplicateObject = async (offset = 15) => {
 
   try {
     const clonedObjects = await Promise.all(
-      activeObjects.map((obj) => obj.clone()),
+      activeObjects.map(async (obj) => {
+        const clone = await obj.clone();
+
+        if (isPlaceholder(clone)) {
+          clone.placeholderId = uuidv4();
+        }
+        return clone;
+      }),
     );
 
     // Single object case
@@ -453,44 +464,42 @@ export const saveCanvas = async () => {
     type: "application/json",
   });
 
-  const url = URL.createObjectURL(jsonBlob);
-  window.open(url, "_target");
-  URL.revokeObjectURL(url);
+  const jsonFile = new File([jsonBlob], "template.json", {
+    type: "application/json",
+  });
 
-  // const jsonFile = new File([jsonBlob], "template.json", {
-  //   type: "application/json",
-  // });
+  const imgBlob = base64ToBlob(screenshotB64, "image/jpeg");
+  const screenshotFile = new File([imgBlob], "screenshot.jpg", {
+    type: "image/jpeg",
+  });
 
-  // const imgBlob = base64ToBlob(screenshotB64, "image/jpeg");
-  // const screenshotFile = new File([imgBlob], "screenshot.jpg", {
-  //   type: "image/jpeg",
-  // });
+  const formData = new FormData();
+  formData.append("jsonFile", jsonFile);
+  formData.append("screenshot", screenshotFile);
+  formData.append("name", name);
+  formData.append("size", JSON.stringify(size));
+  formData.append("isPortrait", JSON.stringify(meta?.isPortrait ?? ""));
+  if (id) formData.append("templateId", id);
 
-  // const formData = new FormData();
-  // formData.append("jsonFile", jsonFile);
-  // formData.append("screenshot", screenshotFile);
-  // formData.append("name", name);
-  // formData.append("size", JSON.stringify(size));
-  // formData.append("isPortrait", JSON.stringify(meta?.isPortrait ?? ""));
-  // if (id) formData.append("templateId", id);
+  try {
+    setSaveStatus("saving");
+    const res = await saveTemplate(formData);
+    if (res.ok) {
+      if (!id) {
+        setId(res.id);
+      }
+      setSaveStatus("saved");
+    } else {
+      throw new Error("Error saving template");
+    }
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Unknown error occured. See console for more info";
+    toast.error(message);
 
-  // try {
-  //   setSaveStatus("saving");
-  //   const res = await saveTemplate(formData);
-  //   if (res.ok) {
-  //     setId(res.id);
-  //     setSaveStatus("saved");
-  //   } else {
-  //     toast.error("Error saving template");
-  //     setSaveStatus("unsaved");
-  //   }
-  // } catch (error) {
-  //   toast.error(
-  //     (error as Error).message ||
-  //       "Unknown error occured. See console for more info",
-  //   );
-
-  //   console.error(error);
-  //   setSaveStatus("unsaved");
-  // }
+    console.error(error);
+    setSaveStatus("unsaved");
+  }
 };

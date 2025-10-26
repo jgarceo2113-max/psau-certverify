@@ -1,10 +1,5 @@
 import { RouteLink } from "@/types";
-import {
-  LayoutDashboardIcon,
-  SettingsIcon,
-  ShieldIcon,
-  UsersIcon,
-} from "lucide-react";
+import { LayoutDashboardIcon, SettingsIcon, UsersIcon } from "lucide-react";
 import type { PageMetaMap } from "../types/types";
 
 export const adminConfig: RouteLink[] = [
@@ -17,11 +12,6 @@ export const adminConfig: RouteLink[] = [
     href: "/app/users",
     label: "User Management",
     icon: UsersIcon,
-  },
-  {
-    href: "/app/roles",
-    label: "Roles & Permissions",
-    icon: ShieldIcon,
   },
   {
     href: "/app/settings",
@@ -38,10 +28,6 @@ export const adminPageMeta: PageMetaMap = {
   "/app/users": {
     title: "User Management",
     description: "Manage application users and their accounts",
-  },
-  "/app/roles": {
-    title: "Roles & Permissions",
-    description: "Control access and assign role-based permissions",
   },
   "/app/settings": {
     title: "Admin Settings",

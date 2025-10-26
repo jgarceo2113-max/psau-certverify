@@ -1,17 +1,26 @@
 "use client";
 
+import { useUser } from "@/contexts";
 import { usePathname } from "next/navigation";
-import { PageMeta } from "../config";
+import { adminPageMeta, issuerPageMeta, userPageMeta } from "../config";
 
 const MetaBlock = () => {
   const pathname = usePathname();
+  const { role } = useUser();
+
+  const metaSource =
+    role === "admin"
+      ? adminPageMeta
+      : role === "issuer"
+        ? issuerPageMeta
+        : userPageMeta;
 
   // First try exact match
-  let page = PageMeta[pathname];
+  let page = metaSource[pathname];
 
   // If no exact match, try to find closest parent
   if (!page) {
-    const entry = Object.entries(PageMeta).find(([key]) =>
+    const entry = Object.entries(metaSource).find(([key]) =>
       pathname.startsWith(`${key}/`),
     );
     if (entry) {
@@ -19,7 +28,7 @@ const MetaBlock = () => {
     }
   }
 
-  if (!page) return null;
+  if (!page || !role) return null;
 
   return (
     <section className="mb-8" aria-labelledby="pageTitle">

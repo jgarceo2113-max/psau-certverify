@@ -1,3 +1,5 @@
+"use server";
+
 import { CertificateStatus } from "@/types";
 import { Databases } from "node-appwrite";
 import { VoidActionResponse } from "../shared/types";

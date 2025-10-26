@@ -1,5 +1,6 @@
 "use client";
 
+import { DataTable } from "@/components/shared/data-table";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { formatRelativeDate } from "@/lib/utils";
@@ -24,7 +25,6 @@ import {
   useCertificatesState,
 } from "../../lib/context/data-provider";
 import { RowAction } from "../actions/row-action";
-import { DataTable } from "./data-table";
 
 const getSortIcon = (isSorted: false | SortDirection) => {
   if (isSorted === "asc") {
@@ -46,6 +46,7 @@ const CertificatesTableContent = () => {
     total,
     page,
     pageSize,
+    loading,
   } = useCertificatesState();
 
   const { setSorting, setColumnFilters, setColumnVisibility, setRowSelection } =
@@ -212,7 +213,15 @@ const CertificatesTableContent = () => {
     pageCount: Math.ceil(total / pageSize),
   });
 
-  return <DataTable table={table} colCount={columns.length} />;
+  return (
+    <DataTable
+      table={table}
+      colCount={columns.length}
+      loading={loading}
+      emptyMessage="No certificates available"
+      loadingMessage="Loading certificates..."
+    />
+  );
 };
 
 export { CertificatesTableContent };

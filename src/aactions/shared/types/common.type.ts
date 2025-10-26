@@ -20,6 +20,15 @@ export interface EnvVars {
   systemInfoFunc: string;
 }
 
+export interface SMTPEnvVars {
+  hostname: string;
+  port: string;
+  username: string;
+  password: string;
+  encryption: string;
+  sender: string;
+}
+
 export interface TemplateMeta {
   date_created: string;
   date_modified: string;
@@ -107,4 +116,16 @@ export interface SystemState {
   cpu: CpuState;
   memory: MemoryState;
   system: SystemInfoState;
+}
+
+export interface Users {
+  $id: string;
+  name: string;
+  email: string;
+  avatarId: any;
+  role: string;
+  isEmailVerified: boolean;
+  isBlocked: boolean;
+  $createdAt: string;
+  $updatedAt: string;
 }

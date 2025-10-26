@@ -40,4 +40,5 @@ export interface CertificateActions {
   updateStatus: (status: CertificateStatus, id?: string[]) => Promise<void>;
   bulkDownload: (format: DownloadFormat) => Promise<void>;
   downloadSingle: (id: string, format: DownloadFormat) => Promise<void>;
+  sendToHolder: (id?: string[]) => Promise<void>;
 }

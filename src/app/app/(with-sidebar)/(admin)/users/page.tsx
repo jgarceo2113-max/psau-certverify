@@ -1,5 +1,2 @@
-const UsersPage = () => {
-  return <div>UsersPage</div>;
-};
-
-export default UsersPage;
+import { UserManager } from "@/features/users-mngr";
+export default UserManager;

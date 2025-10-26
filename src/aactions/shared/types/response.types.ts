@@ -8,6 +8,7 @@ import {
   SystemLogs,
   SystemState,
   Template,
+  Users,
   UsersList,
 } from "./common.type";
 
@@ -115,3 +116,14 @@ export interface CertificateFile {
 export type CertificateFileResponse =
   | SuccessResponse<CertificateFile>
   | ErrorResponse;
+
+/** Users */
+
+export interface UserData {
+  items: Users[];
+  total: number;
+  page: number;
+  limit: number;
+}
+
+export type UserDataReponse = SuccessResponse<UserData> | ErrorResponse;

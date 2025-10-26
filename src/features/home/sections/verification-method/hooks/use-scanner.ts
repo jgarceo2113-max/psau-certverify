@@ -99,8 +99,6 @@ export const useScanner = (
   elementID: string,
   config: QRScannerConfig = {
     fps: 10,
-    qrbox: { width: 180, height: 180 },
-    aspectRatio: 1.0,
     timeoutMs: SCANNER_TIMEOUT_MS,
   },
 ) => {
@@ -317,8 +315,6 @@ export const useScanner = (
         const scanner = new Html5Qrcode(elementID);
         const scanConfig: Html5QrcodeCameraScanConfig = {
           fps: config.fps || 10,
-          qrbox: config.qrbox || { width: 180, height: 180 },
-          aspectRatio: config.aspectRatio || 1.0,
         };
 
         // Race between scanner start and timeout

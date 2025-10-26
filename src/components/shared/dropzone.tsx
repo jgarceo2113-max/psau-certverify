@@ -80,7 +80,6 @@ const UploadedBlock = React.memo(
     );
   },
 );
-UploadedBlock.displayName = "UploadedBlock";
 
 const Dropzone = forwardRef<DropzoneRef, DropzoneWrapperProps>((props, ref) => {
   const {
@@ -219,7 +218,5 @@ const Dropzone = forwardRef<DropzoneRef, DropzoneWrapperProps>((props, ref) => {
     </div>
   );
 });
-
-Dropzone.displayName = "Dropzone";
 
 export { Dropzone };

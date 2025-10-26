@@ -3,7 +3,7 @@ import { useToastStore } from "@/stores/toast-store";
 import { Canvas, type Line, type Rect } from "fabric";
 import { notFound } from "next/navigation";
 import type React from "react";
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useShallow } from "zustand/react/shallow";
 import { useCanvasStore } from "../stores/canvas-store";
@@ -60,63 +60,59 @@ export const useCanvas = (): UseCanvas => {
     );
   };
 
-  const setupCanvas = useCallback(
-    async (fabricCanvas: Canvas, container: HTMLDivElement) => {
-      applyDefaults();
+  const setupCanvas = async (
+    fabricCanvas: Canvas,
+    container: HTMLDivElement,
+  ) => {
+    applyDefaults();
 
-      let artboard: Rect;
+    let artboard: Rect;
 
-      const shouldLoadTemplate = initialIdRef.current !== null;
+    const shouldLoadTemplate = initialIdRef.current !== null;
 
-      if (shouldLoadTemplate && jsonId) {
-        // Wait until JSON fully loaded
-        await loadCanvasFromTemplate(fabricCanvas, jsonId);
+    if (shouldLoadTemplate && jsonId) {
+      // Wait until JSON fully loaded
+      await loadCanvasFromTemplate(fabricCanvas, jsonId);
 
-        const foundArtboard = findArtboard(fabricCanvas);
+      const foundArtboard = findArtboard(fabricCanvas);
 
-        if (foundArtboard) {
-          artboard = foundArtboard;
-          protectArtboard(fabricCanvas, artboard);
-          clipArtboard(fabricCanvas, artboard);
-        } else {
-          artboard = createArtboard(fabricCanvas, container, size);
-        }
+      if (foundArtboard) {
+        artboard = foundArtboard;
+        protectArtboard(fabricCanvas, artboard);
+        clipArtboard(fabricCanvas, artboard);
       } else {
-        // New template
         artboard = createArtboard(fabricCanvas, container, size);
       }
+    } else {
+      // New template
+      artboard = createArtboard(fabricCanvas, container, size);
+    }
 
-      // Attach events after canvas and artboard exist
-      const snapCtx: SnapContext = {
-        canvas: fabricCanvas,
-        artboard,
-        snapLinesRef,
-      };
-      const cleanupEvents = attachCanvasEvents(
-        fabricCanvas,
-        container,
-        snapCtx,
-      );
+    // Attach events after canvas and artboard exist
+    const snapCtx: SnapContext = {
+      canvas: fabricCanvas,
+      artboard,
+      snapLinesRef,
+    };
+    const cleanupEvents = attachCanvasEvents(fabricCanvas, container, snapCtx);
 
-      // Update global store
-      setCanvas(fabricCanvas);
-      setArtboard(artboard);
-      setInteractive(true);
+    // Update global store
+    setCanvas(fabricCanvas);
+    setArtboard(artboard);
+    setInteractive(true);
 
-      // Save cleanup function
-      cleanupRef.current = () => {
-        cleanupEvents();
-        fabricCanvas.clear();
-        fabricCanvas.dispose();
-        setCanvas(null);
-        setArtboard(null);
-        canvasInstanceRef.current = null;
-      };
+    // Save cleanup function
+    cleanupRef.current = () => {
+      cleanupEvents();
+      fabricCanvas.clear();
+      fabricCanvas.dispose();
+      setCanvas(null);
+      setArtboard(null);
+      canvasInstanceRef.current = null;
+    };
 
-      stop("Template loaded");
-    },
-    [setCanvas, setArtboard, setInteractive, findArtboard, stop, size, jsonId],
-  );
+    stop("Template loaded");
+  };
 
   useEffect(() => {
     if (!name || !size) notFound();
@@ -170,7 +166,7 @@ export const useCanvas = (): UseCanvas => {
       canvasInstanceRef.current?.dispose();
       canvasInstanceRef.current = null;
     };
-  }, [size, name, stopError, setInteractive, setupCanvas]);
+  }, [size, name, jsonId]);
 
   useEffect(() => {
     const canvas = canvasInstanceRef.current;

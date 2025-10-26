@@ -31,7 +31,6 @@ const FileDropdown = () => {
         <DropdownMenuItem onClick={handleTemplateSave}>
           Save Template
         </DropdownMenuItem>
-        <DropdownMenuItem>Use Template</DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleSaveAndExit}>
           Save and Exit

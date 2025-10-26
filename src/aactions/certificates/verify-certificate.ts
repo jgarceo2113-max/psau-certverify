@@ -3,9 +3,9 @@
 import { createAdminClient } from "@/lib/server/appwrite";
 import { Databases, Query } from "node-appwrite";
 import { Certificate, DefaultDocument } from "../shared/types";
-import { getEnv, withCache, withRetry } from "../shared/utils";
+import { getEnv, withRetry } from "../shared/utils";
 
-async function _fetchCertificate(
+async function fetchCertificate(
   databases: Databases,
   databaseId: string,
   collectionId: string,
@@ -24,15 +24,6 @@ async function _fetchCertificate(
     },
   });
 }
-
-const fetchCertificate = withCache({
-  fn: _fetchCertificate,
-  tagGenerator: (_databases, _databaseId, _collectionId, certificateId) => [
-    `certificate-${certificateId}`,
-  ],
-  staticTag: "certverify",
-  revalidate: 300,
-});
 
 export async function verifyCertificateId(id: string) {
   try {

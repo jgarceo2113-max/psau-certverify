@@ -16,11 +16,13 @@ import {
   DownloadIcon,
   InfoIcon,
   MoreHorizontalIcon,
+  SendIcon,
 } from "lucide-react";
 import { useCertificatesActions } from "../../lib/context/data-provider";
 
 const RowAction = ({ certificate }: { certificate: Certificate }) => {
-  const { downloadSingle, updateStatus } = useCertificatesActions();
+  const { downloadSingle, updateStatus, sendToHolder } =
+    useCertificatesActions();
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
@@ -36,6 +38,11 @@ const RowAction = ({ certificate }: { certificate: Certificate }) => {
         >
           <CopyIcon />
           Copy ID
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => sendToHolder([certificate.$id])}>
+          <SendIcon />
+          Send To Holder
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem
