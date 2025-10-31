@@ -1,9 +1,9 @@
 "use server";
 
 import { createSessionClient } from "@/lib/server/appwrite";
-import nodemailer from "nodemailer";
+import sgMail from "@sendgrid/mail";
 import { VoidActionResponse } from "../shared/types";
-import { getEnv, getSMTPEnv } from "../shared/utils";
+import { getEnv } from "../shared/utils";
 import { getCertificateFiles } from "./get-certificate-file";
 
 export async function sendCertificateEmail({
@@ -20,8 +20,15 @@ export async function sendCertificateEmail({
   format?: string;
 }): Promise<VoidActionResponse> {
   try {
-    console.log("1. Getting SMTP config");
-    const { hostname, port, username, password, sender } = getSMTPEnv();
+    console.log("1. Setting SendGrid API key");
+    const apiKey = process.env.SENDGRID_API_KEY;
+    const sender = process.env.EMAIL_SENDER;
+
+    if (!apiKey || !sender) {
+      return { ok: false, error: "Missing SendGrid configuration" };
+    }
+
+    sgMail.setApiKey(apiKey);
 
     console.log("2. Creating session client");
     const { storage, databases } = await createSessionClient();
@@ -47,26 +54,18 @@ export async function sendCertificateEmail({
     console.log("5. Certificate fetch result:", res.ok);
     const { fileBuffer, filename } = res.data;
 
-    // Send email with attachment
-    const transporter = nodemailer.createTransport({
-      host: hostname,
-      port: parseInt(port),
-      secure: port === "465",
-      auth: {
-        user: username,
-        pass: password,
-      },
-    });
-
-    await transporter.sendMail({
+    console.log("6. Sending email via SendGrid");
+    await sgMail.send({
       from: sender,
       to: recipient,
       subject,
       html,
       attachments: [
         {
+          content: Buffer.from(fileBuffer).toString("base64"),
           filename,
-          content: Buffer.from(fileBuffer),
+          type: format === "pdf" ? "application/pdf" : "image/png",
+          disposition: "attachment",
         },
       ],
     });
