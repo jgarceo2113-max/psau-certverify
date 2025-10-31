@@ -10,7 +10,7 @@ export async function _fetchAvatar(
   fileId: string,
   storage: Storage,
 ): Promise<string> {
-  const arrayBuffer = await storage.getFilePreview({ bucketId, fileId });
+  const arrayBuffer = await storage.getFileView({ bucketId, fileId });
   return Buffer.from(arrayBuffer).toString("base64");
 }
 

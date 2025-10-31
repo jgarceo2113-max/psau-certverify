@@ -11,7 +11,7 @@ async function _fetchTemplateCover(
   return withRetry({
     fn: async () => {
       const { storage } = await createAdminClient();
-      const arrayBuffer = await storage.getFilePreview({ bucketId, fileId });
+      const arrayBuffer = await storage.getFileView({ bucketId, fileId });
       return Buffer.from(arrayBuffer).toString("base64");
     },
   });
