@@ -66,49 +66,49 @@ const SystemInfoMetrics = () => {
             <CardTitle>System Information</CardTitle>
           </CardHeader>
           <CardContent className="space-y-1">
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">Hostname</p>
-              <p>{data.system.hostname}</p>
+              <p className="line-clamp-1">{data.system.hostname}</p>
             </div>
 
             <Separator />
 
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">Platform</p>
               <p>{data.system.platform}</p>
             </div>
 
             <Separator />
 
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">Architecture</p>
               <p>{data.system.architecture}</p>
             </div>
 
             <Separator />
 
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">CPU</p>
               <p>{data.system.cpuModel}</p>
             </div>
 
             <Separator />
 
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">OS Release</p>
               <p>{data.system.release}</p>
             </div>
 
             <Separator />
 
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">OS Type</p>
               <p>{data.system.type}</p>
             </div>
 
             <Separator />
 
-            <div className="flex flex-col lg:flex-row lg:justify-between">
+            <div className="flex flex-col lg:flex-row lg:justify-between gap-x-4">
               <p className="text-muted-foreground">Username</p>
               <p>{data.system.userInfo.username}</p>
             </div>
