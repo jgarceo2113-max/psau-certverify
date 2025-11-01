@@ -24,7 +24,7 @@ export async function loginWithEmail(
     (await cookies()).set(COOKIE_NAME, session.secret, {
       httpOnly: true,
       secure: true,
-      sameSite: "strict",
+      sameSite: "lax",
       maxAge: rememberMe ? 60 * 60 * 24 * 30 : undefined,
     });
 
