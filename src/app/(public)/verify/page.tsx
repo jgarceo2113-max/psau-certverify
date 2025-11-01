@@ -9,9 +9,9 @@ import {
 const VerifyPage = async ({
   searchParams,
 }: {
-  searchParams: Promise<{ userId?: string; secret?: string; expire?: string }>;
+  searchParams: Promise<{ userId?: string; secret?: string }>;
 }) => {
-  const { userId, secret, expire } = await searchParams;
+  const { userId, secret } = await searchParams;
 
   if (!userId || !secret) {
     return (
@@ -20,31 +20,12 @@ const VerifyPage = async ({
           <CardHeader>
             <CardTitle>Email Verification</CardTitle>
             <CardDescription className="text-destructive">
-              {" "}
-              Invalid or expired verification link.
+              Invalid verification link.
             </CardDescription>
           </CardHeader>
         </Card>
       </div>
     );
-  }
-
-  if (expire) {
-    const expireDate = new Date(decodeURIComponent(expire));
-    if (isNaN(expireDate.getTime()) || Date.now() > expireDate.getTime()) {
-      return (
-        <div className="flex items-center justify-center min-h-screen bg-muted/30">
-          <Card className="w-full max-w-md">
-            <CardHeader>
-              <CardTitle>Email Verification</CardTitle>
-              <CardDescription className="text-amber-500">
-                This verification link has expired.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-        </div>
-      );
-    }
   }
 
   let result;
